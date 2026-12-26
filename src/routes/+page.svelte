@@ -57,7 +57,7 @@
 			<li>
 				<div class="show"><LiquidClock left={9} total={15} size={150} /></div>
 				<h3>Sit the clock</h3>
-				<p>The next word comes by itself, ready or not. No pause and no going back, because the real test has neither.</p>
+				<p>One word, {trial.secondsPerWord} seconds, no pause button. When time is up, the writing stops, even if your sentence has not.</p>
 			</li>
 			<li>
 				<div class="show"><Paper word="Rain" line="Rain is water falling from clouds." mark="is water" stamp="Dictionary" /></div>
