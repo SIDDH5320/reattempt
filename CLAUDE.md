@@ -42,7 +42,7 @@ Run check, test and build after every change.
 
 ## Code rules
 1. Everything is global: one set of tokens, components, messages and validation rules. Reuse before creating.
-2. Use tokens such as `var(--ink)`. No raw colours in components. A theme changes colours only.
+2. Use tokens such as `var(--ink)`. No raw colours in components. A theme changes colours and the landing picture only.
 3. Every change must work in all four themes.
 4. No timing, price, plan name or site name inside a page. Put it in `src/lib/config`.
 5. A clock works from a fixed deadline through `countdown()`, never by counting ticks.
@@ -53,8 +53,9 @@ Run check, test and build after every change.
 10. Landing page script stays under 100 KB compressed (about 50 KB now). Ask before adding a package.
 
 ## Design rules
-- Bold, flat colour fields, very large type, the 3D stopwatch, liquid motion. Never quiet, off-white and serif: Siddh rejected that as boring and not premium.
+- Bold, flat colour fields, very large type, one big 3D vehicle, liquid motion. Never quiet, off-white and serif: Siddh rejected that as boring and not premium.
 - Themes: Blood orange (main), Blueberry, Lemon, Violet.
+- The landing picture changes with the theme: jet (orange), ship (blueberry), tank (lemon), drone (violet). Siddh asked for this in place of the stopwatch, so `docs/design/01` and `02` are old on that point. The models are our own, with no flags, roundels, names or unit marks. Keep it that way.
 - Fonts: Archivo for everything, Kalam only for the student's handwriting. They are cut down to English letters and the rupee sign, so other characters need a new font file.
 - Cards, papers and the red stamp are all straight. Nothing like a label or card tilts.
 - Corrections are always `--mark` (#b8200f) on a pale card.

@@ -11,7 +11,7 @@
 	import LiquidClock from '#lib/ui/LiquidClock.svelte';
 	import Paper from '#lib/ui/Paper.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
-	import Stopwatch from '#lib/ui/Stopwatch.svelte';
+	import Vehicle from '#lib/ui/Vehicle.svelte';
 	import Wave from '#lib/ui/Wave.svelte';
 
 	let picked = $state(0);
@@ -36,7 +36,7 @@
 			<span class="sr-only">{site.name}: {site.tagline}</span>
 			<span class="name" aria-hidden="true">{#each letters as line, l (l)}<span class="row r{l}">{#each line as c, i (i)}<i style="--i:{l * letters[0].length + i}">{c}</i>{/each}</span>{/each}</span>
 		</h1>
-		<div class="watch"><div class="spin"><Stopwatch seconds={trial.secondsPerWord} /></div></div>
+		<div class="ride"><div class="arrive"><Vehicle /></div></div>
 		<div class="card"><Paper word="7. Delay" note="You marked this" line="We should never delay our work." mark="should" stamp="Gyaan" animate /></div>
 		<p class="say a"><span>ONE</span><span>WORD</span></p>
 		<p class="say b"><span>{trial.secondsPerWord}</span><span>SEC</span></p>
@@ -158,8 +158,8 @@
 	.row i { font-style: normal; display: inline-block; animation: rise 0.65s calc(0.05s + var(--i) * 0.05s) both var(--pop); }
 	.r0 { font-size: 38.6vw; line-height: 0.75; padding: 0.02em 0 0.01em 0.045em; margin-top: 6px; }
 	.r1 { font-size: 17.7vw; line-height: 0.79; padding-left: 0.07em; margin-top: 10px; }
-	.watch { position: absolute; left: 50%; top: 172px; width: 880px; height: 880px; margin-left: -440px; transform: scale(0.534); transform-origin: 50% 0; pointer-events: none; }
-	.spin { animation: watch 0.8s 0.45s both var(--pop); transform-origin: 50% 53%; }
+	.ride { position: absolute; left: 50%; top: 172px; width: 880px; height: 880px; margin-left: -440px; transform: scale(0.534); transform-origin: 50% 0; pointer-events: none; }
+	.arrive { animation: arrive 0.9s 0.45s both var(--ease); }
 	.card { position: absolute; right: 16px; top: 474px; width: min(284px, 78vw); animation: card 0.6s 1.2s both var(--pop); }
 	.card :global(p) { font-size: 17.5px; white-space: nowrap; }
 	.card :global(.paper) { padding: 10px 14px 46px; }
@@ -176,7 +176,7 @@
 	.small { font-size: 13px; line-height: 1.4; margin-top: 8px; }
 	.free { display: none; }
 	@keyframes rise { from { transform: translateY(112%); } }
-	@keyframes watch { from { transform: scale(0.35) rotate(-38deg); opacity: 0; } 20% { opacity: 1; } }
+	@keyframes arrive { from { transform: translate(45%, -45%) scale(0.5); opacity: 0; } 40% { opacity: 1; } }
 	@keyframes card { from { transform: translateX(120%); } }
 	@keyframes left { from { transform: translateX(-130%); } }
 	@keyframes right { from { transform: translateX(130%); } }
@@ -187,19 +187,19 @@
 		.hero { height: max(600px, 100svh); }
 		.name { display: flex; justify-content: center; margin-top: 4px; }
 		.name .row { font-size: 13.35vw; line-height: 0.79; padding: 0; margin: 0; }
-		.watch { top: 82px; transform: scale(0.43); }
+		.ride { top: 82px; transform: scale(0.43); }
 		.card, .say { top: auto; }
 		.card { bottom: 266px; }
 		.say { bottom: 158px; }
 		.cta { top: auto; bottom: 48px; }
 	}
-	@media (max-width: 699px) and (max-height: 680px) { .watch { top: 66px; transform: scale(0.37); } }
+	@media (max-width: 699px) and (max-height: 680px) { .ride { top: 66px; transform: scale(0.37); } }
 	@media (min-width: 700px) {
 		.hero { height: 1000px; }
 		.name { display: flex; justify-content: center; margin-top: 10px; }
 		.row { font-size: 13.35vw; line-height: 0.76; padding: 0; margin: 0; }
 		.r0 { padding-left: 0.01em; }
-		.watch { top: 100px; transform: scale(0.85); }
+		.ride { top: 100px; transform: scale(0.85); }
 		.card { right: var(--gut); top: 520px; width: 330px; }
 		.card :global(p) { font-size: 21px; }
 		.say { top: auto; bottom: 200px; font-size: 84px; }
@@ -207,7 +207,7 @@
 	}
 	@media (min-width: 1000px) {
 		.hero { height: max(660px, min(62.5vw, 100svh)); }
-		.watch { top: 96px; transform: scale(1); }
+		.ride { top: 96px; transform: scale(1); }
 		.card { top: 41.3%; width: min(372px, 27vw); }
 		.card :global(p) { font-size: min(23px, 1.62vw); }
 		.card :global(.paper) { padding: 16px 20px 62px; }
@@ -222,13 +222,13 @@
 		.free { display: block; position: absolute; right: 40px; bottom: 52px; font-size: 14px; animation: fade 0.5s 1.3s both; }
 	}
 	@media (min-width: 1000px) and (max-height: 820px) {
-		.watch { transform: scale(0.8); }
+		.ride { transform: scale(0.8); }
 		.name .row { font-size: min(13.35vw, 25svh); }
 		.card, .cta { top: 35%; }
 		.say { font-size: min(8.9vw, 14svh); }
 	}
-	@media (min-width: 1000px) and (max-width: 1240px) { .watch { transform: scale(0.76); } }
-	@media (min-width: 1700px) and (min-height: 960px) { .watch { transform: scale(1.18); } }
+	@media (min-width: 1000px) and (max-width: 1240px) { .ride { transform: scale(0.62); } }
+	@media (min-width: 1700px) and (min-height: 960px) { .ride { transform: scale(1.18); } }
 
 	/* ---- Below ---- */
 	.steps { display: grid; gap: 52px 40px; margin-top: 52px; }

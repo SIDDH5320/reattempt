@@ -4,34 +4,34 @@
 @font-face { font-family: Archivo; src: url('./lib/assets/archivo-rupee.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+20B9; }
 @font-face { font-family: Kalam; src: url('./lib/assets/kalam.woff2') format('woff2'); font-display: swap; }
 
-/* ---- Themes. A theme changes colours and nothing else. ---- */
+/* ---- Themes. A theme changes colours and the landing picture, nothing else. ---- */
 :root, [data-theme='orange'] {
 	--bg: #f4511e; --tx: #2c0508; --big: #fff0da; --head: #45090f; --btn: #2c0508; --btn-tx: #fff0da;
 	--card: #fff0da; --card-tx: #2c0508; --shade: #5a100077;
 	--paper: #fff3e1; --ink: #2c0508; --accent: #f4511e; --accent-ink: #2c0508; --line: #ecd6b4; --sheet: #fffaf2;
 	--dial: #fff0da; --dial-ink: #2c0508; --wedge: #f4511e; --wedge-ink: #2c0508; --hand: #2c0508;
-	--watch: url('./lib/assets/watch-orange.webp');
+	--vehicle: url('./lib/assets/jet.webp');
 }
 [data-theme='blueberry'] {
 	--bg: #141f5c; --tx: #fff0da; --big: #b4c3ff; --head: #fff0da; --btn: #ff9a5a; --btn-tx: #141f5c;
 	--card: #fff0da; --card-tx: #141f5c; --shade: #050a2aaa;
 	--paper: #eff2ff; --ink: #141f5c; --accent: #ff9a5a; --accent-ink: #141f5c; --line: #cdd5f4; --sheet: #ffffff;
 	--dial: #0f1848; --dial-ink: #fff0da; --wedge: #ff9a5a; --wedge-ink: #141f5c; --hand: #fff0da;
-	--watch: url('./lib/assets/watch-blueberry.webp');
+	--vehicle: url('./lib/assets/ship.webp');
 }
 [data-theme='lemon'] {
 	--bg: #0f4a2a; --tx: #fce7a7; --big: #fed900; --head: #fce7a7; --btn: #fed900; --btn-tx: #0a3d22;
 	--card: #fce7a7; --card-tx: #0a3d22; --shade: #04200faa;
 	--paper: #fdf5d8; --ink: #0a3d22; --accent: #fed900; --accent-ink: #0a3d22; --line: #e6d9a4; --sheet: #fffdf2;
 	--dial: #0b4022; --dial-ink: #fce7a7; --wedge: #fed900; --wedge-ink: #0a3d22; --hand: #e63c1e;
-	--watch: url('./lib/assets/watch-lemon.webp');
+	--vehicle: url('./lib/assets/tank.webp');
 }
 [data-theme='violet'] {
 	--bg: #efc9ff; --tx: #44085c; --big: #44085c; --head: #8e34b3; --btn: #ff5a3c; --btn-tx: #2d033f;
 	--card: #fbf7ff; --card-tx: #44085c; --shade: #44085c66;
 	--paper: #f8f1ff; --ink: #44085c; --accent: #c48bf0; --accent-ink: #44085c; --line: #dfcbf0; --sheet: #ffffff;
 	--dial: #f8f1ff; --dial-ink: #44085c; --wedge: #8e34b3; --wedge-ink: #f8f1ff; --hand: #44085c;
-	--watch: url('./lib/assets/watch-violet.webp');
+	--vehicle: url('./lib/assets/drone.webp');
 }
 :root { --mark: #b8200f; --pop: cubic-bezier(0.25, 1.5, 0.45, 1); --ease: cubic-bezier(0.16, 1, 0.3, 1); --gut: 18px; }
 @media (min-width: 1000px) { :root { --gut: 40px; } }

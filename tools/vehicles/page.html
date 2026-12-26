@@ -1,0 +1,39 @@
+<!doctype html><script type="module">
+import { T } from './kit.js'; import * as M from './models.js';
+const r = new T.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true }); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.setClearColor(0, 0);
+function envFor(warm) {
+  const s = new T.Scene(); s.background = new T.Color(.22, .22, .24);
+  const add = (x, y, z, w, h, c, i) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(i), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
+  add(0, 9, 0, 9, 5, '#ffffff', 7); add(-9, 4, 4, 3, 9, '#ffffff', 6); add(9, 3, 3, 2, 8, '#ffffff', 4); add(0, 2, -9, 12, 3, '#ffffff', 3); add(0, -8, 0, 14, 14, warm, .5); add(4, 5, 8, 3, 3, '#fff', 3);
+  const p = new T.PMREMGenerator(r); return p.fromScene(s, .02).texture;
+}
+window.shot = async ({ model, dir, fov = 18, size = 1280, fit = [.03, .03, .97, .97], n = 96, roll = 0, warm = '#ffffff', sun = [-.55, 1, .6], q = .86, expo = 1 }) => {
+  const sc = new T.Scene(), g = M[model](); sc.add(g); sc.environment = envFor(warm); sc.environmentIntensity = .5; g.updateMatrixWorld(true);
+  const bb = new T.Box3().setFromObject(g), c = bb.getCenter(new T.Vector3()), R = bb.getSize(new T.Vector3()).length() / 2;
+  const cam = new T.PerspectiveCamera(fov, 1, 1, 1e4), dist = R / Math.sin(fov * Math.PI / 360);
+  cam.position.copy(c).addScaledVector(new T.Vector3(...dir).normalize(), dist); cam.near = dist - R * 1.2; cam.far = dist + R * 1.2; if (Math.abs(dir[0]) + Math.abs(dir[2]) < .01) cam.up.set(0, 0, 1); cam.lookAt(c); cam.rotateZ(roll); cam.updateMatrixWorld(true); cam.updateProjectionMatrix();
+  let x0 = 9, y0 = 9, x1 = -9, y1 = -9; const v = new T.Vector3();
+  g.traverse((o) => { if (!o.isMesh) return; const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld).project(cam); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); } });
+  const F = [fit[0] * 2 - 1, 1 - fit[3] * 2, fit[2] * 2 - 1, 1 - fit[1] * 2], k = Math.min((F[2] - F[0]) / (x1 - x0), (F[3] - F[1]) / (y1 - y0));
+  const tx = (F[0] + F[2]) / 2 - k * (x0 + x1) / 2, ty = (F[1] + F[3]) / 2 - k * (y0 + y1) / 2;
+  const base = new T.Matrix4().set(k, 0, 0, tx, 0, k, 0, ty, 0, 0, 1, 0, 0, 0, 0, 1).multiply(cam.projectionMatrix);
+  const lights = [0, 1].map(() => { const l = new T.DirectionalLight('#fff', 1); l.castShadow = true; l.shadow.mapSize.set(2048, 2048); const s = l.shadow.camera; s.left = s.bottom = -R; s.right = s.top = R; s.near = .1; s.far = R * 4; l.shadow.normalBias = R * .0012; l.shadow.bias = -.0004; l.target.position.copy(c); sc.add(l, l.target); return l; });
+  const tgt = new T.WebGLRenderTarget(size, size, { type: T.FloatType, samples: 4 }), buf = new Float32Array(size * size * 4), sum = new Float32Array(size * size * 4);
+  const right = new T.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new T.Vector3().setFromMatrixColumn(cam.matrixWorld, 1), fw = new T.Vector3(...dir).normalize();
+  const h = (i, b) => { let f = 1, a = 0; while (i) { f /= b; a += f * (i % b); i = Math.floor(i / b); } return a; };
+  for (let i = 0; i < n; i++) {
+    const a = h(i + 1, 2), b = h(i + 1, 3), e = h(i + 1, 5), d = h(i + 1, 7);
+    const S = new T.Vector3().addScaledVector(right, sun[0] + (a - .5) * .28).addScaledVector(up, sun[1] + (b - .5) * .28).addScaledVector(fw, sun[2]).normalize();
+    lights[0].position.copy(c).addScaledVector(S, R * 2); lights[0].intensity = 2.3;
+    const z = Math.sqrt(1 - e * .96), rr = Math.sqrt(1 - z * z), D = new T.Vector3().addScaledVector(fw, z).addScaledVector(right, rr * Math.cos(d * 6.283)).addScaledVector(up, rr * Math.sin(d * 6.283));
+    lights[1].position.copy(c).addScaledVector(D, R * 2); lights[1].intensity = 1.35;
+    cam.projectionMatrix.copy(new T.Matrix4().makeTranslation((a - .5) * 2 / size, (b - .5) * 2 / size, 0).multiply(base)); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+    r.setRenderTarget(tgt); r.clear(); r.render(sc, cam); r.readRenderTargetPixels(tgt, 0, 0, size, size, buf); for (let j = 0; j < buf.length; j++) sum[j] += buf[j];
+  }
+  const cv = document.createElement('canvas'); cv.width = cv.height = size; const cx = cv.getContext('2d'), im = cx.createImageData(size, size);
+  const tone = (x) => { x *= expo; x = x < .7 ? x : .7 + (1 - Math.exp(-(x - .7) / .3)) * .3; return 255 * (x < .0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - .055); };
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { const s = ((size - 1 - y) * size + x) * 4, t = (y * size + x) * 4, A = sum[s + 3] / n; if (A > .002) { for (let j = 0; j < 3; j++) im.data[t + j] = tone(sum[s + j] / n / A); im.data[t + 3] = Math.min(255, A * 255); } }
+  cx.putImageData(im, 0, 0); return cv.toDataURL('image/webp', q);
+};
+window.ready = true;
+</script>

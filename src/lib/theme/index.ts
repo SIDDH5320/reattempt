@@ -1,3 +1,8 @@
+import drone from '#lib/assets/drone.webp';
+import jet from '#lib/assets/jet.webp';
+import ship from '#lib/assets/ship.webp';
+import tank from '#lib/assets/tank.webp';
+
 export const themes = [
 	{ id: 'orange', name: 'Blood orange', bg: '#f4511e', a: '#fff0da', b: '#2c0508' },
 	{ id: 'blueberry', name: 'Blueberry', bg: '#141f5c', a: '#b4c3ff', b: '#ff9a5a' },
@@ -7,6 +12,11 @@ export const themes = [
 export type ThemeId = (typeof themes)[number]['id'];
 
 export const currentTheme = () => (document.documentElement.dataset.theme ?? 'orange') as ThemeId;
+
+/** Fetch every theme's picture when the picker opens, so a new theme never shows an empty space. */
+export function loadPictures() {
+	for (const src of [jet, ship, tank, drone]) new Image().src = src;
+}
 
 function apply(id: ThemeId) {
 	document.documentElement.dataset.theme = id;

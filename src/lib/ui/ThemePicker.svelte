@@ -1,10 +1,11 @@
 <script lang="ts">
-	import { currentTheme, setTheme, themes, type ThemeId } from '#lib/theme/index.js';
+	import { currentTheme, loadPictures, setTheme, themes, type ThemeId } from '#lib/theme/index.js';
 	let sheet: HTMLDialogElement;
 	let chosen = $state<ThemeId>('orange');
 	const open = () => {
 		chosen = currentTheme();
 		sheet.showModal();
+		loadPictures();
 	};
 </script>
 
