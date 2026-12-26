@@ -1,0 +1,81 @@
+# Product decisions (26 Dec 2026)
+
+One complete launch, not phases. Nobody reviews answers at launch; that is a future idea. No age limit.
+
+## Tests
+All timings must be editable from admin later.
+
+| Test | How it runs |
+|---|---|
+| Mini drill | 15 WAT words, 10 SRT situations in 5 min, 1 TAT picture. About 13 min |
+| WAT | 60 words, 15 s each. Next word comes by itself, no going back |
+| SRT | 60 situations, 30 min. Going back allowed |
+| TAT | 11 pictures + 1 blank. Look 30 s, write 4 min. Finishing early allowed |
+| SD | 5 paragraphs, 15 min on one clock: parents, teachers or employer, friends, self, who I want to become |
+| PPDT | Hazy picture 30 s, box 1 min, story 4 min, narration 1 min. The picture always stays hazy |
+| GPE | Read story and map 5 min, write plan 10 min (map stays, story goes), explain aloud about 2 min |
+| Lecturette | Pick 1 of 4 topics, prepare 3 min, speak 3 min, bell at 2:30 |
+| Rapid-fire | 6 questions heard once, answer aloud from memory, tick what was covered |
+| PIQ practice | Fill the form, then see questions written for each box. Not AI, and not a prediction |
+
+PPDT box: position, sex (M/F/P), age, mood (+ 0 -), main character circled, Title / Action.
+Paper mode: the screen runs the clock, the student writes on paper.
+OIR, group discussion, ground tasks and conference are docs only, not simulated.
+
+## Mistake labels
+Students mark their own answers. Every list ends with "Nothing, I would keep it". The app counts blanks.
+
+| Test | Labels |
+|---|---|
+| WAT | Gyaan, Ratta, Dictionary, Sad ending |
+| SRT | Half done, Escape, No action, Superhero, Essay |
+| TAT, PPDT | Commentary, Hero missing, No plan, Miracle, To be continued |
+| SD | Advertisement, Too perfect, No proof |
+| GPE | Forgotten, One-man army, Late, Magic tools |
+| Lecturette | No opening, Ratta, Stuck, No closing |
+
+The question under each WAT, SRT, TAT and SD label is in `design/07-mistake-labels.png`.
+Debrief order: mark, see the pattern, write the weak ones again.
+
+## Plans
+Names are placeholders. One-time payment, no auto-renewal.
+
+| | WARM-UP | JOSH | HIGH JOSH ("Our pick") | FULL JOSH |
+|---|---|---|---|---|
+| Price | Free | Rs 99 | Rs 149 | Rs 249 |
+| Days | - | 30 | 60 | 120 |
+| Mini drills | 2 | 6 | 6 | 6 |
+| Full sets | 0 | 1 | 2 | 3 |
+| PPDT | 1 | 3 | 8 | 15 |
+| GPE | 1 | 1 | 3 | 6 |
+| Rapid-fire chains | 1 | 3 | 10 | 20 |
+| Lecturette cards | 1 | 2 | 5 | 10 |
+| Docs | Quick | Full | Full + sheets | Full + sheets |
+| PIQ practice, mistake trends | No | No | No | Yes |
+
+Everyone gets: debrief, writing again, paper mode, themes, export and delete.
+The page opens with "When is your SSB?". The offer comes after the second free debrief. An upgrade costs the difference.
+
+## Docs (14 modules)
+5 days of SSB, OIR, PPDT, TAT, WAT, SRT, SD, GD, GPE, Lecturette, Ground tasks, PIQ, Interview, Conference.
+Same layout each time: what happens, what goes wrong (free), how to practise (paid), printable sheet (HIGH JOSH and up).
+
+## User guide
+- Briefing before the first test, with Skip and one practice word that is not counted.
+- One hint in the first debrief: "You are the examiner."
+- Four-step tour on the first visit to Home, with a liquid spotlight. Skip on steps 1 to 3.
+- Never appears while a clock is running. Can be replayed from Me.
+- PPDT, GPE, Lecturette and rapid-fire each get their own short briefing.
+
+## Privacy
+- Collect the minimum: Google sign-in name and email. No birth date or phone number.
+- Students can export and delete everything. Never use an answer in content without permission.
+- "Nobody reads these answers": no admin page may show them. Voice recordings stay on the phone.
+- Count events only as anonymous daily totals: drill started, finished, report opened, rewrite done, returned, plan viewed, paid.
+- A "Get support" link stays visible in the debrief.
+- Under 18: free drills on the phone without an account. A parent creates the account and pays. Mistake trends are off. A lawyer must check this before launch.
+
+## About the design images
+- `11-account-payment-record.png` still shows old plan names (SORTIE, CAMPAIGN). Use the names above.
+- Names, answers and numbers inside the images are samples, not real data.
+- Images show Blood orange. The other themes change only the colours.

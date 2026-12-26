@@ -1,0 +1,28 @@
+<script lang="ts">
+	import { site } from '#lib/config/site.js';
+	import Footer from '#lib/ui/Footer.svelte';
+	import Header from '#lib/ui/Header.svelte';
+	import Seo from '#lib/ui/Seo.svelte';
+	const parts = [
+		['What you write', 'Your practice answer stays on your screen. It is not saved and not sent to us. It is gone when you leave or refresh the page.'],
+		['What your phone remembers', 'Only the theme you chose. It is stored in your browser. Clear your browser data to remove it.'],
+		['Accounts and payments', 'There are none yet. We do not ask for your name, email, phone number or card.'],
+		['Cookies and tracking', 'This site sets no cookies and has no ads or tracking tools.'],
+		['Our hosting company', 'Like any website, the company that hosts these pages may keep technical records of visits, such as your IP address, for security.'],
+		['When this changes', 'When accounts open, answers will be saved so you can come back to them. We will update this page before that happens.']
+	];
+</script>
+
+<Seo title="Privacy | {site.name}" description="What this site keeps about you today: only your chosen theme, on your own phone." path="/privacy/" />
+<div class="pale min-h-svh">
+	<Header />
+	<main class="wrap pt-10 pb-10 lg:pt-16">
+		<h1 class="display display-xl">Privacy</h1>
+		<dl class="mt-10 max-w-[720px]">
+			{#each parts as [h, t] (h)}<dt class="font-extrabold text-[20px]">{h}</dt><dd class="mb-7">{t}</dd>{/each}
+			<dt class="font-extrabold text-[20px]">Questions</dt>
+			<dd>Message us on Instagram, <a class="link" href={site.instagram} rel="noopener">{site.instagramName}</a>.</dd>
+		</dl>
+	</main>
+	<Footer />
+</div>

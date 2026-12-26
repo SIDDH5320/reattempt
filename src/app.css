@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+@font-face { font-family: Archivo; src: url('./lib/assets/archivo.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: Archivo; src: url('./lib/assets/archivo-rupee.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+20B9; }
+@font-face { font-family: Kalam; src: url('./lib/assets/kalam.woff2') format('woff2'); font-display: swap; }
+
+/* ---- Themes. A theme changes colours and nothing else. ---- */
+:root, [data-theme='orange'] {
+	--bg: #f4511e; --tx: #2c0508; --big: #fff0da; --head: #45090f; --btn: #2c0508; --btn-tx: #fff0da;
+	--card: #fff0da; --card-tx: #2c0508; --shade: #5a100077;
+	--paper: #fff3e1; --ink: #2c0508; --accent: #f4511e; --accent-ink: #2c0508; --line: #ecd6b4; --sheet: #fffaf2;
+	--dial: #fff0da; --dial-ink: #2c0508; --wedge: #f4511e; --wedge-ink: #2c0508; --hand: #2c0508;
+	--watch: url('./lib/assets/watch-orange.webp');
+}
+[data-theme='blueberry'] {
+	--bg: #141f5c; --tx: #fff0da; --big: #b4c3ff; --head: #fff0da; --btn: #ff9a5a; --btn-tx: #141f5c;
+	--card: #fff0da; --card-tx: #141f5c; --shade: #050a2aaa;
+	--paper: #eff2ff; --ink: #141f5c; --accent: #ff9a5a; --accent-ink: #141f5c; --line: #cdd5f4; --sheet: #ffffff;
+	--dial: #0f1848; --dial-ink: #fff0da; --wedge: #ff9a5a; --wedge-ink: #141f5c; --hand: #fff0da;
+	--watch: url('./lib/assets/watch-blueberry.webp');
+}
+[data-theme='lemon'] {
+	--bg: #0f4a2a; --tx: #fce7a7; --big: #fed900; --head: #fce7a7; --btn: #fed900; --btn-tx: #0a3d22;
+	--card: #fce7a7; --card-tx: #0a3d22; --shade: #04200faa;
+	--paper: #fdf5d8; --ink: #0a3d22; --accent: #fed900; --accent-ink: #0a3d22; --line: #e6d9a4; --sheet: #fffdf2;
+	--dial: #0b4022; --dial-ink: #fce7a7; --wedge: #fed900; --wedge-ink: #0a3d22; --hand: #e63c1e;
+	--watch: url('./lib/assets/watch-lemon.webp');
+}
+[data-theme='violet'] {
+	--bg: #efc9ff; --tx: #44085c; --big: #44085c; --head: #8e34b3; --btn: #ff5a3c; --btn-tx: #2d033f;
+	--card: #fbf7ff; --card-tx: #44085c; --shade: #44085c66;
+	--paper: #f8f1ff; --ink: #44085c; --accent: #c48bf0; --accent-ink: #44085c; --line: #dfcbf0; --sheet: #ffffff;
+	--dial: #f8f1ff; --dial-ink: #44085c; --wedge: #8e34b3; --wedge-ink: #f8f1ff; --hand: #44085c;
+	--watch: url('./lib/assets/watch-violet.webp');
+}
+:root { --mark: #b8200f; --pop: cubic-bezier(0.25, 1.5, 0.45, 1); --ease: cubic-bezier(0.16, 1, 0.3, 1); --gut: 18px; }
+@media (min-width: 1000px) { :root { --gut: 40px; } }
+
+@theme inline {
+	--color-bg: var(--bg); --color-tx: var(--tx); --color-big: var(--big); --color-head: var(--head);
+	--color-paper: var(--paper); --color-ink: var(--ink); --color-line: var(--line); --color-sheet: var(--sheet);
+	--color-mark: var(--mark);
+	--font-sans: Archivo, system-ui, sans-serif; --font-hand: Kalam, cursive;
+}
+
+@layer base {
+	html { background: var(--bg); color: var(--tx); -webkit-text-size-adjust: 100%; }
+	body { font: 500 17px/1.5 var(--font-sans); overflow-x: clip; }
+	:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 6px; }
+	button { cursor: pointer; }
+}
+
+@layer components {
+	.wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: var(--gut); }
+	.pale { background: var(--paper); color: var(--ink); --card: var(--sheet); --card-tx: var(--ink); --btn: var(--ink); --btn-tx: var(--paper); }
+	.display { font-weight: 900; font-stretch: 104%; letter-spacing: -0.035em; line-height: 0.98; text-wrap: balance; }
+	.display-xl { font-size: clamp(44px, 7.6vw, 108px); }
+	.display-l { font-size: clamp(34px, 4.4vw, 60px); }
+	.hand { font-family: var(--font-hand); font-weight: 400; }
+	.link { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; font-weight: 650; }
+	.link:hover { text-decoration-thickness: 3px; }
+}
+
+/* Theme change: the new colours rise like liquid (see lib/theme). */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
