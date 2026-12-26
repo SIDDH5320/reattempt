@@ -56,7 +56,7 @@ Run check, test and build after every change.
 - Bold, flat colour fields, very large type, the 3D stopwatch, liquid motion. Never quiet, off-white and serif: Siddh rejected that as boring and not premium.
 - Themes: Blood orange (main), Blueberry, Lemon, Violet.
 - Fonts: Archivo for everything, Kalam only for the student's handwriting. They are cut down to English letters and the rupee sign, so other characters need a new font file.
-- Cards and papers are straight. Only the red stamp tilts.
+- Cards, papers and the red stamp are all straight. Nothing like a label or card tilts.
 - Corrections are always `--mark` (#b8200f) on a pale card.
 - During a test show only the prompt, the clock and the answer. Only the clock and the change of word may move.
 - Mobile first: check 360x640, 390x700 (Instagram's browser), 390x844, 1366x650 and 1440x900. The main button must be on the first screen, with no sideways scroll.

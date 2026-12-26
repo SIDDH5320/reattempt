@@ -20,9 +20,9 @@
 	.mark { position: relative; white-space: nowrap; }
 	.mark svg { position: absolute; left: 0; bottom: -4px; width: 100%; height: 9px; overflow: visible; }
 	.mark path { fill: none; stroke: var(--mark); stroke-width: 3.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-	.stamp { position: absolute; right: 16px; bottom: 14px; border: 3.5px solid var(--mark); color: var(--mark); border-radius: 6px; padding: 7px 11px 5px; font-weight: 900; font-size: 23px; line-height: 1; text-transform: uppercase; transform: rotate(-5deg); }
+	.stamp { position: absolute; right: 16px; bottom: 14px; border: 3.5px solid var(--mark); color: var(--mark); border-radius: 6px; padding: 7px 11px 5px; font-weight: 900; font-size: 23px; line-height: 1; text-transform: uppercase; }
 	.animate .mark path { stroke-dasharray: 1; animation: draw 0.4s 1.9s both var(--ease); vector-effect: none; }
 	.animate .stamp { animation: stamp 0.22s 2.3s both ease-in; }
 	@keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
-	@keyframes stamp { from { transform: rotate(-5deg) scale(2.8); opacity: 0; } to { transform: rotate(-5deg); opacity: 1; } }
+	@keyframes stamp { from { transform: scale(2.8); opacity: 0; } }
 </style>
