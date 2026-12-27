@@ -21,6 +21,7 @@
 	import VehicleStage from '#lib/ui/VehicleStage.svelte';
 	import Wave from '#lib/ui/Wave.svelte';
 
+	const ready = new Set<string>(rounds.map((r) => r.name));
 	const open = rounds.map((r) => r.name).join(' and ');
 	const steps = [
 		['Sit the clock', `One word, ${trial.secondsPerWord} seconds, no pause button. When time is up, the writing stops, even if your sentence has not.`],
@@ -65,7 +66,7 @@
 		<p class="say a"><span>ONE</span><span>WORD</span></p>
 		<p class="say b"><span>{trial.secondsPerWord}</span><span>SEC</span></p>
 		<div class="cta">
-			<p class="lead"><b>Practise the SSB psychology tests.</b> Sit the clock. Mark your own paper. Write it again.</p>
+			<p class="lead"><b>SSB psychology practice.</b> Sit the clock. Mark your own paper. Write it again.</p>
 			<Button href={resolve('try/')} arrow>Try one word</Button>
 			<p class="small">Free. No login needed.<span><br />Not linked to the SSB or the Armed Forces.</span></p>
 		</div>
@@ -93,6 +94,7 @@
 		</div>
 	</div>
 </section>
+<Wave to="theme" />
 
 <section class="mistakes relative overflow-x-clip">
 	<Contours />
@@ -125,12 +127,11 @@
 		</div>
 		<ul class="tests">
 			{#each tests as t, i (t.name)}
-				{@const ready = rounds.some((r) => r.name === t.name)}
 				<li {@attach rise((i % 4) * 70)}>
 					<Sample name={t.name} />
 					<b>{t.name}</b>
 					<span>{t.time}</span>
-					{#if ready}<em>Open now</em>{/if}
+					{#if ready.has(t.name)}<em>Open now</em>{/if}
 				</li>
 			{/each}
 		</ul>
@@ -140,16 +141,17 @@
 		</div>
 	</div>
 </section>
+<Wave to="theme" />
 
 <section class="when relative overflow-x-clip">
 	<div class="cross"><Vehicle /></div>
-	<div class="wrap relative py-20 lg:py-32 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:items-end">
+	<div class="wrap relative py-20 lg:py-32 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:items-start">
 		<div>
 			<h2 class="display display-xl text-big"><Rise text="When is your SSB?" /></h2>
 			<p class="mt-6 text-[19px] max-w-[34ch]">Pay once, for the days you need. No renewal. Plans are not open yet, so there is nothing to pay today.</p>
 			<div class="mt-8"><Button href={resolve('plans/')} kind="line">Compare all four</Button></div>
 		</div>
-		<ul class="grid gap-3">
+		<ul class="grid gap-3 lg:mt-[380px]">
 			{#each plans as p, i (p.code)}
 				<li {@attach rise(i * 80)}>
 					<a class={["plan", { pick: p.pick }]} href={resolve(`plans/#${p.code}`)}>
@@ -177,6 +179,7 @@
 		</div>
 	</div>
 </section>
+<Wave to="theme" />
 
 <section class="last relative overflow-x-clip">
 	<Contours />
@@ -187,7 +190,7 @@
 		</div>
 		<div class="blank" aria-hidden="true" {@attach rise(150, 60)}>
 			<div class="dial"><LiquidClock left={trial.secondsPerWord} total={trial.secondsPerWord} size={132} /></div>
-			<Paper word="Your word" note="{trial.secondsPerWord} seconds" line=" " /><i></i>
+			<Paper word="Your word" note="{trial.secondsPerWord} seconds" line={'\u00a0'} /><i></i>
 		</div>
 	</div>
 </section>
@@ -195,7 +198,7 @@
 
 <style>
 	/* ---- First screen ---- */
-	.hero { position: relative; overflow: hidden; height: 862px; }
+	.hero { position: relative; overflow: hidden; height: 824px; }
 	.name { color: var(--big); font-weight: 900; font-stretch: 104%; letter-spacing: -0.035em; white-space: nowrap; display: block; }
 	.row { display: block; overflow: hidden; }
 	.row i { font-style: normal; display: inline-block; animation: rise 0.65s calc(0.05s + var(--i) * 0.05s) both var(--pop); }
@@ -206,12 +209,14 @@
 	.card :global(.paper) { padding: 10px 14px 46px; }
 	.card :global(.top) { font-size: 12.5px; }
 	.card :global(.stamp) { font-size: 20px; right: 10px; bottom: 9px; padding: 6px 9px 4px; }
-	.say { position: absolute; top: 592px; font-weight: 900; font-stretch: 118%; font-size: min(13.5vw, 58px); line-height: 0.9; letter-spacing: -0.035em; color: var(--head); }
+	/* Phones use this space to say what the site is. */
+	@media (max-width: 699px) { .say { display: none; } }
+	.say { position: absolute; font-weight: 900; font-stretch: 118%; font-size: min(13.5vw, 58px); line-height: 0.9; letter-spacing: -0.035em; color: var(--head); }
 	.say span { display: block; }
 	.a { left: 16px; } .b { right: 18px; text-align: right; }
 	.a span { animation: left 0.55s 0.9s both var(--pop); } .b span { animation: right 0.55s 0.9s both var(--pop); }
 	.say span + span { animation-delay: 1s; }
-	.cta { position: absolute; left: 18px; right: 18px; top: 708px; text-align: center; animation: fade 0.5s 0.8s both; }
+	.cta { position: absolute; left: 18px; right: 18px; top: 594px; text-align: center; animation: fade 0.5s 0.8s both; }
 	.cta :global(.btn) { width: 100%; }
 	.lead { font-size: 19px; line-height: 1.3; margin-bottom: 14px; text-align: left; }
 	.lead b { display: block; font-weight: 900; font-size: 22px; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 3px; }
@@ -228,9 +233,7 @@
 		.hero { height: max(600px, 100svh); }
 		.name { display: flex; justify-content: center; margin-top: 4px; }
 		.name .row { font-size: 13.35vw; line-height: 0.79; padding: 0; margin: 0; }
-		.card, .say { top: auto; }
-		.card { bottom: 266px; }
-		.say { bottom: 158px; }
+		.card { top: auto; bottom: 256px; }
 		.cta { top: auto; bottom: 48px; }
 	}
 	@media (min-width: 700px) {
@@ -264,6 +267,9 @@
 	@media (min-width: 1000px) and (max-height: 820px) {
 		.name .row { font-size: min(13.35vw, 25svh); }
 		.card, .cta { top: 35%; }
+		.lead { font-size: 18px; line-height: 1.3; }
+		.cta :global(.btn) { margin-top: 14px; min-height: 54px; }
+		.small { margin-top: 6px; }
 		.say { font-size: min(8.9vw, 14svh); }
 	}
 
@@ -310,20 +316,21 @@
 	.when { min-height: 700px; }
 	.cross { position: absolute; left: 50%; top: -70px; width: 880px; height: 880px; margin-left: -440px; transform: scale(0.5); transform-origin: 50% 0; pointer-events: none; }
 	.when .wrap { padding-top: 330px; }
-	@media (min-width: 1000px) { .cross { left: auto; right: -40px; top: -150px; margin: 0; transform: none; } .when .wrap { padding-top: 420px; } }
+	@media (min-width: 1000px) { .cross { left: auto; right: 0; top: -40px; margin: 0; transform: scale(0.62); transform-origin: 100% 0; } .when .wrap { padding-top: 130px; } }
 	@media (prefers-reduced-motion: no-preference) {
 		@supports (animation-timeline: view()) {
 			.when { view-timeline: --when; }
 			.cross { animation: cross linear both; animation-timeline: --when; animation-range: cover 5% cover 75%; }
 		}
 	}
-	@keyframes cross { from { translate: 34vw 0; } to { translate: -12vw 0; } }
+	/* Each vehicle moves the way its nose points (--go in app.css). */
+	@keyframes cross { from { translate: var(--go); scale: 0.82; } to { translate: 0 0; scale: 1; } }
 
 	.giant { font-size: clamp(58px, 11.5vw, 178px); line-height: 0.88; }
 	.blank { position: relative; }
-	.blank .dial { margin-bottom: 22px; }
+	.blank .dial { margin-bottom: 22px; --accent: var(--card); --accent-ink: var(--card-tx); --ink: var(--tx); }
 	.blank :global(.paper) { padding-bottom: 64px; }
-	.blank i { position: absolute; left: 21px; bottom: 62px; width: 3px; height: 30px; background: var(--mark); animation: blink 1.1s steps(2, jump-none) 8; }
+	.blank i { position: absolute; left: 21px; bottom: 66px; width: 3px; height: 30px; background: var(--mark); animation: blink 1.1s steps(2, jump-none) 8; }
 	@keyframes blink { to { opacity: 0; } }
 
 	.plan { transition: transform 0.35s var(--pop); display: flex; justify-content: space-between; align-items: center; gap: 16px; border: 2.5px solid currentColor; border-radius: 13px; padding: 15px 20px; }
