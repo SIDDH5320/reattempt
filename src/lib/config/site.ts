@@ -13,5 +13,5 @@ export const site = {
 	disclaimer: 'Independent practice tool. Not linked to the SSB or the Armed Forces.',
 	/** Shown in the footer. The sources and licences are in src/lib/assets/PHOTOS.md. Change both when a picture changes. */
 	photoCredits:
-		'Photos, with backgrounds removed and some markings painted out: Rafale by Dylan Agbagni (CC0). Arjun tank from the Press Information Bureau, Government of India. INS Kolkata from the U.S. Navy. MQ-9 drone from the U.S. Air Force. None of them endorse this site.'
+		'Photos, with backgrounds removed and some markings painted out: Rafale by Dylan Agbagni (CC0). Arjun tank and SWiFT drone from the Press Information Bureau, Government of India. INS Kolkata from the U.S. Navy. None of them endorse this site.'
 };
