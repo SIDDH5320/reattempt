@@ -33,7 +33,10 @@
 	--dial: #f8f1ff; --dial-ink: #44085c; --wedge: #8e34b3; --wedge-ink: #f8f1ff; --hand: #44085c;
 	--vehicle: url('./lib/assets/drone.webp');
 }
-:root { --mark: #b8200f; --pop: cubic-bezier(0.25, 1.5, 0.45, 1); --ease: cubic-bezier(0.16, 1, 0.3, 1); --gut: 18px; }
+:root { --mark: #b8200f; --pop: cubic-bezier(0.25, 1.5, 0.45, 1); --ease: cubic-bezier(0.16, 1, 0.3, 1); --gut: 18px;
+	/* Motion. Nothing rotates. Red is only for corrections and the last seconds of a clock. */
+	--t-tap: 120ms; --t-small: 220ms; --t-page: 380ms; --t-move: 450ms; --t-show: 700ms; --soft: cubic-bezier(0.65, 0, 0.35, 1);
+	--low: #d8402b; --low-ink: #2c0508; }
 @media (min-width: 1000px) { :root { --gut: 40px; } }
 
 @theme inline {
@@ -64,6 +67,8 @@
 
 /* Theme change: the new colours rise like liquid (see lib/theme). */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* The answer box turns into the paper when time is up. */
+::view-transition-group(answer) { animation-duration: 0.48s; animation-timing-function: var(--ease); }
 
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }

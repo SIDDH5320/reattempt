@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { countdown, shown } from './countdown';
+import { countdown, minutes, runner, shown } from './countdown';
 
 const clock = () => {
 	let t = 1_000_000;
@@ -26,4 +26,45 @@ test('phone clock turned back: no extra time', () => {
 	expect(d.left()).toBe(5);
 	c.move(-3600);
 	expect(d.left()).toBe(5);
+});
+
+test('minutes are written with two digits', () => {
+	expect(minutes(150)).toBe('2:30');
+	expect(minutes(64.2)).toBe('1:05');
+	expect(minutes(0)).toBe('0:00');
+});
+test('five words: each gets 15 seconds, then the round ends', () => {
+	const c = clock(), r = runner([15, 15, 15, 15, 15], c.now);
+	expect(r.at()).toEqual({ step: 0, left: 15, done: false });
+	c.move(15);
+	expect(r.at()).toEqual({ step: 1, left: 15, done: false });
+	c.move(59);
+	expect(r.at()).toEqual({ step: 4, left: 1, done: false });
+	c.move(1);
+	expect(r.at().done).toBe(true);
+});
+test('phone locked for 40 seconds: the round moves on by itself', () => {
+	const c = clock(), r = runner([15, 15, 15, 15, 15], c.now);
+	c.move(40);
+	expect(r.at()).toEqual({ step: 2, left: 5, done: false });
+});
+test('finishing a story early starts the next step with its full time', () => {
+	const c = clock(), r = runner([30, 240, 60], c.now);
+	c.move(100);
+	expect(r.at()).toEqual({ step: 1, left: 170, done: false });
+	r.skip();
+	expect(r.at()).toEqual({ step: 2, left: 60, done: false });
+	c.move(10);
+	expect(r.at().left).toBe(50);
+	r.skip();
+	expect(r.at().done).toBe(true);
+	r.skip();
+	expect(r.at().done).toBe(true);
+});
+test('phone clock turned back during a round: no extra time', () => {
+	const c = clock(), r = runner([15, 15], c.now);
+	c.move(20);
+	r.at();
+	c.move(-3600);
+	expect(r.at()).toEqual({ step: 1, left: 10, done: false });
 });
