@@ -7,6 +7,7 @@
 	import { say } from '#lib/messages/index.js';
 	import { countdown, type Countdown } from '#lib/test-engine/countdown.js';
 	import Button from '#lib/ui/Button.svelte';
+	import Footer from '#lib/ui/Footer.svelte';
 	import Header from '#lib/ui/Header.svelte';
 	import LiquidClock from '#lib/ui/LiquidClock.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
@@ -75,11 +76,11 @@
 
 <Seo title="Try one WAT word in {trial.secondsPerWord} seconds, free | {site.name}" description="One word, {trial.secondsPerWord} seconds, your first thought. Then mark your own answer and write it again. Free, no login." path="/try/" />
 
-<div class="pale min-h-svh pb-12">
+<div class={["min-h-svh pb-12", { pale: step !== 'ready' }]}>
 	{#if !writing}<Header />{/if}
-	<main class={["mx-auto w-full max-w-[640px] px-[18px]", writing ? "pt-6" : "pt-8"]}>
+	<main id="main" class={["mx-auto w-full max-w-[640px] px-[18px]", writing ? "pt-6" : "pt-8"]}>
 		{#if step === 'ready'}
-			<h1 bind:this={heading} tabindex="-1" class="display text-[clamp(44px,12vw,84px)] outline-none">Ready, candidate?</h1>
+			<h1 bind:this={heading} tabindex="-1" class="display text-[clamp(44px,12vw,84px)] text-big outline-none">Ready, candidate?</h1>
 			<p class="mt-6 text-[20px]">{say.trial.intro.replace('{s}', String(trial.secondsPerWord))}</p>
 			<p class="mt-2">{say.trial.promise}</p>
 			<div class="act"><Button onclick={() => begin('write')}>Begin</Button></div>
@@ -130,11 +131,12 @@
 		{/if}
 	</main>
 </div>
+{#if !writing}<Footer />{/if}
 
 <style>
 	.act { margin-top: 30px; display: grid; gap: 12px; }
 	.pop { animation: pop 0.4s both var(--pop); overflow-wrap: anywhere; }
-	#answer { width: 100%; margin-top: 34px; background: none; border: 0; border-bottom: 3px solid var(--ink); border-radius: 0; font-size: 22px; font-weight: 550; padding: 10px 2px; outline: none; caret-color: var(--mark); }
+	#answer { width: 100%; margin-top: 34px; background: var(--sheet); border: 3px solid var(--ink); border-radius: 9px; font-size: 22px; font-weight: 550; padding: 13px 14px; caret-color: var(--mark); }
 	.row { display: flex; gap: 14px; align-items: center; padding: 11px 0; border-bottom: 2px solid var(--line); cursor: pointer; font-size: 15.5px; line-height: 1.35; }
 	.row b { display: block; font-size: 18px; font-weight: 800; }
 	.row input { appearance: none; width: 28px; height: 28px; flex: none; border: 2.5px solid var(--ink); border-radius: 7px; cursor: pointer; }

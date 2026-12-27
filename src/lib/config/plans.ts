@@ -1,9 +1,41 @@
 /** Plan names are placeholders. Payments are not connected yet. */
 export const plansOpen = false;
 
-export const plans = [
-	{ code: 'warm-up', name: 'WARM-UP', when: 'No date yet', price: 0, days: 0, pick: false, gets: ['2 mini drills', '1 PPDT and 1 GPE', '1 rapid-fire chain, 1 Lecturette card', 'Quick docs'] },
-	{ code: 'josh', name: 'JOSH', when: 'This month', price: 99, days: 30, pick: false, gets: ['6 mini drills and 1 full set', '3 PPDTs and 1 GPE', '3 rapid-fire chains, 2 Lecturette cards', 'Full docs'] },
-	{ code: 'high-josh', name: 'HIGH JOSH', when: 'In 1 to 2 months', price: 149, days: 60, pick: true, gets: ['6 mini drills and 2 full sets', '8 PPDTs and 3 GPEs', '10 rapid-fire chains, 5 Lecturette cards', 'Full docs with printable sheets'] },
-	{ code: 'full-josh', name: 'FULL JOSH', when: 'Later, or trying again', price: 249, days: 120, pick: false, gets: ['6 mini drills and 3 full sets', '15 PPDTs and 6 GPEs', '20 rapid-fire chains, 10 Lecturette cards', 'Full docs with printable sheets', 'PIQ practice and mistake trends'] }
+/** Everything in the free plan. Fewer questions, but every answer is marked and written again. */
+export const freeSet = [
+	{ name: 'TAT', count: 1, unit: 'picture' },
+	{ name: 'WAT', count: 5, unit: 'words' },
+	{ name: 'SRT', count: 5, unit: 'situations' },
+	{ name: 'PPDT', count: 1, unit: 'hazy picture' }
 ];
+/** 1 TAT 4:30, 5 WAT 1:15, 5 SRT 2:30, 1 PPDT 6:30. Change it when the set or a timing changes. */
+export const freeMinutes = 15;
+export const freeLine = freeSet.map((t) => `${t.count} ${t.name}`).join(', ');
+
+/** What the paid plans count, in the order shown. */
+export const kinds = [
+	{ id: 'mini', name: 'Mini drills' },
+	{ id: 'full', name: 'Full sets' },
+	{ id: 'ppdt', name: 'PPDT' },
+	{ id: 'gpe', name: 'GPE' },
+	{ id: 'rapid', name: 'Rapid-fire' },
+	{ id: 'talk', name: 'Lecturette' }
+] as const;
+type Counts = Record<(typeof kinds)[number]['id'], number>;
+
+export const setNotes = [
+	'A mini drill is 15 WAT words, 10 SRT situations and 1 TAT picture, about 13 minutes.',
+	'A full set is 60 WAT words, 60 SRT situations, 12 TAT pictures and the Self Description.'
+];
+
+export type Plan = {
+	code: string; name: string; when: string; price: number; days: number; pick: boolean;
+	counts: Counts; docs: string; piq: boolean;
+};
+export const plans: Plan[] = [
+	{ code: 'warm-up', name: 'WARM-UP', when: 'No date yet', price: 0, days: 0, pick: false, counts: { mini: 0, full: 0, ppdt: 1, gpe: 0, rapid: 0, talk: 0 }, docs: 'Quick', piq: false },
+	{ code: 'josh', name: 'JOSH', when: 'This month', price: 99, days: 30, pick: false, counts: { mini: 6, full: 1, ppdt: 3, gpe: 1, rapid: 3, talk: 2 }, docs: 'Full', piq: false },
+	{ code: 'high-josh', name: 'HIGH JOSH', when: 'In 1 to 2 months', price: 149, days: 60, pick: true, counts: { mini: 6, full: 2, ppdt: 8, gpe: 3, rapid: 10, talk: 5 }, docs: 'Full + sheets', piq: false },
+	{ code: 'full-josh', name: 'FULL JOSH', when: 'Later, or trying again', price: 249, days: 120, pick: false, counts: { mini: 6, full: 3, ppdt: 15, gpe: 6, rapid: 20, talk: 10 }, docs: 'Full + sheets', piq: true }
+];
+export const priceOf = (p: Plan) => (p.price ? `₹${p.price}` : 'Free');

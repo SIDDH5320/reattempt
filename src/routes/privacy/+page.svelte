@@ -16,7 +16,7 @@
 <Seo title="Privacy | {site.name}" description="What this site keeps about you today: only your chosen theme, on your own phone." path="/privacy/" />
 <div class="pale min-h-svh">
 	<Header />
-	<main class="wrap pt-10 pb-10 lg:pt-16">
+	<main id="main" class="wrap pt-10 pb-10 lg:pt-16">
 		<h1 class="display display-xl">Privacy</h1>
 		<dl class="mt-10 max-w-[720px]">
 			{#each parts as [h, t] (h)}<dt class="font-extrabold text-[20px]">{h}</dt><dd class="mb-7">{t}</dd>{/each}

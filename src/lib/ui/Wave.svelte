@@ -4,7 +4,7 @@
 </div>
 
 <style>
-	.wave { position: relative; z-index: 3; height: 46px; margin-top: -45px; overflow: hidden; pointer-events: none; }
+	.wave { position: relative; z-index: 3; height: 46px; margin: -45px 0 -1px; overflow: hidden; pointer-events: none; }
 	svg { display: block; width: max(200%, 1600px); height: 100%; fill: var(--paper); animation: flow 14s linear infinite; }
 	@keyframes flow { to { transform: translateX(-50%); } }
 </style>

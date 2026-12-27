@@ -6,19 +6,21 @@
 	import Footer from '#lib/ui/Footer.svelte';
 	import Header from '#lib/ui/Header.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
+	import Vehicle from '#lib/ui/Vehicle.svelte';
 	import Wave from '#lib/ui/Wave.svelte';
 </script>
 
 <Seo title="SSB tests you can practise: WAT, SRT, TAT, PPDT, GPE | {site.name}" description="How each SSB practice test will run here: what you do and how long you get for WAT, SRT, TAT, SD, PPDT, GPE, Lecturette and interview practice." path="/tests/" />
 <Header />
-<main>
-	<div class="wrap pt-10 pb-24 lg:pt-16 lg:pb-28">
+<main id="main" class="relative overflow-x-clip">
+	<div class="ride"><Vehicle /></div>
+	<div class="wrap relative pt-10 pb-24 lg:pt-16 lg:pb-28">
 		<h1 class="display display-xl text-big max-w-[12ch]">Eight ways to meet the clock</h1>
 		<p class="mt-6 text-[19px] max-w-[46ch]">The full tests are being prepared. Here is how each one will run. You can try one word today.</p>
 		<div class="mt-8"><Button href={resolve('try/')} arrow>Try one word</Button></div>
 	</div>
 	<Wave />
-	<div class="pale">
+	<div class="pale relative">
 		<div class="wrap pt-6 pb-20">
 			<ul>
 				{#each tests as t (t.name)}
@@ -33,3 +35,9 @@
 	</div>
 </main>
 <Footer />
+
+<style>
+	/* Laptops only: a phone needs the space for the button. */
+	.ride { display: none; position: absolute; right: 0; top: 24px; width: 880px; height: 880px; transform: scale(0.58); transform-origin: 100% 0; pointer-events: none; }
+	@media (min-width: 1200px) { .ride { display: block; } }
+</style>

@@ -47,6 +47,7 @@
 	html { background: var(--bg); color: var(--tx); -webkit-text-size-adjust: 100%; }
 	body { font: 500 17px/1.5 var(--font-sans); overflow-x: clip; }
 	:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 6px; }
+	a, button, label, input, summary { touch-action: manipulation; }
 	button { cursor: pointer; }
 }
 

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { labels } from '#lib/config/labels.js';
-	import { plans } from '#lib/config/plans.js';
+	import { freeLine, plans, priceOf } from '#lib/config/plans.js';
 	import { site } from '#lib/config/site.js';
 	import { tests } from '#lib/config/tests.js';
 	import { trial } from '#lib/config/trial.js';
@@ -23,7 +23,8 @@
 		['Will you tell me my marks or my chances?', 'No. Only the board decides that, so we do not pretend to know. Here you learn to spot your own mistakes.'],
 		['Who made this?', 'A fellow aspirant with 10 SSB attempts and 7 conferences. Not a guide, an officer or a psychologist.'],
 		['What happens to what I write?', 'Right now, nothing. Your answer stays on your screen and is gone when you leave the page. It is not saved or sent.'],
-		['When do the full tests open?', `There is no date yet. We will post it on Instagram, ${site.instagramName}. Until then you can try single words, free.`]
+		['When do the full tests open?', `There is no date yet. We will post it on Instagram, ${site.instagramName}. Until then you can try single words, free.`],
+		['What will be free?', `One small set: ${freeLine}. You mark every answer and write the weak ones again. Today, only single words are ready.`]
 	];
 </script>
 
@@ -31,7 +32,7 @@
 
 <div class="hero">
 	<Header home />
-	<main>
+	<main id="main">
 		<h1>
 			<span class="sr-only">{site.name}: {site.tagline}</span>
 			<span class="name" aria-hidden="true">{#each letters as line, l (l)}<span class="row r{l}">{#each line as c, i (i)}<i style="--i:{l * letters[0].length + i}">{c}</i>{/each}</span>{/each}</span>
@@ -122,8 +123,8 @@
 	<ul class="grid gap-3">
 		{#each plans as p (p.code)}
 			<li class={["plan", { pick: p.pick }]}>
-				<span><b>{p.when}</b>{p.name}{p.days ? `, ${p.days} days` : ''}</span>
-				<strong>{p.price ? `₹${p.price}` : 'Free'}</strong>
+				<span><b>{p.when}</b>{p.name}, {p.days ? `${p.days} days` : freeLine}</span>
+				<strong>{priceOf(p)}</strong>
 			</li>
 		{/each}
 	</ul>
@@ -238,8 +239,8 @@
 	@media (min-width: 900px) { .steps { grid-template-columns: 0.8fr 1fr 1fr; margin-top: 72px; } }
 
 	.names { display: flex; flex-direction: column; align-items: flex-start; }
-	.names button { font-size: clamp(46px, 7.2vw, 104px); line-height: 1.02; white-space: nowrap; opacity: 0.5; transition: opacity 0.25s, transform 0.45s var(--pop); text-align: left; }
-	.names button:hover { opacity: 0.75; }
+	.names button { font-size: clamp(46px, 7.2vw, 104px); line-height: 1.02; white-space: nowrap; opacity: 0.72; transition: opacity 0.25s, transform 0.45s var(--pop); text-align: left; }
+	.names button:hover { opacity: 1; }
 	.names .on, .names .on:hover { opacity: 1; color: var(--big); transform: translateX(10px); }
 	.swap { animation: fade 0.45s var(--ease); }
 

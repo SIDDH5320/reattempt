@@ -8,6 +8,7 @@ All timings must be editable from admin later.
 | Test | How it runs |
 |---|---|
 | Mini drill | 15 WAT words, 10 SRT situations in 5 min, 1 TAT picture. About 13 min |
+| Free set | 1 TAT picture, 5 WAT words, 5 SRT situations in 2 min 30 s, 1 PPDT. About 15 min |
 | WAT | 60 words, 15 s each. Next word comes by itself, no going back |
 | SRT | 60 situations, 30 min. Going back allowed |
 | TAT | 11 pictures + 1 blank. Look 30 s, write 4 min. Finishing early allowed |
@@ -44,17 +45,19 @@ Names are placeholders. One-time payment, no auto-renewal.
 |---|---|---|---|---|
 | Price | Free | Rs 99 | Rs 149 | Rs 249 |
 | Days | - | 30 | 60 | 120 |
-| Mini drills | 2 | 6 | 6 | 6 |
+| Free set | Yes | Yes | Yes | Yes |
+| Mini drills | 0 | 6 | 6 | 6 |
 | Full sets | 0 | 1 | 2 | 3 |
 | PPDT | 1 | 3 | 8 | 15 |
-| GPE | 1 | 1 | 3 | 6 |
-| Rapid-fire chains | 1 | 3 | 10 | 20 |
-| Lecturette cards | 1 | 2 | 5 | 10 |
+| GPE | 0 | 1 | 3 | 6 |
+| Rapid-fire chains | 0 | 3 | 10 | 20 |
+| Lecturette cards | 0 | 2 | 5 | 10 |
 | Docs | Quick | Full | Full + sheets | Full + sheets |
 | PIQ practice, mistake trends | No | No | No | Yes |
 
+Changed 27 Dec 2026: Siddh cut the free plan to 1 TAT, 5 WAT, 5 SRT and 1 PPDT. Less quantity, more quality. The free PPDT is the one inside the free set.
 Everyone gets: debrief, writing again, paper mode, themes, export and delete.
-The page opens with "When is your SSB?". The offer comes after the second free debrief. An upgrade costs the difference.
+The page opens with "When is your SSB?". The offer comes after the free debrief. An upgrade costs the difference.
 
 ## Docs (14 modules)
 5 days of SSB, OIR, PPDT, TAT, WAT, SRT, SD, GD, GPE, Lecturette, Ground tasks, PIQ, Interview, Conference.
@@ -73,9 +76,10 @@ Same layout each time: what happens, what goes wrong (free), how to practise (pa
 - "Nobody reads these answers": no admin page may show them. Voice recordings stay on the phone.
 - Count events only as anonymous daily totals: drill started, finished, report opened, rewrite done, returned, plan viewed, paid.
 - A "Get support" link stays visible in the debrief.
-- Under 18: free drills on the phone without an account. A parent creates the account and pays. Mistake trends are off. A lawyer must check this before launch.
+- Under 18: the free set on the phone without an account. A parent creates the account and pays. Mistake trends are off. A lawyer must check this before launch.
 
 ## About the design images
 - `11-account-payment-record.png` still shows old plan names (SORTIE, CAMPAIGN). Use the names above.
+- `10-plans.png` shows the old plans page and "Free drill 2 of 2". The live page and the numbers above win.
 - Names, answers and numbers inside the images are samples, not real data.
 - Images show Blood orange. The other themes change only the colours.
