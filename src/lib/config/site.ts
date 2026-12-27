@@ -13,5 +13,5 @@ export const site = {
 	disclaimer: 'Independent practice tool. Not linked to the SSB or the Armed Forces.',
 	/** Shown in the footer. The sources and licences are in src/lib/assets/PHOTOS.md. Change both when a picture changes. */
 	photoCredits:
-		'Photos: INS Kolkata, Arjun tank and SWiFT drone from the Press Information Bureau, Government of India. Indian Air Force Rafale, photo by Dylan Agbagni (CC0). We removed the backgrounds and painted out some markings. None of them endorse this site.'
+		'Photos: Arjun tank and SWiFT drone from the Press Information Bureau, Government of India. Indian Air Force Rafale, photo by Dylan Agbagni (CC0). Indian Navy destroyer INS Kolkata, public domain photo taken by the U.S. Navy. We removed the backgrounds and painted out some markings. None of them endorse this site.'
 };
