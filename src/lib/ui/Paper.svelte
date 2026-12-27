@@ -5,10 +5,11 @@
 	 * A straight answer sheet: the prompt, the student's line, and the stamp if it was marked.
 	 * `mark` underlines a phrase. `weak` underlines words by number; with `onpick` the student taps them.
 	 * `animate` is the slow entrance on the landing page. `slam` plays the full stamp when the paper appears.
+	 * `deal` is a delay in ms: the paper slides in, then gets a quick stamp. For many papers at once.
 	 */
-	let { word, note = '', line, mark = '', weak = [], onpick, stamp = '', animate = false, slam = false, dim = false }: {
+	let { word, note = '', line, mark = '', weak = [], onpick, stamp = '', animate = false, slam = false, dim = false, deal = -1 }: {
 		word: string; note?: string; line: string; mark?: string; weak?: number[]; onpick?: (word: number) => void;
-		stamp?: string; animate?: boolean; slam?: boolean; dim?: boolean;
+		stamp?: string; animate?: boolean; slam?: boolean; dim?: boolean; deal?: number;
 	} = $props();
 	const at = $derived(mark ? line.indexOf(mark) : -1);
 	const words = $derived(line.split(/\s+/).filter(Boolean));
@@ -18,7 +19,7 @@
 
 {#snippet under(text: string)}<span class="mark">{text}<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 6Q25 1 52 5T99 4" pathLength="1" /></svg></span>{/snippet}
 
-<div bind:this={sheet} class={["paper", { animate, slam, dim, stamped: !!stamp }]}>
+<div bind:this={sheet} class={["paper", { animate, slam, dim, deal: deal >= 0, stamped: !!stamp }]} style:--d="{deal}ms">
 	<div class="top"><span>{word}</span><span>{note}</span></div>
 	{#if onpick}
 		<p class="hand pick">{#each words as w, i (i)}<button type="button" aria-pressed={weak.includes(i)} onclick={() => onpick(i)}>{#if weak.includes(i)}{@render under(w)}{:else}{w}{/if}</button>{' '}{/each}</p>
@@ -50,6 +51,9 @@
 	.ink { left: 50%; top: 50%; background: var(--mark); border-radius: 50%; }
 	.animate .mark path { stroke-dasharray: 1; animation: draw 0.4s 1.9s both var(--ease); vector-effect: none; }
 	.animate .stamp { animation: stamp 0.22s 2.3s both ease-in; transform-origin: center; }
+	.deal { animation: deal var(--t-move) var(--d) both var(--ease); }
+	.deal .stamp { animation: stamp 0.2s calc(var(--d) + 500ms) both ease-in; }
+	@keyframes deal { from { opacity: 0; transform: translateY(24px); } }
 	@keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
 	@keyframes stamp { from { transform: scale(2.8); opacity: 0; } }
 </style>

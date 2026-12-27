@@ -10,6 +10,14 @@ export const say = {
 		keep: { issue: 'You would keep it.', joke: 'Strict examiner, happy student. Rare combination.', fix: 'Try another word and see if it holds.' },
 		done: { issue: 'Same word, second try.', joke: 'In the real test there is no second try, so take it here.', fix: 'Read both. Which one sounds more like you?' }
 	},
+	drill: {
+		promise: 'Your answers stay on this screen. Nothing is saved or sent, so finish it in one sitting.',
+		notMarked: { issue: 'You have not marked this one.', joke: 'The red pen is in your hand.', fix: 'Pick one, or keep the answer.' },
+		allBlank: { issue: 'Every answer is blank.', joke: 'Very clean paper. Nothing to correct, nothing to read.', fix: 'Take it again and write something every time, even four words.' },
+		allKept: { issue: 'You kept every answer you wrote.', joke: 'Either a very good day or a very kind examiner.', fix: 'Read them once more tomorrow, then decide.' },
+		blanks: { issue: 'Your main problem was the clock.', joke: 'The clock is not your enemy. It just does not wait.', fix: 'Take the set again and write a short line first.' },
+		done: { issue: 'Written again.', joke: 'The first try was for the clock. This one was for you.', fix: 'Read both. Keep what sounds like you.' }
+	},
 	notFound: { issue: 'This page does not exist.', joke: 'Wrong room, candidate. It happens.', fix: 'Go back to the start.' }
 };
 export type Message = { issue: string; joke: string; fix: string };

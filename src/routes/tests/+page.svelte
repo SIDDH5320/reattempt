@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { site } from '#lib/config/site.js';
+	import { rounds } from '#lib/config/drill.js';
 	import { tests } from '#lib/config/tests.js';
 	import Button from '#lib/ui/Button.svelte';
 	import Footer from '#lib/ui/Footer.svelte';
@@ -8,6 +9,7 @@
 	import Seo from '#lib/ui/Seo.svelte';
 	import Vehicle from '#lib/ui/Vehicle.svelte';
 	import Wave from '#lib/ui/Wave.svelte';
+	const open = rounds.map((r) => r.name).join(' and ');
 </script>
 
 <Seo title="SSB tests you can practise: WAT, SRT, TAT, PPDT, GPE | {site.name}" description="How each SSB practice test will run here: what you do and how long you get for WAT, SRT, TAT, SD, PPDT, GPE, Lecturette and interview practice." path="/tests/" />
@@ -16,8 +18,8 @@
 	<div class="ride"><Vehicle /></div>
 	<div class="wrap relative pt-10 pb-24 lg:pt-16 lg:pb-28">
 		<h1 class="display display-xl text-big max-w-[12ch]">Eight ways to meet the clock</h1>
-		<p class="mt-6 text-[19px] max-w-[46ch]">The full tests are being prepared. Here is how each one will run. You can try one word today.</p>
-		<div class="mt-8"><Button href={resolve('try/')} arrow>Try one word</Button></div>
+		<p class="mt-6 text-[19px] max-w-[46ch]">The full tests are being prepared. Here is how each one will run. {open} are open today in the free set.</p>
+		<div class="mt-8"><Button href={resolve('drill/')} arrow>Start the free set</Button></div>
 	</div>
 	<Wave />
 	<div class="pale relative">

@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { replaceState } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { rounds, waiting } from '#lib/config/drill.js';
 	import { freeMinutes, freeSet, kinds, plans, plansOpen, priceOf, setNotes } from '#lib/config/plans.js';
 	import { site } from '#lib/config/site.js';
 	import Button from '#lib/ui/Button.svelte';
@@ -12,6 +13,7 @@
 
 	let chosen = $state((plans.find((p) => p.pick) ?? plans[0]).code);
 	const plan = $derived(plans.find((p) => p.code === chosen) ?? plans[0]);
+	const open = rounds.map((r) => r.name).join(' and ');
 	const tiles = $derived(plan.price ? kinds.map((k) => ({ name: k.name, count: plan.counts[k.id] })) : freeSet);
 	const top = Math.max(...plans.map((p) => p.price));
 
@@ -49,8 +51,8 @@
 				<div>{#if plan.pick}<span class="tag">Our pick</span>{/if}<h2>{plan.name}</h2><p>{plan.days ? `${plan.days} days, about ₹${(plan.price / plan.days).toFixed(2)} a day` : `About ${freeMinutes} minutes`}</p></div>
 				{#key chosen}<strong>{priceOf(plan)}</strong>{/key}
 			</div>
-			{#if !plansOpen}<p class="soon"><b>Not open yet, so nothing to pay today.</b> {plan.price ? 'This is the planned price. Pay once, no renewal.' : 'This is the planned free set.'}</p>{/if}
-			<div class="go"><Button href={resolve('try/')} arrow>Try one word, free</Button></div>
+			{#if !plansOpen}<p class="soon"><b>{plan.price ? 'Not open yet, so nothing to pay today.' : 'You can start this today.'}</b> {plan.price ? 'This is the planned price. Pay once, no renewal.' : `${open} are open now. ${waiting.length ? `${waiting.join(' and ')} will join when the pictures are ready.` : ''}`}</p>{/if}
+			<div class="go"><Button href={resolve('drill/')} arrow>Start the free set</Button></div>
 			{#key chosen}
 				<ul class={["tiles", { four: !plan.price }]}>
 					{#each tiles as t, i (t.name)}<li style="--i:{i}"><b>{t.count}</b>{t.name}</li>{/each}
