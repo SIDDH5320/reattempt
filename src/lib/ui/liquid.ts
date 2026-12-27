@@ -7,18 +7,23 @@ export function liquid(empty: number, t: number, height = 5) {
 	return d + 'L100 110Z';
 }
 
-/** Calls `step` with the time in seconds on every frame. Stops when off screen or when the phone asks for less motion. */
+/** Calls `step` with the time in seconds about 30 times a second, which is enough for slow liquid and light on cheap phones. Stops when off screen or when the phone asks for less motion. */
 export function flow(box: Element, step: (t: number) => void) {
 	if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
-	let raf = 0;
+	let raf = 0, last = 0;
+	let timer: ReturnType<typeof setTimeout>;
 	const tick = (now: number) => {
-		step(now / 1000);
 		raf = requestAnimationFrame(tick);
+		if (now - last < 30) return;
+		last = now;
+		step(now / 1000);
 	};
 	const seen = new IntersectionObserver(([e]) => {
 		cancelAnimationFrame(raf);
-		if (e.isIntersecting) raf = requestAnimationFrame(tick);
+		clearTimeout(timer);
+		// A short wait, so a clock that is scrolled straight past costs nothing.
+		if (e.isIntersecting) timer = setTimeout(() => (raf = requestAnimationFrame(tick)), 200);
 	});
 	seen.observe(box);
-	return () => (cancelAnimationFrame(raf), seen.disconnect());
+	return () => (clearTimeout(timer), cancelAnimationFrame(raf), seen.disconnect());
 }

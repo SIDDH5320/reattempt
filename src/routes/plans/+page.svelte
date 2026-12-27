@@ -27,7 +27,7 @@
 	const waves = (el: Element) => flow(el, (now) => {
 		t = now;
 		const goal = plan.counts.full / most;
-		fill += (goal - fill) * 0.09;
+		fill += (goal - fill) * 0.18;
 	});
 	$effect(() => {
 		if (matchMedia('(prefers-reduced-motion: reduce)').matches) fill = plan.counts.full / most;

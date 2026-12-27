@@ -2,15 +2,21 @@ import type { Attachment } from 'svelte/attachments';
 
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Calls `then` once, when enough of the element is on screen. */
-export const seen = (then: () => void, share = 0.35): Attachment => (el) => {
+/**
+ * Calls `then` once, when enough of the element is on screen. With `stay`, only after it has been there that many
+ * milliseconds, so heavier motion does not start for things the student scrolls straight past.
+ */
+export const seen = (then: () => void, share = 0.35, stay = 0): Attachment => (el) => {
+	let timer: ReturnType<typeof setTimeout>;
 	const watch = new IntersectionObserver(([e]) => {
+		clearTimeout(timer);
 		if (!e.isIntersecting) return;
-		watch.disconnect();
-		then();
+		const go = () => (watch.disconnect(), then());
+		if (stay) timer = setTimeout(go, stay);
+		else go();
 	}, { threshold: share });
 	watch.observe(el);
-	return () => watch.disconnect();
+	return () => (clearTimeout(timer), watch.disconnect());
 };
 
 /**

@@ -7,7 +7,7 @@
 </script>
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="box" onpointerenter={(e) => e.pointerType === 'mouse' && run && again()} {@attach seen(again, 0.6)}>
+<div class="box" onpointerenter={(e) => e.pointerType === 'mouse' && run && again()} {@attach seen(again, 0.6, 250)}>
 	{#key run}
 		<svg class={{ play: run }} viewBox="0 0 200 120" aria-hidden="true">
 			{#if name === 'WAT'}
@@ -34,7 +34,8 @@
 </div>
 
 <style>
-	svg { display: block; width: 100%; height: auto; fill: var(--ink); }
+	.box { contain: layout paint; }
+	svg { display: block; width: 100%; height: auto; fill: var(--ink); will-change: transform; }
 	text { font-weight: 900; font-size: 34px; letter-spacing: -0.03em; text-anchor: middle; }
 	.ground { fill: var(--line); }
 	.sheet { fill: var(--sheet); stroke: var(--ink); stroke-width: 3; }
@@ -68,6 +69,6 @@
 	@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 	@keyframes drop { from { opacity: 0; transform: translateY(-14px); } }
 	@keyframes cover { from { transform: translateX(170px); opacity: 0; } }
-	@keyframes haze { from { opacity: 0; filter: blur(14px); } }
+	@keyframes haze { from { opacity: 0; } }
 	@keyframes pop { from { opacity: 0; transform: scale(0.5); } }
 </style>

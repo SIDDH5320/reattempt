@@ -7,7 +7,10 @@
 	const id = $props.id();
 	let box: SVGSVGElement;
 	let t = $state(0);
-	onMount(() => flow(box, (now) => (t = now)));
+	onMount(() => flow(box, (now) => {
+		// An empty or full clock has a flat surface, so there is nothing to move.
+		if (left > 0 && left < total) t = now;
+	}));
 
 	const wave = $derived(liquid(1 - left / total, t));
 	/** The last five seconds turn red. No flashing. */
@@ -23,6 +26,8 @@
 </svg>
 
 <style>
+	/* Its own layer, so a moving surface does not repaint the page around it. */
+	svg { will-change: transform; }
 	path { fill: var(--accent); transition: fill var(--t-move) var(--soft); }
 	text { font-weight: 900; font-size: 38px; letter-spacing: -0.03em; font-feature-settings: 'tnum'; fill: var(--accent-ink); }
 	.low path { fill: var(--low); }

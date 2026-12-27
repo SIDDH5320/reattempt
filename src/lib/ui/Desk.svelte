@@ -30,7 +30,7 @@
 	onDestroy(() => typeof cancelAnimationFrame === 'function' && cancelAnimationFrame(raf));
 </script>
 
-<div class="desk s{step}" {@attach seen(start, 0.4)}>
+<div class="desk s{step}" {@attach seen(start, 0.4, 200)}>
 	<div class="dial"><LiquidClock left={step ? 0 : on ? total * (1 - done) : total * 0.6} {total} size={150} /></div>
 	<div class="one">
 		{#key step > 0 && on}<Paper {word} note={step ? 'You marked this' : 'First try'} line={shows || '\u00a0'} mark={step ? 'is water' : ''} stamp={step ? 'Dictionary' : ''} slam={on} />{/key}

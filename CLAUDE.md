@@ -9,7 +9,7 @@ Read before larger work:
 - `docs/design/*.png`: approved screens. Open the matching image before building a screen
 
 ## Status
-Built: landing, `/try` (one word, works fully), `/tests`, `/plans` (information only), `/privacy`, 404, four themes.
+Built: landing, `/try` (one word, works fully), `/drill` (the free set: WAT and SRT work, TAT and PPDT stay hidden until a picture is added in `config/drill.ts`), `/tests`, `/plans` (information only), `/privacy`, 404, four themes.
 Not built: login, database, admin, full tests, saved answers, payments, docs, user guide.
 
 **Current scope: only the public website.** Do not add login, database or payment until Siddh asks. He has no test content yet and will supply it.
@@ -50,7 +50,7 @@ Run check, test and build after every change.
 7. Imports use `#lib/...js`, not `$lib`.
 8. Use `class={[...]}` or `class={{...}}`, not the `class:` directive.
 9. If you change a theme's background, change it in `app.css`, `theme/index.ts` and `app.html`.
-10. Landing page script stays under 100 KB compressed (about 50 KB now). Ask before adding a package.
+10. Landing page script stays under 100 KB compressed (about 64 KB now). Ask before adding a package.
 
 ## Design rules
 - Bold, flat colour fields, very large type, one big photo of a real vehicle, liquid motion. Never quiet, off-white and serif: Siddh rejected that as boring and not premium.
@@ -61,6 +61,7 @@ Run check, test and build after every change.
 - Cards, papers and the red stamp are all straight. Nothing like a label or card tilts.
 - Corrections are always `--mark` (#b8200f) on a pale card.
 - During a test show only the prompt, the clock and the answer. Only the clock and the change of word may move.
+- Motion: liquid, stamp and rise only, using the `--t-*` times in `app.css`. Vehicles move the way their nose points (`--go`). Use `seen()` with a `stay` time for anything that repaints, so fast scrolling stays smooth.
 - Mobile first: check 360x640, 390x700 (Instagram's browser), 390x844, 1366x650 and 1440x900. The main button must be on the first screen, with no sideways scroll.
 - Touch targets at least 44px, visible focus, and `prefers-reduced-motion` respected.
 
@@ -88,6 +89,6 @@ Run check, test and build after every change.
 
 ## Still open
 - Domain: `url` in `src/lib/config/site.ts` is empty. Setting it turns on the canonical link, sitemap and share picture.
-- The five trial words were written by Claude and are placeholders.
+- The five trial words, and the free set's words and situations, were written by Claude and are placeholders.
 - Plan names are placeholders. Prices and limits are approved.
 - `npm install` inside OneDrive can fail with EPERM or EBUSY. Pause OneDrive syncing and retry.
