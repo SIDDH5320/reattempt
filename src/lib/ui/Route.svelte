@@ -1,11 +1,11 @@
 <script lang="ts">
-	/** A map route with one stop for each part. `at` is the stop the student is on. It draws itself once. */
-	let { stops, at = -1 }: { stops: { name: string; note?: string }[]; at?: number } = $props();
+	/** A map route with one stop for each part. `at` is the stop the student is on. `grow` is the name that becomes the next big heading. It draws itself once. */
+	let { stops, at = -1, grow = -1 }: { stops: { name: string; note?: string }[]; at?: number; grow?: number } = $props();
 </script>
 
 <ol style="--n:{stops.length}">
 	{#each stops as s, i (s.name)}
-		<li class={{ gone: i < at, now: i === at }} aria-current={i === at ? 'step' : undefined} style="--i:{i}"><b>{s.name}</b>{#if s.note}<span>{s.note}</span>{/if}</li>
+		<li class={{ gone: i < at, now: i === at }} aria-current={i === at ? 'step' : undefined} style="--i:{i}"><b style:view-transition-name={i === grow ? 'round' : undefined}>{s.name}</b>{#if s.note}<span>{s.note}</span>{/if}</li>
 	{/each}
 </ol>
 

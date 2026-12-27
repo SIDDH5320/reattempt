@@ -68,8 +68,10 @@
 
 /* Theme change: the new colours rise like liquid (see lib/theme). */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* Going back: the old page is on top while it drains away (see routes/+layout). */
+.draining::view-transition-old(root) { z-index: 1; }
 /* The answer box turns into the paper when time is up. */
-::view-transition-group(answer) { animation-duration: 0.48s; animation-timing-function: var(--ease); }
+::view-transition-group(answer), ::view-transition-group(round) { animation-duration: 0.48s; animation-timing-function: var(--ease); }
 
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }

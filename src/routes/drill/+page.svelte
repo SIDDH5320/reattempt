@@ -73,7 +73,8 @@
 		people = [];
 		hero = r = 0;
 		title = '';
-		go('orders');
+		if (screen === 'start' && !calm() && document.startViewTransition) document.startViewTransition(() => go('orders'));
+		else go('orders');
 	}
 	function begin() {
 		run = runner(round.steps.map((s) => s.seconds));
@@ -152,13 +153,13 @@
 		{#if screen === 'start'}
 			<h1 bind:this={heading} tabindex="-1" class="display text-[clamp(44px,12vw,92px)] text-big outline-none">The free set</h1>
 			<p class="mt-5 text-[20px] max-w-[34ch]">{answersInAll} answers. About {clockMinutes} minutes on the clock. Then you mark your own paper.</p>
-			<div class="mt-8 max-w-[560px]"><Route stops={[...rounds.map((x) => ({ name: x.name, note: x.count })), { name: 'Mark', note: 'your paper' }]} /></div>
+			<div class="mt-8 max-w-[560px]"><Route stops={[...rounds.map((x) => ({ name: x.name, note: x.count })), { name: 'Mark', note: 'your paper' }]} grow={0} /></div>
 			<div class="act"><Button onclick={start} arrow>Start the set</Button></div>
 			<p class="mt-5 text-[16px] max-w-[46ch]">{say.drill.promise}</p>
 			{#if waiting.length}<p class="mt-2 text-[16px]">{waiting.join(' and ')} will join when {waiting.length > 1 ? 'their pictures are' : 'its picture is'} ready.</p>{/if}
 		{:else if screen === 'orders'}
 			<Route stops={[...rounds.map((x) => ({ name: x.name })), { name: 'Mark' }]} at={r} />
-			<h1 bind:this={heading} tabindex="-1" class="orders display text-big outline-none"><span>{round.name}</span></h1>
+			<h1 bind:this={heading} tabindex="-1" class="orders display text-big outline-none"><span style:view-transition-name={r ? undefined : 'round'}>{round.name}</span></h1>
 			<p class="mt-4 text-[20px] font-extrabold">{round.count}, {round.time}</p>
 			<p class="mt-2 text-[18px]">{round.orders}</p>
 			<div class="act"><Button onclick={begin}>Begin {round.name}</Button></div>
@@ -268,7 +269,7 @@
 	.time { overflow: hidden; }
 	.time span { display: block; animation: rise var(--t-page) both var(--pop); }
 	.orders { margin-top: 34px; font-size: clamp(92px, 32vw, 210px); line-height: 0.86; overflow: hidden; }
-	.orders span { display: block; animation: rise var(--t-move) both var(--ease); }
+	.orders span { display: block; width: fit-content; animation: rise var(--t-move) both var(--ease); }
 	.ticks { display: flex; gap: 5px; margin: 12px 0 18px; }
 	.ticks i { flex: 1; height: 6px; border-radius: 6px; background: var(--line); }
 	.ticks .on { background: var(--ink); }

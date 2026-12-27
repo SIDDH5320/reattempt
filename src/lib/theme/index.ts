@@ -29,7 +29,7 @@ function apply(id: ThemeId) {
 }
 
 /** A liquid edge that rises from the bottom (p = 0) to the top (p = 1). */
-function liquid(p: number, w: number, h: number) {
+export function liquid(p: number, w: number, h: number) {
 	const amp = Math.min(60, h * 0.06) * Math.sin(Math.PI * p) ** 0.7;
 	const y = h + 70 - (h + 140) * p;
 	const pts = Array.from({ length: 41 }, (_, i) => {

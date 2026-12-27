@@ -6,15 +6,32 @@
 	import { freeMinutes, freeSet, kinds, plans, plansOpen, priceOf, setNotes } from '#lib/config/plans.js';
 	import { site } from '#lib/config/site.js';
 	import Button from '#lib/ui/Button.svelte';
+	import Contours from '#lib/ui/Contours.svelte';
 	import Footer from '#lib/ui/Footer.svelte';
 	import Header from '#lib/ui/Header.svelte';
+	import { flow, liquid } from '#lib/ui/liquid.js';
+	import Rise from '#lib/ui/Rise.svelte';
+	import Roll from '#lib/ui/Roll.svelte';
+	import { rise } from '#lib/ui/seen.js';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Wave from '#lib/ui/Wave.svelte';
 
 	let chosen = $state((plans.find((p) => p.pick) ?? plans[0]).code);
 	const plan = $derived(plans.find((p) => p.code === chosen) ?? plans[0]);
 	const open = rounds.map((r) => r.name).join(' and ');
-	const tiles = $derived(plan.price ? kinds.map((k) => ({ name: k.name, count: plan.counts[k.id] })) : freeSet);
+	const small = kinds.filter((k) => k.id !== 'full');
+	const most = Math.max(...plans.map((p) => p.counts.full));
+	/** The liquid in the big tile rises to the number of full sets. */
+	let fill = $state(0);
+	let t = $state(0);
+	const waves = (el: Element) => flow(el, (now) => {
+		t = now;
+		const goal = plan.counts.full / most;
+		fill += (goal - fill) * 0.09;
+	});
+	$effect(() => {
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) fill = plan.counts.full / most;
+	});
 	const top = Math.max(...plans.map((p) => p.price));
 
 	// The chosen plan sits in the address, so /plans/#josh can be shared.
@@ -39,7 +56,7 @@
 		<fieldset>
 			<legend class="sr-only">When is your SSB?</legend>
 			{#each plans as p (p.code)}
-				<label class="when">
+				<label class="when" id={p.code}>
 					<input class="sr-only" type="radio" name="when" value={p.code} bind:group={chosen} onchange={() => replaceState(`#${p.code}`, {})} />
 					<span>{p.when}</span>
 				</label>
@@ -49,26 +66,35 @@
 		<section class="pass" aria-label="The plan for you">
 			<div class="head" aria-live="polite">
 				<div>{#if plan.pick}<span class="tag">Our pick</span>{/if}<h2>{plan.name}</h2><p>{plan.days ? `${plan.days} days, about ₹${(plan.price / plan.days).toFixed(2)} a day` : `About ${freeMinutes} minutes`}</p></div>
-				{#key chosen}<strong>{priceOf(plan)}</strong>{/key}
+				<strong><Roll value={priceOf(plan)} /></strong>
 			</div>
 			{#if !plansOpen}<p class="soon"><b>{plan.price ? 'Not open yet, so nothing to pay today.' : 'You can start this today.'}</b> {plan.price ? 'This is the planned price. Pay once, no renewal.' : `${open} are open now. ${waiting.length ? `${waiting.join(' and ')} will join when the pictures are ready.` : ''}`}</p>{/if}
 			<div class="go"><Button href={resolve('drill/')} arrow>Start the free set</Button></div>
-			{#key chosen}
-				<ul class={["tiles", { four: !plan.price }]}>
-					{#each tiles as t, i (t.name)}<li style="--i:{i}"><b>{t.count}</b>{t.name}</li>{/each}
+			{#if plan.price}
+				<ul class="tiles">
+					<li class="full" {@attach waves}>
+						<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={liquid(1 - fill * 0.86, t / 2, 6)} /></svg>
+						<b><Roll value={plan.counts.full} /></b><span>Full {plan.counts.full === 1 ? 'set' : 'sets'}</span>
+					</li>
+					{#each small as k (k.id)}<li><b><Roll value={plan.counts[k.id]} /></b>{k.name}</li>{/each}
 				</ul>
-			{/key}
+			{:else}
+				<ul class="tiles four">
+					{#each freeSet as f, i (f.name)}<li style="--i:{i}"><b>{f.count}</b>{f.name}</li>{/each}
+				</ul>
+			{/if}
 			<p class="docs">{plan.docs === 'Full + sheets' ? 'Full docs with printable sheets' : `${plan.docs} docs`}{plan.piq ? ', PIQ practice and mistake trends' : ''}</p>
 		</section>
 	</div>
 	<Wave />
 
-	<section class="pale">
-		<div class="wrap pt-12 pb-20 lg:pt-20 lg:pb-28">
-			<h2 class="display display-xl max-w-[13ch]">Free is small on purpose</h2>
+	<section class="pale relative">
+		<Contours />
+		<div class="wrap relative pt-12 pb-20 lg:pt-20 lg:pb-28">
+			<h2 class="display display-xl max-w-[13ch]"><Rise text="Free is small on purpose" /></h2>
 			<p class="mt-6 text-[19px] max-w-[48ch]">Five answers you mark properly teach more than sixty you forget. The free set will take about {freeMinutes} minutes. Then you mark every answer and write the weak ones again.</p>
 			<ul class="free">
-				{#each freeSet as t (t.name)}<li><b>{t.count}</b><span><strong>{t.name}</strong>{t.unit}</span></li>{/each}
+				{#each freeSet as t, i (t.name)}<li {@attach rise(i * 80, 60)}><b>{t.count}</b><span><strong>{t.name}</strong>{t.unit}</span></li>{/each}
 			</ul>
 
 			<h2 class="display display-l mt-20 lg:mt-28">Compare all four</h2>
@@ -99,7 +125,8 @@
 	/* ---- Pick a date, see one plan ---- */
 	.hero { padding-top: 16px; padding-bottom: 84px; }
 	fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
-	.when { display: flex; align-items: center; min-height: 56px; padding: 8px 14px; border: 2.5px solid currentColor; border-radius: 11px; font-weight: 800; font-size: 16.5px; line-height: 1.15; cursor: pointer; transition: background-color 0.25s, color 0.25s; }
+	/* A link such as /plans/#josh picks the plan without scrolling past the heading. */
+	.when { scroll-margin-top: 100vh; display: flex; align-items: center; min-height: 56px; padding: 8px 14px; border: 2.5px solid currentColor; border-radius: 11px; font-weight: 800; font-size: 16.5px; line-height: 1.15; cursor: pointer; transition: background-color 0.25s, color 0.25s; }
 	.when:has(:checked) { background: var(--tx); color: var(--bg); border-color: var(--tx); }
 	.when:has(:focus-visible) { outline: 3px solid var(--tx); outline-offset: 3px; }
 
@@ -108,14 +135,19 @@
 	.pass h2 { font-weight: 900; font-size: 21px; letter-spacing: -0.02em; line-height: 1.1; }
 	.tag { display: inline-block; margin-bottom: 7px; padding: 3px 8px; border-radius: 6px; background: var(--ink); color: var(--sheet); font-weight: 750; font-size: 13px; line-height: 1.3; }
 	.head p { font-size: 14.5px; line-height: 1.3; margin-top: 4px; }
-	.head strong { font-weight: 900; font-stretch: 104%; font-size: clamp(60px, 18vw, 76px); letter-spacing: -0.05em; line-height: 0.9; animation: grow 0.45s both var(--pop); transform-origin: 100% 100%; }
+	.head strong { font-weight: 900; font-stretch: 104%; font-size: clamp(60px, 18vw, 76px); letter-spacing: -0.05em; line-height: 0.9; }
 	.soon { font-size: 14.5px; line-height: 1.35; margin-top: 12px; }
 	.go { margin-top: 12px; }
 	.go :global(.btn) { width: 100%; }
-	.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-	.tiles.four { grid-template-columns: 1fr 1fr; }
-	.tiles li { display: flex; flex-direction: column; justify-content: space-between; min-height: 92px; padding: 11px 12px 10px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 750; font-size: 14px; line-height: 1.15; animation: grow 0.4s calc(var(--i) * 0.04s) both var(--pop); }
-	.tiles b { font-weight: 900; font-size: 46px; letter-spacing: -0.05em; line-height: 0.9; }
+	.tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px; }
+	.tiles li:nth-child(n + 2) { grid-column: span 2; } .tiles li:nth-child(n + 5) { grid-column: span 3; }
+	.tiles.four { grid-template-columns: 1fr 1fr; } .tiles.four li { grid-column: auto; }
+	.tiles li { display: flex; flex-direction: column; justify-content: space-between; min-height: 82px; padding: 11px 12px 10px; border-radius: 12px; background: var(--paper); font-weight: 750; font-size: 14px; line-height: 1.15; }
+	.tiles.four li { min-height: 129px; background: var(--accent); color: var(--accent-ink); animation: grow 0.4s calc(var(--i) * 0.04s) both var(--pop); }
+	.tiles .full { position: relative; grid-column: 1 / -1; flex-direction: row; align-items: center; min-height: 96px; background: var(--line); color: var(--accent-ink); overflow: hidden; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+	.full svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--accent); }
+	.full :is(b, span) { position: relative; } .tiles .full b { font-size: 68px; }
+	.tiles b { font-weight: 900; font-size: 38px; letter-spacing: -0.05em; line-height: 0.9; }
 	.docs { margin-top: 12px; font-weight: 700; font-size: 15.5px; line-height: 1.3; }
 	@keyframes grow { from { transform: scale(0.8); opacity: 0; } }
 
@@ -130,8 +162,9 @@
 		.pass h2 { font-size: 27px; }
 		.head p, .soon, .docs { font-size: 16px; }
 		.head strong { font-size: clamp(88px, 8.4vw, 120px); }
-		.tiles li { min-height: 108px; padding: 13px 15px 12px; font-size: 16px; }
-		.tiles b { font-size: 58px; }
+		.tiles li { min-height: 92px; padding: 13px 15px 12px; font-size: 16px; }
+		.tiles.four li { min-height: 146px; }
+		.tiles b { font-size: 46px; } .tiles .full { min-height: 112px; font-size: 24px; } .tiles .full b { font-size: 84px; }
 	}
 
 	/* ---- The free set ---- */
