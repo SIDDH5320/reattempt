@@ -55,7 +55,7 @@ Run check, test and build after every change.
 ## Design rules
 - Bold, flat colour fields, very large type, one big photo of a real vehicle, liquid motion. Never quiet, off-white and serif: Siddh rejected that as boring and not premium.
 - Themes: Blood orange (main), Blueberry, Lemon, Violet.
-- The landing picture changes with the theme: Rafale (orange), INS Kolkata (blueberry), Arjun tank (lemon), DRDO SWiFT drone (violet). Every vehicle must be one India uses or makes, and the drone must be Indian-made. Siddh wants real photos, not drawings, and nothing pointing down. `docs/design/01` and `02` still show the old stopwatch.
+- The landing picture changes with the theme: Rafale (orange), INS Kolkata (blueberry), Arjun tank (lemon), DRDO SWiFT drone (violet). Every vehicle must be one India uses or makes, and the drone must be Indian-made. Use an Indian source for the photo where one exists. Hovering or tapping it shows its specs (`VehicleStage.svelte`, facts in `config/vehicles.ts` from official pages only). The Specs button shows only on touch screens and on keyboard focus: Siddh does not want it with a mouse. The vehicle drifts with the mouse but never tilts. Siddh wants real photos, not drawings, and nothing pointing down. `docs/design/01` and `02` still show the old stopwatch.
 - Use only photos whose licence allows a paid site. Paint out flags, roundels, crests and unit marks. Record each one in `src/lib/assets/PHOTOS.md` and the footer credit.
 - Fonts: Archivo for everything, Kalam only for the student's handwriting. They are cut down to English letters and the rupee sign, so other characters need a new font file.
 - Cards, papers and the red stamp are all straight. Nothing like a label or card tilts.

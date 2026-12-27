@@ -5,16 +5,39 @@
 	import { site } from '#lib/config/site.js';
 	import { tests } from '#lib/config/tests.js';
 	import { trial } from '#lib/config/trial.js';
+	import { clockMinutes, rounds } from '#lib/config/drill.js';
 	import Button from '#lib/ui/Button.svelte';
+	import Contours from '#lib/ui/Contours.svelte';
+	import Desk from '#lib/ui/Desk.svelte';
 	import Footer from '#lib/ui/Footer.svelte';
 	import Header from '#lib/ui/Header.svelte';
 	import LiquidClock from '#lib/ui/LiquidClock.svelte';
 	import Paper from '#lib/ui/Paper.svelte';
+	import Rise from '#lib/ui/Rise.svelte';
+	import Sample from '#lib/ui/Sample.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
+	import { rise, seen } from '#lib/ui/seen.js';
 	import Vehicle from '#lib/ui/Vehicle.svelte';
+	import VehicleStage from '#lib/ui/VehicleStage.svelte';
 	import Wave from '#lib/ui/Wave.svelte';
 
+	const open = rounds.map((r) => r.name).join(' and ');
+	const steps = [
+		['Sit the clock', `One word, ${trial.secondsPerWord} seconds, no pause button. When time is up, the writing stops, even if your sentence has not.`],
+		['Mark your own paper', 'Read your answers with the clock off. Name what went wrong, or keep the answer.'],
+		['Write it again', 'We never hand you a ready-made answer. Then everyone would write the same one, including you.']
+	];
+	/** The step in the middle of the screen. The desk beside it follows. */
+	let step = $state(0);
+	const follow = (i: number) => (el: Element) => {
+		const watch = new IntersectionObserver(([e]) => e.isIntersecting && (step = i), { rootMargin: '-50% 0px -50% 0px' });
+		watch.observe(el);
+		return () => watch.disconnect();
+	};
+
 	let picked = $state(0);
+	/** The stamp falls when the section is first seen, and on every tap. */
+	let stamping = $state(false);
 	const label = $derived(labels[picked]);
 	const letters = site.nameLines.map((l) => [...l]);
 
@@ -23,8 +46,8 @@
 		['Will you tell me my marks or my chances?', 'No. Only the board decides that, so we do not pretend to know. Here you learn to spot your own mistakes.'],
 		['Who made this?', 'A fellow aspirant with 10 SSB attempts and 7 conferences. Not a guide, an officer or a psychologist.'],
 		['What happens to what I write?', 'Right now, nothing. Your answer stays on your screen and is gone when you leave the page. It is not saved or sent.'],
-		['When do the full tests open?', `There is no date yet. We will post it on Instagram, ${site.instagramName}. Until then you can try single words, free.`],
-		['What will be free?', `One small set: ${freeLine}. You mark every answer and write the weak ones again. Today, only single words are ready.`]
+		['When do the full tests open?', `There is no date yet. We will post it on Instagram, ${site.instagramName}. Until then the free set is open: ${open}.`],
+		['What will be free?', `One small set: ${freeLine}. You mark every answer and write the weak ones again. Today, ${open} are open.`]
 	];
 </script>
 
@@ -37,12 +60,12 @@
 			<span class="sr-only">{site.name}: {site.tagline}</span>
 			<span class="name" aria-hidden="true">{#each letters as line, l (l)}<span class="row r{l}">{#each line as c, i (i)}<i style="--i:{l * letters[0].length + i}">{c}</i>{/each}</span>{/each}</span>
 		</h1>
-		<div class="ride"><div class="arrive"><Vehicle /></div></div>
+		<VehicleStage />
 		<div class="card"><Paper word="7. Delay" note="You marked this" line="We should never delay our work." mark="should" stamp="Gyaan" animate /></div>
 		<p class="say a"><span>ONE</span><span>WORD</span></p>
 		<p class="say b"><span>{trial.secondsPerWord}</span><span>SEC</span></p>
 		<div class="cta">
-			<p class="lead">Sit the clock. Mark your own paper. Write it again.</p>
+			<p class="lead"><b>Practise the SSB psychology tests.</b> Sit the clock. Mark your own paper. Write it again.</p>
 			<Button href={resolve('try/')} arrow>Try one word</Button>
 			<p class="small">Free. No login needed.<span><br />Not linked to the SSB or the Armed Forces.</span></p>
 		</div>
@@ -51,43 +74,41 @@
 </div>
 <Wave />
 
-<section class="pale">
-	<div class="wrap pt-12 pb-20 lg:pt-20 lg:pb-28">
-		<h2 class="display display-xl max-w-[12ch]">You are the examiner here</h2>
-		<ol class="steps">
-			<li>
-				<div class="show"><LiquidClock left={9} total={15} size={150} /></div>
-				<h3>Sit the clock</h3>
-				<p>One word, {trial.secondsPerWord} seconds, no pause button. When time is up, the writing stops, even if your sentence has not.</p>
-			</li>
-			<li>
-				<div class="show"><Paper word="Rain" line="Rain is water falling from clouds." mark="is water" stamp="Dictionary" /></div>
-				<h3>Mark your own paper</h3>
-				<p>Read your answers with the clock off. Tick what went wrong, or keep the answer.</p>
-			</li>
-			<li>
-				<div class="show"><Paper word="Rain" note="Second try" line="Your line goes here" /></div>
-				<h3>Write it again</h3>
-				<p>We never hand you a ready-made answer. Then everyone would write the same one, including you.</p>
-			</li>
-		</ol>
+<section class="pale story">
+	<Contours />
+	<div class="wrap relative pt-12 pb-16 lg:pt-20 lg:pb-10">
+		<h2 class="display display-xl max-w-[12ch]"><Rise text="You are the examiner here" /></h2>
+		<div class="tour">
+			<ol>
+				{#each steps as [title, text], i (title)}
+					<li class={{ now: i === step }} {@attach follow(i)}>
+						<div class="own"><Desk step={i} /></div>
+						<b class="num display" aria-hidden="true">{i + 1}</b>
+						<h3 class="display">{title}</h3>
+						<p>{text}</p>
+					</li>
+				{/each}
+			</ol>
+			<div class="fixed-desk" aria-hidden="true"><Desk {step} /></div>
+		</div>
 	</div>
 </section>
 
-<section class="mistakes">
-	<div class="wrap py-20 lg:py-28 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:items-center">
+<section class="mistakes relative overflow-x-clip">
+	<Contours />
+	<div class="wrap relative py-20 lg:py-28 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:items-center">
 		<div>
 			<h2 class="text-[19px] font-bold mb-4">Every mistake has a name. Tap one.</h2>
 			<div class="names" role="group" aria-label="Mistakes">
 				{#each labels as l, i (l.id)}
-					<button type="button" class={["display", { on: i === picked }]} aria-pressed={i === picked} onclick={() => (picked = i)}>{l.name}</button>
+					<button type="button" class={["display", { on: i === picked }]} aria-pressed={i === picked} onclick={() => ((picked = i), (stamping = true))}><Rise text={l.name} /></button>
 				{/each}
 			</div>
 		</div>
-		<div aria-live="polite">
-			{#key label.id}
+		<div aria-live="polite" {@attach seen(() => (stamping = true), 0.5)}>
+			{#key `${label.id}${stamping}`}
 				<div class="swap">
-					<Paper word={label.word} line={label.line} mark={label.mark} stamp={label.name} />
+					<Paper word={label.word} line={label.line} mark={label.mark} stamp={label.name} slam={stamping} />
 					<p class="mt-7 text-[18px]"><b class="block text-[23px] leading-tight font-extrabold mb-1">{label.issue}</b>{label.joke} <b class="font-bold">{label.fix}</b></p>
 				</div>
 			{/key}
@@ -96,47 +117,59 @@
 </section>
 <Wave />
 
-<section class="pale">
+<section class="pale relative">
 	<div class="wrap pt-12 pb-20 lg:pt-20 lg:pb-28">
 		<div class="flex flex-wrap items-end justify-between gap-6">
-			<h2 class="display display-xl max-w-[11ch]">Psychology, plan, talk, interview</h2>
-			<a class="link text-[18px]" href={resolve('tests/')}>See how each test runs</a>
+			<h2 class="display display-xl max-w-[11ch]"><Rise text="Psychology, plan, talk, interview" /></h2>
+			<a class="link inline-flex min-h-11 items-center text-[18px]" href={resolve('tests/')}>See how each test runs</a>
 		</div>
-		<ul class="mt-12 border-t-2 border-ink">
-			{#each tests as t (t.name)}
-				<li class="grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-x-8 gap-y-1 py-4 lg:py-5 border-b-2 border-line sm:items-baseline">
-					<b class="font-black text-[27px] lg:text-[34px] leading-none tracking-[-0.03em]">{t.name}</b>
+		<ul class="tests">
+			{#each tests as t, i (t.name)}
+				{@const ready = rounds.some((r) => r.name === t.name)}
+				<li {@attach rise((i % 4) * 70)}>
+					<Sample name={t.name} />
+					<b>{t.name}</b>
 					<span>{t.time}</span>
+					{#if ready}<em>Open now</em>{/if}
 				</li>
 			{/each}
 		</ul>
-		<p class="mt-6 font-bold">These are being prepared. One word is ready now.</p>
+		<div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+			<Button href={resolve('drill/')} arrow>Take the free set</Button>
+			<p class="font-bold">{open}, about {clockMinutes} minutes. The rest are being prepared.</p>
+		</div>
 	</div>
 </section>
 
-<section class="wrap py-20 lg:py-28 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:items-center">
-	<div>
-		<h2 class="display display-xl text-big">When is your SSB?</h2>
-		<p class="mt-6 text-[19px] max-w-[34ch]">Pay once, for the days you need. No renewal. Plans are not open yet, so there is nothing to pay today.</p>
-		<div class="mt-8"><Button href={resolve('plans/')} kind="line">Compare all four</Button></div>
+<section class="when relative overflow-x-clip">
+	<div class="cross"><Vehicle /></div>
+	<div class="wrap relative py-20 lg:py-32 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:items-end">
+		<div>
+			<h2 class="display display-xl text-big"><Rise text="When is your SSB?" /></h2>
+			<p class="mt-6 text-[19px] max-w-[34ch]">Pay once, for the days you need. No renewal. Plans are not open yet, so there is nothing to pay today.</p>
+			<div class="mt-8"><Button href={resolve('plans/')} kind="line">Compare all four</Button></div>
+		</div>
+		<ul class="grid gap-3">
+			{#each plans as p, i (p.code)}
+				<li {@attach rise(i * 80)}>
+					<a class={["plan", { pick: p.pick }]} href={resolve(`plans/#${p.code}`)}>
+						<span><b>{p.when}</b>{p.name}, {p.days ? `${p.days} days` : freeLine}</span>
+						<strong>{priceOf(p)}</strong>
+					</a>
+				</li>
+			{/each}
+		</ul>
 	</div>
-	<ul class="grid gap-3">
-		{#each plans as p (p.code)}
-			<li class={["plan", { pick: p.pick }]}>
-				<span><b>{p.when}</b>{p.name}, {p.days ? `${p.days} days` : freeLine}</span>
-				<strong>{priceOf(p)}</strong>
-			</li>
-		{/each}
-	</ul>
 </section>
 <Wave />
 
-<section class="pale">
-	<div class="wrap pt-12 pb-20 lg:pt-20 lg:pb-28 grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-		<h2 class="display display-l">Fair questions</h2>
+<section class="pale relative">
+	<Contours />
+	<div class="wrap relative pt-12 pb-20 lg:pt-20 lg:pb-28 grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+		<h2 class="display display-xl self-start lg:sticky lg:top-16"><Rise text="Fair questions" /></h2>
 		<div class="border-t-2 border-ink">
-			{#each questions as [q, a] (q)}
-				<details class="border-b-2 border-line">
+			{#each questions as [q, a], i (q)}
+				<details class="border-b-2 border-line" {@attach rise(i * 50, 18)}>
 					<summary class="flex justify-between items-center gap-6 py-4 min-h-14 font-extrabold text-[19px] leading-tight cursor-pointer list-none [&::-webkit-details-marker]:hidden">{q}<i aria-hidden="true"></i></summary>
 					<p class="pb-6 max-w-[58ch]">{a}</p>
 				</details>
@@ -145,9 +178,18 @@
 	</div>
 </section>
 
-<section class="wrap pt-20 pb-6 lg:pt-28">
-	<h2 class="display display-xl text-big">Your word is waiting</h2>
-	<div class="mt-8"><Button href={resolve('try/')} arrow>Try one word</Button></div>
+<section class="last relative overflow-x-clip">
+	<Contours />
+	<div class="wrap relative pt-20 pb-10 lg:pt-32 lg:pb-16 grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:items-center">
+		<div>
+			<h2 class="display giant text-big"><Rise text="Your word is waiting" /></h2>
+			<div class="mt-10 flex flex-wrap gap-3"><Button href={resolve('try/')} arrow>Try one word</Button><Button href={resolve('drill/')} kind="line">Take the free set</Button></div>
+		</div>
+		<div class="blank" aria-hidden="true" {@attach rise(150, 60)}>
+			<div class="dial"><LiquidClock left={trial.secondsPerWord} total={trial.secondsPerWord} size={132} /></div>
+			<Paper word="Your word" note="{trial.secondsPerWord} seconds" line=" " /><i></i>
+		</div>
+	</div>
 </section>
 <Footer />
 
@@ -159,8 +201,6 @@
 	.row i { font-style: normal; display: inline-block; animation: rise 0.65s calc(0.05s + var(--i) * 0.05s) both var(--pop); }
 	.r0 { font-size: 38.6vw; line-height: 0.75; padding: 0.02em 0 0.01em 0.045em; margin-top: 6px; }
 	.r1 { font-size: 17.7vw; line-height: 0.79; padding-left: 0.07em; margin-top: 10px; }
-	.ride { position: absolute; left: 50%; top: 172px; width: 880px; height: 880px; margin-left: -440px; transform: scale(0.534); transform-origin: 50% 0; pointer-events: none; }
-	.arrive { animation: arrive 0.9s 0.45s both var(--ease); }
 	.card { position: absolute; right: 16px; top: 474px; width: min(284px, 78vw); animation: card 0.6s 1.2s both var(--pop); }
 	.card :global(p) { font-size: 17.5px; white-space: nowrap; }
 	.card :global(.paper) { padding: 10px 14px 46px; }
@@ -173,11 +213,11 @@
 	.say span + span { animation-delay: 1s; }
 	.cta { position: absolute; left: 18px; right: 18px; top: 708px; text-align: center; animation: fade 0.5s 0.8s both; }
 	.cta :global(.btn) { width: 100%; }
-	.lead { display: none; }
+	.lead { font-size: 19px; line-height: 1.3; margin-bottom: 14px; text-align: left; }
+	.lead b { display: block; font-weight: 900; font-size: 22px; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 3px; }
 	.small { font-size: 13px; line-height: 1.4; margin-top: 8px; }
 	.free { display: none; }
 	@keyframes rise { from { transform: translateY(112%); } }
-	@keyframes arrive { from { transform: translate(45%, -45%) scale(0.5); opacity: 0; } 40% { opacity: 1; } }
 	@keyframes card { from { transform: translateX(120%); } }
 	@keyframes left { from { transform: translateX(-130%); } }
 	@keyframes right { from { transform: translateX(130%); } }
@@ -188,19 +228,16 @@
 		.hero { height: max(600px, 100svh); }
 		.name { display: flex; justify-content: center; margin-top: 4px; }
 		.name .row { font-size: 13.35vw; line-height: 0.79; padding: 0; margin: 0; }
-		.ride { top: 82px; transform: scale(0.43); }
 		.card, .say { top: auto; }
 		.card { bottom: 266px; }
 		.say { bottom: 158px; }
 		.cta { top: auto; bottom: 48px; }
 	}
-	@media (max-width: 699px) and (max-height: 680px) { .ride { top: 66px; transform: scale(0.37); } }
 	@media (min-width: 700px) {
 		.hero { height: 1000px; }
 		.name { display: flex; justify-content: center; margin-top: 10px; }
 		.row { font-size: 13.35vw; line-height: 0.76; padding: 0; margin: 0; }
 		.r0 { padding-left: 0.01em; }
-		.ride { top: 100px; transform: scale(0.85); }
 		.card { right: var(--gut); top: 520px; width: 330px; }
 		.card :global(p) { font-size: 21px; }
 		.say { top: auto; bottom: 200px; font-size: 84px; }
@@ -208,7 +245,9 @@
 	}
 	@media (min-width: 1000px) {
 		.hero { height: max(660px, min(62.5vw, 100svh)); }
-		.ride { top: 96px; transform: scale(1); }
+		/* The mouse moves each layer by a different amount (see VehicleStage). */
+		.name, .card { translate: calc(var(--x, 0) * var(--far)) calc(var(--y, 0) * var(--far)); transition: translate 0.7s var(--ease); }
+		.name { --far: 7px; } .card { --far: -9px; }
 		.card { top: 41.3%; width: min(372px, 27vw); }
 		.card :global(p) { font-size: min(23px, 1.62vw); }
 		.card :global(.paper) { padding: 16px 20px 62px; }
@@ -217,26 +256,43 @@
 		.a { left: 36px; } .b { right: 40px; }
 		.cta { left: 40px; right: auto; bottom: auto; top: 41.3%; margin: 0; width: 24vw; max-width: 340px; text-align: left; }
 		.cta :global(.btn) { width: auto; margin-top: 20px; }
-		.lead { display: block; font-size: 20px; line-height: 1.38; }
+		.lead { font-size: 20px; line-height: 1.38; margin: 0; }
 		.small { margin-top: 12px; font-size: 15px; }
 		.small span { display: none; }
 		.free { display: block; position: absolute; right: 40px; bottom: 52px; font-size: 14px; animation: fade 0.5s 1.3s both; }
 	}
 	@media (min-width: 1000px) and (max-height: 820px) {
-		.ride { transform: scale(0.8); }
 		.name .row { font-size: min(13.35vw, 25svh); }
 		.card, .cta { top: 35%; }
 		.say { font-size: min(8.9vw, 14svh); }
 	}
-	@media (min-width: 1000px) and (max-width: 1240px) { .ride { transform: scale(0.62); } }
-	@media (min-width: 1700px) and (min-height: 960px) { .ride { transform: scale(1.18); } }
 
 	/* ---- Below ---- */
-	.steps { display: grid; gap: 52px 40px; margin-top: 52px; }
-	.steps h3 { font-weight: 900; font-size: 28px; letter-spacing: -0.03em; line-height: 1.1; margin: 24px 0 6px; }
-	.show { min-height: 158px; display: flex; flex-direction: column; justify-content: center; align-items: stretch; }
-	.show :global(svg[role='img']) { align-self: flex-start; }
-	@media (min-width: 900px) { .steps { grid-template-columns: 0.8fr 1fr 1fr; margin-top: 72px; } }
+	.story { position: relative; }
+	.tour { margin-top: 44px; }
+	.tour li { position: relative; padding-bottom: 60px; }
+	.tour h3 { font-size: clamp(38px, 10.5vw, 84px); line-height: 0.95; margin: 26px 0 12px; }
+	.tour p { max-width: 36ch; font-size: 18px; }
+	.num, .fixed-desk { display: none; }
+	@media (min-width: 1000px) {
+		.tour { display: grid; grid-template-columns: 1.1fr 1fr; gap: 72px; margin-top: 0; }
+		.own { display: none; }
+		.fixed-desk { display: flex; flex-direction: column; justify-content: center; position: sticky; top: 0; height: 100svh; }
+		.tour li { min-height: 78svh; display: flex; flex-direction: column; justify-content: center; padding: 0 0 0 92px; transition: opacity 0.4s; }
+		.tour li:not(.now) { opacity: 0.6; }
+		.tour ol { padding-block: 6svh; }
+		.tour p { font-size: 21px; }
+		.num { display: grid; place-items: center; position: absolute; left: 0; top: 50%; width: 56px; height: 56px; margin-top: -28px; border: 4px solid var(--ink); border-radius: 50%; font-size: 26px; background: var(--paper); z-index: 1; transition: background 0.3s, color 0.3s; }
+		.now .num { background: var(--ink); color: var(--paper); }
+		/* The route between the steps. It draws itself with the scroll. */
+		.tour li:not(:last-child)::after { content: ''; position: absolute; left: 26px; top: calc(50% + 40px); height: calc(100% - 80px); width: 4px; background: repeating-linear-gradient(var(--ink) 0 12px, transparent 12px 20px); }
+	}
+	@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			.tour li:not(:last-child)::after { animation: route linear both; animation-timeline: view(); animation-range: cover 20% cover 62%; }
+		}
+	}
+	@keyframes route { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 
 	.names { display: flex; flex-direction: column; align-items: flex-start; }
 	.names button { font-size: clamp(46px, 7.2vw, 104px); line-height: 1.02; white-space: nowrap; opacity: 0.72; transition: opacity 0.25s, transform 0.45s var(--pop); text-align: left; }
@@ -244,9 +300,37 @@
 	.names .on, .names .on:hover { opacity: 1; color: var(--big); transform: translateX(10px); }
 	.swap { animation: fade 0.45s var(--ease); }
 
-	.plan { display: flex; justify-content: space-between; align-items: center; gap: 16px; border: 2.5px solid currentColor; border-radius: 13px; padding: 15px 20px; }
+	.tests { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 44px; }
+	.tests li { display: flex; flex-direction: column; background: var(--card); color: var(--card-tx); border-radius: 13px; padding: 12px 14px 16px; line-height: 1.3; font-size: 15px; }
+	.tests b { font-weight: 900; font-size: clamp(23px, 6.4vw, 36px); letter-spacing: -0.035em; line-height: 1; margin: 12px 0 6px; }
+	.tests em { margin-top: auto; padding-top: 8px; font-style: normal; font-weight: 800; }
+	@media (min-width: 900px) { .tests { grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 64px; } .tests li { padding: 20px 20px 22px; font-size: 16.5px; } }
+
+	/* The vehicle comes back and crosses behind the plans as the page scrolls. */
+	.when { min-height: 700px; }
+	.cross { position: absolute; left: 50%; top: -70px; width: 880px; height: 880px; margin-left: -440px; transform: scale(0.5); transform-origin: 50% 0; pointer-events: none; }
+	.when .wrap { padding-top: 330px; }
+	@media (min-width: 1000px) { .cross { left: auto; right: -40px; top: -150px; margin: 0; transform: none; } .when .wrap { padding-top: 420px; } }
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			.when { view-timeline: --when; }
+			.cross { animation: cross linear both; animation-timeline: --when; animation-range: cover 5% cover 75%; }
+		}
+	}
+	@keyframes cross { from { translate: 34vw 0; } to { translate: -12vw 0; } }
+
+	.giant { font-size: clamp(58px, 11.5vw, 178px); line-height: 0.88; }
+	.blank { position: relative; }
+	.blank .dial { margin-bottom: 22px; }
+	.blank :global(.paper) { padding-bottom: 64px; }
+	.blank i { position: absolute; left: 21px; bottom: 62px; width: 3px; height: 30px; background: var(--mark); animation: blink 1.1s steps(2, jump-none) 8; }
+	@keyframes blink { to { opacity: 0; } }
+
+	.plan { transition: transform 0.35s var(--pop); display: flex; justify-content: space-between; align-items: center; gap: 16px; border: 2.5px solid currentColor; border-radius: 13px; padding: 15px 20px; }
 	.plan b { display: block; font-weight: 850; font-size: 20px; line-height: 1.2; }
 	.plan strong { font-weight: 900; font-size: 30px; letter-spacing: -0.03em; }
+	.plan:hover { transform: translateX(-8px); }
+	.plan:not(.pick) { background: var(--bg); }
 	.pick { background: var(--sheet); color: var(--ink); border-color: var(--sheet); padding-block: 24px; box-shadow: 0 22px 34px -14px var(--shade); }
 	.pick strong { font-size: 44px; }
 
