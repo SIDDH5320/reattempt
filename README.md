@@ -14,8 +14,12 @@ npm run build      # makes the build folder
 ```
 
 ## Put it online
-Upload everything inside `build` (also the hidden `.htaccess`) to your site's main folder, usually `public_html`.
-Use the main folder of a domain or subdomain. In a subfolder, the "page not found" page will not load properly.
+The site is set up for GitHub Pages at https://siddh5320.github.io/reattempt/. Every push to `main` checks, tests, builds and publishes it (`.github/workflows/deploy.yml`). Pushes to `siddh` do not publish.
+In the repo's Settings > Pages, the source must be "GitHub Actions".
+
+After you add your own domain there, remove `BASE_PATH` from `deploy.yml`, because the site then sits in the main folder.
+
+For other hosting, run `npm run build` and upload everything inside `build` (also the hidden `.htaccess`) to the main folder, usually `public_html`. For a subfolder, set `BASE_PATH` to it, such as `/reattempt`, before you build.
 
 ## What to change, and where
 | Change | File |
