@@ -11,7 +11,9 @@ export default defineConfig({
 				runes: ({ filename }) => (filename.split(/[/\\]/).includes('node_modules') ? undefined : true)
 			},
 			// Plain files for now, so the site runs on any hosting. This changes when login and the database arrive.
-			adapter: adapter({ pages: 'build', assets: 'build', fallback: '404.html' })
+			adapter: adapter({ pages: 'build', assets: 'build', fallback: '404.html' }),
+			// Set only by the GitHub Pages workflow, where the site lives in a subfolder. Empty everywhere else.
+			paths: { base: (process.env.BASE_PATH ?? '') as '' | `/${string}` }
 		})
 	],
 	test: { include: ['src/**/*.test.ts'] }
