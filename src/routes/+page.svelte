@@ -4,6 +4,7 @@
 	import { freeLine, plans, priceOf } from '#lib/config/plans.js';
 	import { site } from '#lib/config/site.js';
 	import { trial } from '#lib/config/trial.js';
+	import { pay } from '#lib/config/why.js';
 	import { clockMinutes, rounds } from '#lib/config/drill.js';
 	import Button from '#lib/ui/Button.svelte';
 	import Contours from '#lib/ui/Contours.svelte';
@@ -19,6 +20,7 @@
 	import Vehicle from '#lib/ui/Vehicle.svelte';
 	import VehicleStage from '#lib/ui/VehicleStage.svelte';
 	import Wave from '#lib/ui/Wave.svelte';
+	import Why from '#lib/ui/Why.svelte';
 
 	const open = rounds.map((r) => r.name).join(' and ');
 	const steps = [
@@ -64,7 +66,7 @@
 		<p class="say a"><span>ONE</span><span>WORD</span></p>
 		<p class="say b"><span>{trial.secondsPerWord}</span><span>SEC</span></p>
 		<div class="cta">
-			<p class="lead"><b>SSB psychology practice.</b> Sit the clock. Mark your own paper. Write it again.</p>
+			<p class="lead"><b>Practise SSB psychology tests.</b> Answer on a real clock, find your own mistakes, write it again.</p>
 			<Button href={resolve('try/')} arrow>Try one word</Button>
 			<p class="small">Free. No login needed.<span><br />Not linked to the SSB or the Armed Forces.</span></p>
 		</div>
@@ -72,6 +74,21 @@
 	</main>
 </div>
 <Wave />
+
+<section class="pale relative">
+	<div class="wrap pt-12 pb-10 lg:pt-20 lg:pb-16 grid lg:grid-cols-[1fr_1.2fr] lg:grid-rows-[auto_1fr] lg:gap-x-16">
+		<div>
+			<h2 class="display display-xl max-w-[11ch]"><Rise text="Words are free everywhere. Why here?" /></h2>
+			<p class="mt-5 text-lead max-w-[44ch] text-pretty">Free word lists and timers are easy to find, and they are useful. This site is for the part after the clock stops: finding what went wrong, and fixing it.</p>
+		</div>
+		<div class="lg:col-start-2 lg:row-start-1 lg:row-span-2"><Why /></div>
+		<div class="mt-10">
+			<h3 class="text-title font-extrabold leading-tight">{pay.question}</h3>
+			<p class="mt-2 text-text max-w-[52ch] text-pretty">{pay.answer} {pay.now}</p>
+			<div class="mt-6"><Button href={resolve('drill/')} arrow>Take the free set</Button></div>
+		</div>
+	</div>
+</section>
 
 <section class="pale story">
 	<Contours />

@@ -35,6 +35,7 @@ Run check, test and build after every change.
 | `src/app.html` | sets the saved theme before first paint |
 | `src/lib/config/` | name and links, trial words, tests, plans, mistake labels |
 | `src/lib/config/folders.ts` | what each plan holds, counted for the folders on Home (`ui/Folders.svelte`) |
+| `src/lib/config/why.ts` | why use this site when free material exists, and what paid plans are for (`ui/Why.svelte` on Home). True today only |
 | `src/lib/messages/` | messages for `/try` and the 404 page |
 | `src/lib/test-engine/` | the countdown, with tests |
 | `src/lib/theme/` | theme list and the liquid theme change |
