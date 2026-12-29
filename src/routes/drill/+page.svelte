@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { flushSync, onMount } from 'svelte';
-	import { beforeNavigate } from '$app/navigation';
+	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { answersInAll, clockMinutes, limits, rewrites, rounds, waiting } from '#lib/config/drill.js';
+	import { answersIn, clockMinutes, limits, minutesIn, namesOf, openNames, rewrites, rounds as all, waiting } from '#lib/config/drill.js';
 	import { KEEP } from '#lib/config/labels.js';
 	import { site } from '#lib/config/site.js';
 	import { say } from '#lib/messages/index.js';
@@ -22,6 +22,9 @@
 	type Screen = 'start' | 'orders' | 'run' | 'mark' | 'result' | 'again' | 'done';
 	type Answer = { round: number; prompt: string; text: string; weak: number[]; mark: string; second: string };
 	const BLANK = 'blank';
+	/** The whole set, or one test when the address names it, such as /drill/?test=srt. */
+	let rounds = $state.raw(all);
+	const single = $derived(rounds.length === 1 && all.length > 1);
 	const fresh = (): Answer[] => rounds.flatMap((r, round) => r.items.map((prompt) => ({ round, prompt, text: '', weak: [], mark: '', second: '' })));
 
 	let screen = $state<Screen>('start');
@@ -131,6 +134,14 @@
 		go('again');
 	}
 
+	function choose() {
+		if (screen !== 'start') return;
+		const one = all.filter((x) => x.id === new URLSearchParams(location.search).get('test'));
+		rounds = one.length ? one : all;
+		answers = fresh();
+	}
+
+	afterNavigate(choose);
 	onMount(() => {
 		const timer = setInterval(check, 100);
 		document.addEventListener('visibilitychange', check);
@@ -143,7 +154,7 @@
 	});
 </script>
 
-<Seo title="Free SSB practice set: {rounds.map((x) => x.name).join(' and ')} on a real clock | {site.name}" description="{answersInAll} answers on a real clock, about {clockMinutes} minutes. Then mark your own paper and write the weak ones again. Free, no login." path="/drill/" />
+<Seo title="Free SSB practice set: {openNames} on a real clock | {site.name}" description="{answersIn(all)} answers on a real clock, about {clockMinutes} minutes. Then mark your own paper and write the weak ones again. Free, no login." path="/drill/" />
 
 {#snippet time()}<h1 class="time display display-xl"><span>Time</span></h1>{/snippet}
 
@@ -151,12 +162,13 @@
 	{#if screen === 'start' || screen === 'result' || screen === 'done'}<Header />{/if}
 	<main id="main" class={["mx-auto w-full px-[18px]", screen === 'result' || screen === 'start' ? "max-w-[860px] pt-8" : "max-w-[640px] pt-6"]}>
 		{#if screen === 'start'}
-			<h1 bind:this={heading} tabindex="-1" class="display text-[clamp(34px,9vw,92px)] text-big outline-none">The free set</h1>
-			<p class="mt-5 text-intro max-w-[34ch]">{answersInAll} answers. About {clockMinutes} minutes on the clock. Then you mark your own paper.</p>
+			<h1 bind:this={heading} tabindex="-1" class="display text-[clamp(34px,9vw,92px)] text-big outline-none">{single ? `Free ${rounds[0].name}` : 'The free set'}</h1>
+			<p class="mt-5 text-intro max-w-[34ch]">{answersIn(rounds) === 1 ? '1 answer' : `${answersIn(rounds)} answers`}. About {minutesIn(rounds)} minutes on the clock. Then you mark your own paper.</p>
 			<div class="mt-8 max-w-[560px]"><Route stops={[...rounds.map((x) => ({ name: x.name, note: x.count })), { name: 'Mark', note: 'your paper' }]} grow={0} /></div>
-			<div class="act"><Button onclick={start} arrow>Start the set</Button></div>
+			<div class="act"><Button onclick={start} arrow>{single ? `Start ${rounds[0].name}` : 'Start the set'}</Button></div>
+			{#if single}<p class="mt-3"><a class="link inline-flex min-h-11 items-center text-text" href={resolve('drill/')}>Or take the whole free set, about {clockMinutes} minutes</a></p>{/if}
 			<p class="mt-5 text-note max-w-[46ch]">{say.drill.promise}</p>
-			{#if waiting.length}<p class="mt-2 text-note">{waiting.join(' and ')} will join when {waiting.length > 1 ? 'their pictures are' : 'its picture is'} ready.</p>{/if}
+			{#if waiting.length}<p class="mt-2 text-note">{namesOf(waiting)} will join when {waiting.length > 1 ? 'their pictures are' : 'its picture is'} ready.</p>{/if}
 		{:else if screen === 'orders'}
 			<Route stops={[...rounds.map((x) => ({ name: x.name })), { name: 'Mark' }]} at={r} />
 			<h1 bind:this={heading} tabindex="-1" class="orders display text-big outline-none"><span style:view-transition-name={r ? undefined : 'round'}>{round.name}</span></h1>
@@ -223,7 +235,7 @@
 			{/if}
 			{#if summary}<div class="mt-7 max-w-[560px]"><Notice message={summary} /></div>{/if}
 			<div class="act max-w-[420px]">
-				{#if redo.length}<Button onclick={rewrite}>Rewrite {redo.length === 1 ? 'this answer' : `${redo.length} answers`}</Button>{:else}<Button onclick={start}>Take the set again</Button>{/if}
+				{#if redo.length}<Button onclick={rewrite}>Rewrite {redo.length === 1 ? 'this answer' : `${redo.length} answers`}</Button>{:else}<Button onclick={start}>Take {single ? rounds[0].name : 'the set'} again</Button>{/if}
 			</div>
 			<div class="papers">
 				{#each answers as a, i (i)}<Paper word={headOf(a)} line={a.text || ' '} weak={a.weak} stamp={nameOf(a)} deal={i * 60} />{/each}
@@ -248,7 +260,7 @@
 				</section>
 			{/each}
 			{#if redo.some((a) => a.second.trim())}<Notice message={say.drill.done} />{/if}
-			<div class="act"><Button onclick={start}>Take the set again</Button><Button kind="line" href={resolve('tests/')}>See all the tests</Button></div>
+			<div class="act"><Button onclick={start}>Take {single ? rounds[0].name : 'the set'} again</Button><Button kind="line" href={resolve('tests/')}>See all the tests</Button></div>
 			<p class="mt-6 text-note">This is practice, not an official assessment. Nothing you wrote was saved.</p>
 		{/if}
 	</main>

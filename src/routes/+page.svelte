@@ -5,7 +5,7 @@
 	import { site } from '#lib/config/site.js';
 	import { trial } from '#lib/config/trial.js';
 	import { pay } from '#lib/config/why.js';
-	import { clockMinutes, rounds } from '#lib/config/drill.js';
+	import { clockMinutes, openNames as open } from '#lib/config/drill.js';
 	import Button from '#lib/ui/Button.svelte';
 	import Contours from '#lib/ui/Contours.svelte';
 	import Desk from '#lib/ui/Desk.svelte';
@@ -22,7 +22,6 @@
 	import Wave from '#lib/ui/Wave.svelte';
 	import Why from '#lib/ui/Why.svelte';
 
-	const open = rounds.map((r) => r.name).join(' and ');
 	const steps = [
 		['Sit the clock', `One word, ${trial.secondsPerWord} seconds, no pause button. When time is up, the writing stops, even if your sentence has not.`],
 		['Mark your own paper', 'Read your answers with the clock off. Name what went wrong, or keep the answer.'],

@@ -16,6 +16,6 @@ export const why: { alone: string; here: string }[] = [
 /** The money question, answered straight. No jokes here. */
 export const pay = {
 	question: 'Then what will the paid plans be for?',
-	answer: 'More practice, with the same marking and rewriting: full-length sets and picture tests. Also GPE, lecturette and interview questions.',
+	answer: 'More practice, with the same marking and rewriting: full-length sets and more pictures. Also GPE, lecturette and interview questions.',
 	now: plansOpen ? '' : 'They are still being prepared, so there is nothing to pay today. Take the free set first. If it does not help you, you will not need a plan.'
 };

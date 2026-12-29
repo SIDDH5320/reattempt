@@ -8,3 +8,7 @@
 | `drone.webp` | DRDO's SWiFT, the flying wing technology demonstrator, first flight on 1 July 2022, Press Information Bureau | https://static.pib.gov.in/WriteReadData/Gallery/PhotoGallery/2022/Jul/H20220701114397.JPG | PIB's free reuse with credit, same page as the tank |
 
 Changes: background removed, light adjusted, jet turned to climb more steeply, drone tilted slightly. Painted out: the jet's flag, roundel and number, the ship's number, and the emblem on the drone's nose. Left out: the tank's crew, roof cage and aerials, and two of the drone's aerials.
+
+# Test pictures
+
+`tat-free.webp`, `ppdt-free.webp` (free set), `tat-sample.webp`, `ppdt-sample.webp` (folders on Home): original drawings made in code by Claude for this site on 29 December 2026. Not based on any photo, book or official test picture.

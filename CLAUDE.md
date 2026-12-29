@@ -9,7 +9,7 @@ Read before larger work:
 - `docs/design/*.png`: approved screens. Open the matching image before building a screen
 
 ## Status
-Built: landing, `/try` (one word, works fully), `/drill` (the free set: WAT and SRT work, TAT and PPDT stay hidden until a picture is added in `config/drill.ts`), `/tests`, `/plans` (information only), `/privacy`, 404, four themes.
+Built: landing, `/try` (one word, works fully), `/drill` (the free set: TAT, WAT, SRT and PPDT all work; `/drill/?test=srt` starts one test alone), `/tests`, `/plans` (information only), `/privacy`, 404, four themes.
 Not built: login, database, admin, full tests, saved answers, payments, docs, user guide.
 
 **Current scope: only the public website.** Do not add login, database or payment until Siddh asks. He has no test content yet and will supply it.
@@ -36,6 +36,7 @@ Run check, test and build after every change.
 | `src/lib/config/` | name and links, trial words, tests, plans, mistake labels |
 | `src/lib/config/folders.ts` | what each plan holds, counted for the folders on Home (`ui/Folders.svelte`) |
 | `src/lib/config/why.ts` | why use this site when free material exists, and what paid plans are for (`ui/Why.svelte` on Home). True today only |
+| `src/lib/config/samples.ts` | the one sample shown inside each folder |
 | `src/lib/messages/` | messages for `/try` and the 404 page |
 | `src/lib/test-engine/` | the countdown, with tests |
 | `src/lib/theme/` | theme list and the liquid theme change |
@@ -57,7 +58,7 @@ Run check, test and build after every change.
 ## Design rules
 - Bold, flat colour fields, very large type, one big photo of a real vehicle, liquid motion. Never quiet, off-white and serif: Siddh rejected that as boring and not premium.
 - Themes: Blood orange (main), Blueberry, Lemon, Violet.
-- The landing picture changes with the theme: Rafale (orange), INS Kolkata (blueberry), Arjun tank (lemon), DRDO SWiFT drone (violet). Every vehicle must be one India uses or makes, and the drone must be Indian-made. Use an Indian source for the photo where one exists, except INS Kolkata, where the earlier photo was brought back. Hovering or tapping it shows its specs (`VehicleStage.svelte`, facts in `config/vehicles.ts` from official pages only). The Specs button shows only on touch screens and on keyboard focus: Siddh does not want it with a mouse. The vehicle drifts with the mouse but never tilts. Siddh wants real photos, not drawings, and nothing pointing down. `docs/design/01` and `02` still show the old stopwatch.
+- The landing picture changes with the theme: Rafale (orange), INS Kolkata (blueberry), Arjun tank (lemon), DRDO SWiFT drone (violet). Every vehicle must be one India uses or makes, and the drone must be Indian-made. Use an Indian source for the photo where one exists, except INS Kolkata, where the earlier photo was brought back. Hovering or tapping it shows its specs (`VehicleStage.svelte`, facts in `config/vehicles.ts` from official pages only). The Specs button shows only on keyboard focus: Siddh does not want it on phones (2026-12-30) or with a mouse. The vehicle drifts with the mouse but never tilts. Siddh wants real photos, not drawings, and nothing pointing down. `docs/design/01` and `02` still show the old stopwatch.
 - Use only photos whose licence allows a paid site. Paint out flags, roundels, crests and unit marks. Record each one in `src/lib/assets/PHOTOS.md` and the footer credit.
 - Type on phones: Siddh found the old sizes too big (2026-12-29). Use `text-note`, `text-text`, `text-lead`, `text-intro`, `text-title`, `display-xl` and `display-l` from `app.css`. On phones the home name is one line, page headings are about 34px and body text is 16px. Typing boxes stay at 16px or more, or iPhones zoom in.
 - Fonts: Anek (by Ek Type, OFL licence, chosen by Siddh on 2026-12-29, heaviest weight 800) for everything, Kalam only for the student's handwriting. They are cut down to English letters and the rupee sign, so other characters need a new font file.
@@ -92,6 +93,6 @@ Run check, test and build after every change.
 
 ## Still open
 - Domain: `url` in `src/lib/config/site.ts` is empty. Setting it turns on the canonical link, sitemap and share picture.
-- The five trial words, and the free set's words and situations, were written by Claude and are placeholders.
+- The five trial words, the free set's words and situations, the folder samples and the four TAT and PPDT pictures were written by Claude and are placeholders.
 - Plan names are placeholders. Prices and limits are approved.
 - `npm install` inside OneDrive can fail with EPERM or EBUSY. Pause OneDrive syncing and retry.
