@@ -17,12 +17,12 @@
 <div class="pale min-h-svh">
 	<Header />
 	<main id="main" class="wrap pt-10 pb-10 lg:pt-16">
-		<p class="mb-3 text-[19px] font-bold">Privacy</p>
-		<h1 class="display text-[clamp(52px,13vw,150px)] max-w-[9ch]">Nothing you write is saved</h1>
-		<p class="mt-6 text-[20px] max-w-[44ch]">That is how the site works today. Here is the full list of what it keeps.</p>
+		<p class="mb-3 text-lead font-bold">Privacy</p>
+		<h1 class="display text-[clamp(36px,calc(13vw-14px),150px)] max-w-[9ch]">Nothing you write is saved</h1>
+		<p class="mt-6 text-intro max-w-[44ch]">That is how the site works today. Here is the full list of what it keeps.</p>
 		<dl class="mt-10 max-w-[720px]">
-			{#each parts as [h, t] (h)}<dt class="font-extrabold text-[20px]">{h}</dt><dd class="mb-7">{t}</dd>{/each}
-			<dt class="font-extrabold text-[20px]">Questions</dt>
+			{#each parts as [h, t] (h)}<dt class="font-extrabold text-intro">{h}</dt><dd class="mb-7">{t}</dd>{/each}
+			<dt class="font-extrabold text-intro">Questions</dt>
 			<dd>Message us on Instagram, <a class="link" href={site.instagram} rel="noopener">{site.instagramName}</a>.</dd>
 		</dl>
 	</main>

@@ -20,4 +20,9 @@
 	span { font-size: 15px; }
 	@keyframes dot { from { transform: scale(0); } }
 	@keyframes line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+	/* Phones: smaller type. */
+	@media (max-width: 699px) {
+		b { font-size: 16px; }
+		span { font-size: 14px; }
+	}
 </style>

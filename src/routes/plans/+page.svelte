@@ -92,7 +92,7 @@
 		<Contours />
 		<div class="wrap relative pt-12 pb-20 lg:pt-20 lg:pb-28">
 			<h2 class="display display-xl max-w-[13ch]"><Rise text="Free is small on purpose" /></h2>
-			<p class="mt-6 text-[19px] max-w-[48ch]">Five answers you mark properly teach more than sixty you forget. The free set will take about {freeMinutes} minutes. Then you mark every answer and write the weak ones again.</p>
+			<p class="mt-6 text-lead max-w-[48ch]">Five answers you mark properly teach more than sixty you forget. The free set will take about {freeMinutes} minutes. Then you mark every answer and write the weak ones again.</p>
 			<ul class="free">
 				{#each freeSet as t, i (t.name)}<li {@attach rise(i * 80, 60)}><b>{t.count}</b><span><strong>{t.name}</strong>{t.unit}</span></li>{/each}
 			</ul>
@@ -135,7 +135,7 @@
 	.pass h2 { font-weight: 900; font-size: 21px; letter-spacing: -0.02em; line-height: 1.1; }
 	.tag { display: inline-block; margin-bottom: 7px; padding: 3px 8px; border-radius: 6px; background: var(--ink); color: var(--sheet); font-weight: 750; font-size: 13px; line-height: 1.3; }
 	.head p { font-size: 14.5px; line-height: 1.3; margin-top: 4px; }
-	.head strong { font-weight: 900; font-stretch: 104%; font-size: clamp(60px, 18vw, 76px); letter-spacing: -0.05em; line-height: 0.9; }
+	.head strong { font-weight: 900; font-stretch: 104%; font-size: clamp(46px, 13.5vw, 76px); letter-spacing: -0.05em; line-height: 0.9; }
 	.soon { font-size: 14.5px; line-height: 1.35; margin-top: 12px; }
 	.go { margin-top: 12px; }
 	.go :global(.btn) { width: 100%; }
@@ -170,7 +170,7 @@
 	/* ---- The free set ---- */
 	.free { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 40px; }
 	.free li { display: flex; flex-direction: column; justify-content: space-between; min-height: 190px; padding: 16px; border-radius: 18px; background: var(--accent); color: var(--accent-ink); }
-	.free b { font-weight: 900; font-stretch: 104%; font-size: clamp(96px, 13vw, 190px); letter-spacing: -0.05em; line-height: 0.8; }
+	.free b { font-weight: 900; font-stretch: 104%; font-size: clamp(66px, 13vw, 190px); letter-spacing: -0.05em; line-height: 0.8; }
 	.free span { font-size: 16px; line-height: 1.25; margin-top: 18px; }
 	.free strong { display: block; font-weight: 900; font-size: 25px; letter-spacing: -0.03em; }
 	@media (min-width: 900px) {
@@ -197,5 +197,21 @@
 		tbody td { font-size: 26px; }
 		td.words, tbody tr:first-child td, td.none { font-size: 18px; }
 		thead th b { font-size: 40px; line-height: 1.1; } thead th span { font-size: 15px; }
+	}
+	/* Phones: smaller type. */
+	@media (max-width: 699px) {
+		.when { min-height: 50px; font-size: 15px; }
+		.pass h2 { font-size: 19px; }
+		.tiles li { min-height: 70px; }
+		.tiles.four li { min-height: 104px; }
+		.tiles b { font-size: 29px; }
+		.tiles .full { min-height: 78px; font-size: 17px; }
+		.tiles .full b { font-size: 50px; }
+		.docs { font-size: 14.5px; }
+		.free li { min-height: 146px; }
+		.free span { font-size: 14.5px; }
+		.free strong { font-size: 20px; }
+		tbody td { font-size: 17px; }
+		thead th b { font-size: 17px; }
 	}
 </style>

@@ -98,14 +98,14 @@
 	{#if !writing}<Header />{/if}
 	<main id="main" class={["mx-auto w-full max-w-[640px] px-[18px]", writing ? "pt-6" : "pt-8"]}>
 		{#if step === 'ready'}
-			<h1 bind:this={heading} tabindex="-1" class="display text-[clamp(44px,12vw,84px)] text-big outline-none">Ready, candidate?</h1>
-			<p class="mt-6 text-[20px]">{say.trial.intro.replace('{s}', String(trial.secondsPerWord))}</p>
+			<h1 bind:this={heading} tabindex="-1" class="display text-[clamp(34px,9vw,84px)] text-big outline-none">Ready, candidate?</h1>
+			<p class="mt-6 text-intro">{say.trial.intro.replace('{s}', String(trial.secondsPerWord))}</p>
 			<p class="mt-2">{say.trial.promise}</p>
 			<div class="act"><Button onclick={() => begin('write')}>Begin</Button></div>
 		{:else if writing}
 			<div class="text-center">
 				<div class="flex justify-center"><LiquidClock {left} total={trial.secondsPerWord} /></div>
-				{#key over}<h1 class={["display mt-8 pb-[0.14em] text-[clamp(52px,17vw,112px)]", over ? "time" : "pop"]}>{#if over}<span>Time</span>{:else}{word}{/if}</h1>{/key}
+				{#key over}<h1 class={["display mt-8 pb-[0.14em] text-[clamp(42px,14vw,112px)]", over ? "time" : "pop"]}>{#if over}<span>Time</span>{:else}{word}{/if}</h1>{/key}
 			</div>
 			<label class="sr-only" for="answer">Your answer for {word}</label>
 			{#if step === 'write'}
@@ -120,14 +120,14 @@
 		{:else if step === 'mark'}
 			<h1 bind:this={heading} tabindex="-1" class="display display-l outline-none mb-6">What went wrong here?</h1>
 			<div class="answer"><Paper {word} note="Your answer" line={first} {weak} onpick={pick} /></div>
-			<p class="mt-5 mb-5 text-[15.5px]">Tap any weak words to underline them. Then pick one.</p>
+			<p class="mt-5 mb-5 text-note">Tap any weak words to underline them. Then pick one.</p>
 			<MarkChoices marks={labels} keep={keepAsk.wat} bind:choice />
 			{#if nudge && !choice}<div class="mt-5"><Notice message={say.trial.notMarked} live /></div>{/if}
 			<div class="act"><Button onclick={marked}>Mark it</Button></div>
 		{:else if step === 'again'}
 			<h1 bind:this={heading} tabindex="-1" class="display display-l outline-none mb-6">Now write it again</h1>
 			<Paper {word} note="You marked this" line={first} {weak} stamp={label?.name} slam />
-			<p class="mt-8 text-[19px]"><b class="block text-[22px] leading-tight font-extrabold mb-1">{label?.issue}</b>{label?.fix} Same word, {trial.secondsPerWord} seconds.</p>
+			<p class="mt-8 text-lead"><b class="block text-title leading-tight font-extrabold mb-1">{label?.issue}</b>{label?.fix} Same word, {trial.secondsPerWord} seconds.</p>
 			<div class="act"><Button onclick={() => begin('rewrite')}>Begin</Button></div>
 		{:else}
 			<h1 bind:this={heading} tabindex="-1" class="display display-l outline-none mb-6">{word}</h1>
@@ -140,7 +140,7 @@
 				{#if choice !== KEEP && (!second || second === first)}<Button onclick={() => begin('rewrite')}>Try the second time again</Button><Button kind="line" onclick={another}>Another word</Button>
 				{:else}<Button onclick={another}>Another word</Button><Button kind="line" href={resolve('tests/')}>See all the tests</Button>{/if}
 			</div>
-			<p class="mt-6 text-[15.5px]">This is practice, not an official assessment. Nothing you wrote was saved.</p>
+			<p class="mt-6 text-note">This is practice, not an official assessment. Nothing you wrote was saved.</p>
 		{/if}
 	</main>
 </div>
@@ -157,4 +157,8 @@
 	@keyframes rise { from { transform: translateY(112%); } }
 	@keyframes settle { from { transform: translateY(48px); } }
 	@keyframes pop { from { transform: scale(0.6); opacity: 0; } }
+	/* Phones: smaller type. */
+	@media (max-width: 699px) {
+		#answer { font-size: 18px; }
+	}
 </style>

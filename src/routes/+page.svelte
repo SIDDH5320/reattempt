@@ -100,7 +100,7 @@
 	<Contours />
 	<div class="wrap relative py-20 lg:py-28 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:items-center">
 		<div>
-			<h2 class="text-[19px] font-bold mb-4">Every mistake has a name. Tap one.</h2>
+			<h2 class="text-lead font-bold mb-4">Every mistake has a name. Tap one.</h2>
 			<div class="names" role="group" aria-label="Mistakes">
 				{#each labels as l, i (l.id)}
 					<button type="button" class={["display", { on: i === picked }]} aria-pressed={i === picked} onclick={() => ((picked = i), (stamping = true))}><Rise text={l.name} /></button>
@@ -111,7 +111,7 @@
 			{#key `${label.id}${stamping}`}
 				<div class="swap">
 					<Paper word={label.word} line={label.line} mark={label.mark} stamp={label.name} slam={stamping} />
-					<p class="mt-7 text-[18px]"><b class="block text-[23px] leading-tight font-extrabold mb-1">{label.issue}</b>{label.joke} <b class="font-bold">{label.fix}</b></p>
+					<p class="mt-7 text-text"><b class="block text-title leading-tight font-extrabold mb-1">{label.issue}</b>{label.joke} <b class="font-bold">{label.fix}</b></p>
 				</div>
 			{/key}
 		</div>
@@ -123,7 +123,7 @@
 	<div class="wrap pt-12 pb-20 lg:pt-20 lg:pb-28">
 		<div class="flex flex-wrap items-end justify-between gap-6">
 			<h2 class="display display-xl max-w-[11ch]"><Rise text="Psychology, plan, talk, interview" /></h2>
-			<a class="link inline-flex min-h-11 items-center text-[18px]" href={resolve('tests/')}>See how each test runs</a>
+			<a class="link inline-flex min-h-11 items-center text-text" href={resolve('tests/')}>See how each test runs</a>
 		</div>
 		<ul class="tests">
 			{#each tests as t, i (t.name)}
@@ -148,7 +148,7 @@
 	<div class="wrap relative py-20 lg:py-32 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:items-start">
 		<div>
 			<h2 class="display display-xl text-big"><Rise text="When is your SSB?" /></h2>
-			<p class="mt-6 text-[19px] max-w-[34ch]">Pay once, for the days you need. No renewal. Plans are not open yet, so there is nothing to pay today.</p>
+			<p class="mt-6 text-lead max-w-[34ch]">Pay once, for the days you need. No renewal. Plans are not open yet, so there is nothing to pay today.</p>
 			<div class="mt-8"><Button href={resolve('plans/')} kind="line">Compare all four</Button></div>
 		</div>
 		<ul class="grid gap-3 lg:mt-[380px]">
@@ -172,7 +172,7 @@
 		<div class="border-t-2 border-ink">
 			{#each questions as [q, a], i (q)}
 				<details class="border-b-2 border-line" {@attach rise(i * 50, 18)}>
-					<summary class="flex justify-between items-center gap-6 py-4 min-h-14 font-extrabold text-[19px] leading-tight cursor-pointer list-none [&::-webkit-details-marker]:hidden">{q}<i aria-hidden="true"></i></summary>
+					<summary class="flex justify-between items-center gap-6 py-4 min-h-14 font-extrabold text-lead leading-tight cursor-pointer list-none [&::-webkit-details-marker]:hidden">{q}<i aria-hidden="true"></i></summary>
 					<p class="pb-6 max-w-[58ch]">{a}</p>
 				</details>
 			{/each}
@@ -198,14 +198,12 @@
 
 <style>
 	/* ---- First screen ---- */
-	.hero { position: relative; overflow: hidden; height: 824px; }
+	.hero { position: relative; overflow: hidden; }
 	.name { color: var(--big); font-weight: 900; font-stretch: 104%; letter-spacing: -0.035em; white-space: nowrap; display: block; }
 	.row { display: block; overflow: hidden; }
 	.row i { font-style: normal; display: inline-block; animation: rise 0.65s calc(0.05s + var(--i) * 0.05s) both var(--pop); }
-	.r0 { font-size: 38.6vw; line-height: 0.75; padding: 0.02em 0 0.01em 0.045em; margin-top: 6px; }
-	.r1 { font-size: 17.7vw; line-height: 0.79; padding-left: 0.07em; margin-top: 10px; }
-	.card { position: absolute; right: 16px; top: 474px; width: min(284px, 78vw); animation: card 0.6s 1.2s both var(--pop); }
-	.card :global(p) { font-size: 17.5px; white-space: nowrap; }
+	.card { position: absolute; right: 16px; bottom: 236px; width: min(284px, 78vw); animation: card 0.6s 1.2s both var(--pop); }
+	.card :global(p) { font-size: 16.5px; white-space: nowrap; }
 	.card :global(.paper) { padding: 10px 14px 46px; }
 	.card :global(.top) { font-size: 12.5px; }
 	.card :global(.stamp) { font-size: 20px; right: 10px; bottom: 9px; padding: 6px 9px 4px; }
@@ -216,10 +214,10 @@
 	.a { left: 16px; } .b { right: 18px; text-align: right; }
 	.a span { animation: left 0.55s 0.9s both var(--pop); } .b span { animation: right 0.55s 0.9s both var(--pop); }
 	.say span + span { animation-delay: 1s; }
-	.cta { position: absolute; left: 18px; right: 18px; top: 594px; text-align: center; animation: fade 0.5s 0.8s both; }
+	.cta { position: absolute; left: 18px; right: 18px; bottom: 48px; text-align: center; animation: fade 0.5s 0.8s both; }
 	.cta :global(.btn) { width: 100%; }
-	.lead { font-size: 19px; line-height: 1.3; margin-bottom: 14px; text-align: left; }
-	.lead b { display: block; font-weight: 900; font-size: 22px; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 3px; }
+	.lead { font-size: 16px; line-height: 1.3; margin-bottom: 14px; text-align: left; }
+	.lead b { display: block; font-weight: 900; font-size: 19px; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 3px; }
 	.small { font-size: 13px; line-height: 1.4; margin-top: 8px; }
 	.free { display: none; }
 	@keyframes rise { from { transform: translateY(112%); } }
@@ -228,23 +226,22 @@
 	@keyframes right { from { transform: translateX(130%); } }
 	@keyframes fade { from { opacity: 0; transform: translateY(20px); } }
 
-	/* Short phones, and phones inside the Instagram browser: the button must stay on the first screen. */
-	@media (max-width: 699px) and (max-height: 800px) {
-		.hero { height: max(600px, 100svh); }
+	/* Phones, also inside the Instagram browser: the name is one line and the button stays on the first screen. */
+	@media (max-width: 699px) {
+		.hero { height: clamp(600px, 100svh, 800px); }
 		.name { display: flex; justify-content: center; margin-top: 4px; }
-		.name .row { font-size: 13.35vw; line-height: 0.79; padding: 0; margin: 0; }
-		.card { top: auto; bottom: 256px; }
-		.cta { top: auto; bottom: 48px; }
+		.name .row { font-size: 13.35vw; line-height: 0.79; }
 	}
 	@media (min-width: 700px) {
 		.hero { height: 1000px; }
 		.name { display: flex; justify-content: center; margin-top: 10px; }
 		.row { font-size: 13.35vw; line-height: 0.76; padding: 0; margin: 0; }
 		.r0 { padding-left: 0.01em; }
-		.card { right: var(--gut); top: 520px; width: 330px; }
+		.card { right: var(--gut); top: 520px; bottom: auto; width: 330px; }
 		.card :global(p) { font-size: 21px; }
 		.say { top: auto; bottom: 200px; font-size: 84px; }
-		.cta { top: auto; bottom: 74px; max-width: 420px; margin-inline: auto; }
+		.cta { bottom: 74px; max-width: 420px; margin-inline: auto; }
+		.lead { font-size: 19px; } .lead b { font-size: 22px; }
 	}
 	@media (min-width: 1000px) {
 		.hero { height: max(660px, min(62.5vw, 100svh)); }
@@ -277,7 +274,7 @@
 	.story { position: relative; }
 	.tour { margin-top: 44px; }
 	.tour li { position: relative; padding-bottom: 60px; }
-	.tour h3 { font-size: clamp(38px, 10.5vw, 84px); line-height: 0.95; margin: 26px 0 12px; }
+	.tour h3 { font-size: clamp(28px, 8vw, 84px); line-height: 0.95; margin: 26px 0 12px; }
 	.tour p { max-width: 36ch; font-size: 18px; }
 	.num, .fixed-desk { display: none; }
 	@media (min-width: 1000px) {
@@ -301,14 +298,14 @@
 	@keyframes route { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 
 	.names { display: flex; flex-direction: column; align-items: flex-start; }
-	.names button { font-size: clamp(46px, 7.2vw, 104px); line-height: 1.02; white-space: nowrap; opacity: 0.72; transition: opacity 0.25s, transform 0.45s var(--pop); text-align: left; }
+	.names button { font-size: clamp(34px, 7.2vw, 104px); line-height: 1.02; white-space: nowrap; opacity: 0.72; transition: opacity 0.25s, transform 0.45s var(--pop); text-align: left; }
 	.names button:hover { opacity: 1; }
 	.names .on, .names .on:hover { opacity: 1; color: var(--big); transform: translateX(10px); }
 	.swap { animation: fade 0.45s var(--ease); }
 
 	.tests { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 44px; }
 	.tests li { display: flex; flex-direction: column; background: var(--card); color: var(--card-tx); border-radius: 13px; padding: 12px 14px 16px; line-height: 1.3; font-size: 15px; }
-	.tests b { font-weight: 900; font-size: clamp(23px, 6.4vw, 36px); letter-spacing: -0.035em; line-height: 1; margin: 12px 0 6px; }
+	.tests b { font-weight: 900; font-size: clamp(20px, 5.2vw, 36px); letter-spacing: -0.035em; line-height: 1; margin: 12px 0 6px; }
 	.tests em { margin-top: auto; padding-top: 8px; font-style: normal; font-weight: 800; }
 	@media (min-width: 900px) { .tests { grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 64px; } .tests li { padding: 20px 20px 22px; font-size: 16.5px; } }
 
@@ -326,7 +323,7 @@
 	/* Each vehicle moves the way its nose points (--go in app.css). */
 	@keyframes cross { from { translate: var(--go); scale: 0.82; } to { translate: 0 0; scale: 1; } }
 
-	.giant { font-size: clamp(58px, 11.5vw, 178px); line-height: 0.88; }
+	.giant { font-size: clamp(42px, 11.5vw, 178px); line-height: 0.88; }
 	.blank { position: relative; }
 	.blank .dial { margin-bottom: 22px; --accent: var(--card); --accent-ink: var(--card-tx); --ink: var(--tx); }
 	.blank :global(.paper) { padding-bottom: 64px; }
@@ -343,4 +340,14 @@
 
 	summary i { width: 16px; height: 16px; flex: none; background: linear-gradient(currentColor 0 0) center / 100% 3px no-repeat, linear-gradient(currentColor 0 0) center / 3px 100% no-repeat; transition: transform 0.3s var(--ease); }
 	details[open] summary i { transform: rotate(45deg); }
+	/* Phones: smaller type. */
+	@media (max-width: 699px) {
+		.tour p { font-size: var(--fs-text); }
+		.tests li { font-size: 14px; }
+		.plan { padding: 13px 16px; }
+		.plan b { font-size: 17px; }
+		.plan strong { font-size: 23px; }
+		.pick { padding-block: 18px; }
+		.pick strong { font-size: 32px; }
+	}
 </style>
