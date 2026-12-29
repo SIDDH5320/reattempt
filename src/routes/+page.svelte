@@ -188,7 +188,7 @@
 <style>
 	/* ---- First screen ---- */
 	.hero { position: relative; overflow: hidden; }
-	.name { color: var(--big); font-weight: 900; font-stretch: 104%; letter-spacing: -0.035em; white-space: nowrap; display: block; }
+	.name { color: var(--big); font-weight: 900; font-stretch: 112%; letter-spacing: -0.035em; white-space: nowrap; display: block; }
 	.row { display: block; overflow: hidden; }
 	.row i { font-style: normal; display: inline-block; animation: rise 0.65s calc(0.05s + var(--i) * 0.05s) both var(--pop); }
 	.card { position: absolute; right: 16px; bottom: 236px; width: min(284px, 78vw); animation: card 0.6s 1.2s both var(--pop); }
@@ -219,16 +219,16 @@
 	@media (max-width: 699px) {
 		.hero { height: clamp(600px, 100svh, 800px); }
 		.name { display: flex; justify-content: center; margin-top: 4px; }
-		.name .row { font-size: 13.35vw; line-height: 0.79; }
+		.name .row { font-size: 15vw; line-height: 0.79; }
 	}
 	@media (min-width: 700px) {
 		.hero { height: 1000px; }
 		.name { display: flex; justify-content: center; margin-top: 10px; }
-		.row { font-size: 13.35vw; line-height: 0.76; padding: 0; margin: 0; }
+		.row { font-size: 15vw; line-height: 0.76; padding: 0; margin: 0; }
 		.r0 { padding-left: 0.01em; }
-		.card { right: var(--gut); top: 520px; bottom: auto; width: 330px; }
+		.card { right: var(--gut); top: 450px; bottom: auto; width: 330px; }
 		.card :global(p) { font-size: 21px; }
-		.say { top: auto; bottom: 200px; font-size: 84px; }
+		.say { top: auto; bottom: 300px; font-size: 64px; }
 		.cta { bottom: 74px; max-width: 420px; margin-inline: auto; }
 		.lead { font-size: 19px; } .lead b { font-size: 22px; }
 	}
@@ -251,7 +251,7 @@
 		.free { display: block; position: absolute; right: 40px; bottom: 52px; font-size: 14px; animation: fade 0.5s 1.3s both; }
 	}
 	@media (min-width: 1000px) and (max-height: 820px) {
-		.name .row { font-size: min(13.35vw, 25svh); }
+		.name .row { font-size: min(15vw, 28svh); }
 		.card, .cta { top: 35%; }
 		.lead { font-size: 18px; line-height: 1.3; }
 		.cta :global(.btn) { margin-top: 14px; min-height: 54px; }

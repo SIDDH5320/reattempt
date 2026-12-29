@@ -135,7 +135,7 @@
 	.pass h2 { font-weight: 900; font-size: 21px; letter-spacing: -0.02em; line-height: 1.1; }
 	.tag { display: inline-block; margin-bottom: 7px; padding: 3px 8px; border-radius: 6px; background: var(--ink); color: var(--sheet); font-weight: 750; font-size: 13px; line-height: 1.3; }
 	.head p { font-size: 14.5px; line-height: 1.3; margin-top: 4px; }
-	.head strong { font-weight: 900; font-stretch: 104%; font-size: clamp(46px, 13.5vw, 76px); letter-spacing: -0.05em; line-height: 0.9; }
+	.head strong { font-weight: 900; font-stretch: 112%; font-size: clamp(46px, 13.5vw, 76px); letter-spacing: -0.05em; line-height: 0.9; }
 	.soon { font-size: 14.5px; line-height: 1.35; margin-top: 12px; }
 	.go { margin-top: 12px; }
 	.go :global(.btn) { width: 100%; }
@@ -155,7 +155,7 @@
 		.hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 56px; padding-top: 28px; padding-bottom: 92px; }
 		h1 { font-size: clamp(76px, 7.6vw, 108px); }
 		fieldset { display: block; margin-top: 26px; }
-		.when { width: fit-content; min-height: 0; padding: 3px 0; border: 0; border-radius: 6px; font-weight: 900; font-stretch: 104%; font-size: clamp(38px, 3.9vw, 56px); letter-spacing: -0.035em; line-height: 1.08; white-space: nowrap; opacity: 0.72; transition: opacity 0.25s, transform 0.45s var(--pop); }
+		.when { width: fit-content; min-height: 0; padding: 3px 0; border: 0; border-radius: 6px; font-weight: 900; font-stretch: 112%; font-size: clamp(38px, 3.9vw, 56px); letter-spacing: -0.035em; line-height: 1.08; white-space: nowrap; opacity: 0.72; transition: opacity 0.25s, transform 0.45s var(--pop); }
 		.when:hover { opacity: 1; }
 		.when:has(:checked) { background: none; color: var(--big); opacity: 1; transform: translateX(10px); }
 		.pass { grid-column: 2; grid-row: 1 / 3; align-self: start; margin-top: 0; padding: 24px; }
@@ -170,7 +170,7 @@
 	/* ---- The free set ---- */
 	.free { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 40px; }
 	.free li { display: flex; flex-direction: column; justify-content: space-between; min-height: 190px; padding: 16px; border-radius: 18px; background: var(--accent); color: var(--accent-ink); }
-	.free b { font-weight: 900; font-stretch: 104%; font-size: clamp(66px, 13vw, 190px); letter-spacing: -0.05em; line-height: 0.8; }
+	.free b { font-weight: 900; font-stretch: 112%; font-size: clamp(66px, 13vw, 190px); letter-spacing: -0.05em; line-height: 0.8; }
 	.free span { font-size: 16px; line-height: 1.25; margin-top: 18px; }
 	.free strong { display: block; font-weight: 900; font-size: 25px; letter-spacing: -0.03em; }
 	@media (min-width: 900px) {

@@ -1,8 +1,9 @@
 @import 'tailwindcss';
 
 /* The main font is packed inside this file (?inline). As a separate file it arrived late, and the big name jumped on reload. */
-@font-face { font-family: Archivo; src: url('./lib/assets/archivo.woff2?inline') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: block; }
-@font-face { font-family: Archivo; src: url('./lib/assets/archivo-rupee.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+20B9; }
+/* Anek: Copyright 2021 The Anek Project Authors (https://github.com/EkType/Anek), SIL Open Font License 1.1 (https://openfontlicense.org). */
+@font-face { font-family: Anek; src: url('./lib/assets/anek.woff2?inline') format('woff2'); font-weight: 400 800; font-stretch: 100% 125%; font-display: block; }
+@font-face { font-family: Anek; src: url('./lib/assets/anek-rupee.woff2') format('woff2'); font-weight: 400 800; font-stretch: 100% 125%; font-display: swap; unicode-range: U+20B9; }
 @font-face { font-family: Kalam; src: url('./lib/assets/kalam.woff2') format('woff2'); font-display: swap; }
 
 /* ---- Themes. A theme changes colours and the landing picture, nothing else. ---- */
@@ -48,7 +49,7 @@
 	--color-paper: var(--paper); --color-ink: var(--ink); --color-line: var(--line); --color-sheet: var(--sheet);
 	--color-mark: var(--mark);
 	--text-note: var(--fs-note); --text-text: var(--fs-text); --text-lead: var(--fs-lead); --text-intro: var(--fs-intro); --text-title: var(--fs-title);
-	--font-sans: Archivo, system-ui, sans-serif; --font-hand: Kalam, cursive;
+	--font-sans: Anek, system-ui, sans-serif; --font-hand: Kalam, cursive;
 }
 
 @layer base {
@@ -62,7 +63,7 @@
 @layer components {
 	.wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: var(--gut); }
 	.pale { background: var(--paper); color: var(--ink); --card: var(--sheet); --card-tx: var(--ink); --btn: var(--ink); --btn-tx: var(--paper); }
-	.display { font-weight: 900; font-stretch: 104%; letter-spacing: -0.035em; line-height: 0.98; text-wrap: balance; }
+	.display { font-weight: 900; font-stretch: 112%; letter-spacing: -0.035em; line-height: 0.98; text-wrap: balance; }
 	.display-xl { font-size: clamp(34px, 7.6vw, 108px); }
 	.display-l { font-size: clamp(28px, 4.4vw, 60px); }
 	.hand { font-family: var(--font-hand); font-weight: 400; }
