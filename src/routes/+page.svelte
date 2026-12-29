@@ -3,25 +3,23 @@
 	import { labels } from '#lib/config/labels.js';
 	import { freeLine, plans, priceOf } from '#lib/config/plans.js';
 	import { site } from '#lib/config/site.js';
-	import { tests } from '#lib/config/tests.js';
 	import { trial } from '#lib/config/trial.js';
 	import { clockMinutes, rounds } from '#lib/config/drill.js';
 	import Button from '#lib/ui/Button.svelte';
 	import Contours from '#lib/ui/Contours.svelte';
 	import Desk from '#lib/ui/Desk.svelte';
+	import Folders from '#lib/ui/Folders.svelte';
 	import Footer from '#lib/ui/Footer.svelte';
 	import Header from '#lib/ui/Header.svelte';
 	import LiquidClock from '#lib/ui/LiquidClock.svelte';
 	import Paper from '#lib/ui/Paper.svelte';
 	import Rise from '#lib/ui/Rise.svelte';
-	import Sample from '#lib/ui/Sample.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import { rise, seen } from '#lib/ui/seen.js';
 	import Vehicle from '#lib/ui/Vehicle.svelte';
 	import VehicleStage from '#lib/ui/VehicleStage.svelte';
 	import Wave from '#lib/ui/Wave.svelte';
 
-	const ready = new Set<string>(rounds.map((r) => r.name));
 	const open = rounds.map((r) => r.name).join(' and ');
 	const steps = [
 		['Sit the clock', `One word, ${trial.secondsPerWord} seconds, no pause button. When time is up, the writing stops, even if your sentence has not.`],
@@ -121,20 +119,11 @@
 
 <section class="pale relative">
 	<div class="wrap pt-12 pb-20 lg:pt-20 lg:pb-28">
-		<div class="flex flex-wrap items-end justify-between gap-6">
-			<h2 class="display display-xl max-w-[11ch]"><Rise text="Psychology, plan, talk, interview" /></h2>
+		<div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+			<h2 class="display display-xl max-w-[11ch]"><Rise text="Open a folder, see what you get" /></h2>
 			<a class="link inline-flex min-h-11 items-center text-[18px]" href={resolve('tests/')}>See how each test runs</a>
 		</div>
-		<ul class="tests">
-			{#each tests as t, i (t.name)}
-				<li {@attach rise((i % 4) * 70)}>
-					<Sample name={t.name} />
-					<b>{t.name}</b>
-					<span>{t.time}</span>
-					{#if ready.has(t.name)}<em>Open now</em>{/if}
-				</li>
-			{/each}
-		</ul>
+		<Folders />
 		<div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
 			<Button href={resolve('drill/')} arrow>Take the free set</Button>
 			<p class="font-bold">{open}, about {clockMinutes} minutes. The rest are being prepared.</p>
@@ -305,12 +294,6 @@
 	.names button:hover { opacity: 1; }
 	.names .on, .names .on:hover { opacity: 1; color: var(--big); transform: translateX(10px); }
 	.swap { animation: fade 0.45s var(--ease); }
-
-	.tests { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 44px; }
-	.tests li { display: flex; flex-direction: column; background: var(--card); color: var(--card-tx); border-radius: 13px; padding: 12px 14px 16px; line-height: 1.3; font-size: 15px; }
-	.tests b { font-weight: 900; font-size: clamp(23px, 6.4vw, 36px); letter-spacing: -0.035em; line-height: 1; margin: 12px 0 6px; }
-	.tests em { margin-top: auto; padding-top: 8px; font-style: normal; font-weight: 800; }
-	@media (min-width: 900px) { .tests { grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 64px; } .tests li { padding: 20px 20px 22px; font-size: 16.5px; } }
 
 	/* The vehicle comes back and crosses behind the plans as the page scrolls. */
 	.when { min-height: 700px; }

@@ -23,9 +23,14 @@ export const kinds = [
 ] as const;
 type Counts = Record<(typeof kinds)[number]['id'], number>;
 
+/** What one mini drill and one full set hold. The folders on Home multiply these. */
+export const inside: Record<'mini' | 'full', Record<string, number>> = {
+	mini: { WAT: 15, SRT: 10, TAT: 1 },
+	full: { WAT: 60, SRT: 60, TAT: 12, SD: 1 }
+};
 export const setNotes = [
-	'A mini drill is 15 WAT words, 10 SRT situations and 1 TAT picture, about 13 minutes.',
-	'A full set is 60 WAT words, 60 SRT situations, 12 TAT pictures and the Self Description.'
+	`A mini drill is ${inside.mini.WAT} WAT words, ${inside.mini.SRT} SRT situations and ${inside.mini.TAT} TAT picture, about 13 minutes.`,
+	`A full set is ${inside.full.WAT} WAT words, ${inside.full.SRT} SRT situations, ${inside.full.TAT} TAT pictures and the Self Description.`
 ];
 
 export type Plan = {
