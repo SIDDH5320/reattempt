@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { site } from '#lib/config/site.js';
-	import { rounds } from '#lib/config/drill.js';
+	import { openNames as open, rounds } from '#lib/config/drill.js';
 	import { groups, tests } from '#lib/config/tests.js';
 	import Button from '#lib/ui/Button.svelte';
 	import Contours from '#lib/ui/Contours.svelte';
@@ -14,7 +14,6 @@
 	import Vehicle from '#lib/ui/Vehicle.svelte';
 	import Wave from '#lib/ui/Wave.svelte';
 	const ready = new Set<string>(rounds.map((r) => r.name));
-	const open = rounds.map((r) => r.name).join(' and ');
 </script>
 
 <Seo title="SSB tests you can practise: WAT, SRT, TAT, PPDT, GPE | {site.name}" description="How each SSB practice test will run here: what you do and how long you get for WAT, SRT, TAT, SD, PPDT, GPE, Lecturette and interview practice." path="/tests/" />
@@ -43,7 +42,7 @@
 								<p class="font-bold text-[length:var(--fs-body)]">{t.full}</p>
 								<p class="mt-3 text-lead max-w-[36ch]">{t.does}</p>
 								<p class="mt-2 text-lead font-extrabold">{t.time}</p>
-								{#if ready.has(t.name)}<div class="mt-5"><Button href={resolve('drill/')} arrow>Try {t.name} free</Button></div>{/if}
+								{#if ready.has(t.name)}<div class="mt-5"><Button href={`${resolve('drill/')}?test=${t.name.toLowerCase()}`} arrow>Try {t.name} free</Button></div>{/if}
 							</div>
 						</li>
 					{/each}

@@ -1,8 +1,10 @@
+import ppdtPicture from '#lib/assets/ppdt-free.webp';
+import tatPicture from '#lib/assets/tat-free.webp';
 import { labels, srtMarks, storyMarks, keepAsk, type Mark } from './labels.js';
 /**
  * The free set, played on /drill/. The words and situations are drafts written by Claude: edit them freely.
- * A picture test stays hidden until its picture is here. Put the file in src/lib/assets, import it at the top,
- * and add it to `items`, such as items: [{ src: tatPicture, alt: '' }].
+ * The two pictures were drawn in code for this site. To change one, replace its file in src/lib/assets.
+ * A picture test hides itself when its list of pictures is empty.
  */
 export type Picture = { src: string };
 export type Step = { does: 'look' | 'word' | 'react' | 'box' | 'story' | 'speak'; seconds: number };
@@ -19,8 +21,8 @@ const situations = [
 	'The only water pump in your village has failed. The mechanic can come tomorrow evening. You...',
 	'Six of you lose the trail on a trek at 4 pm. One friend has a twisted ankle. You...'
 ];
-const tatPictures: Picture[] = [];
-const ppdtPictures: Picture[] = [];
+const tatPictures: Picture[] = [{ src: tatPicture }];
+const ppdtPictures: Picture[] = [{ src: ppdtPicture }];
 
 const all: Round[] = [
 	{
@@ -51,8 +53,12 @@ const all: Round[] = [
 export const rounds = all.filter((r) => r.items.length);
 /** Tests that still wait for a picture. The page says so. */
 export const waiting = all.filter((r) => !r.items.length).map((r) => r.name);
-export const answersInAll = rounds.reduce((n, r) => n + r.items.length, 0);
-export const clockMinutes = Math.ceil(rounds.reduce((n, r) => n + r.steps.reduce((s, p) => s + p.seconds, 0), 0) / 60);
+/** Test names as words: "WAT", "WAT and SRT", "TAT, WAT and SRT". */
+export const namesOf = (list: string[]) => list.join(', ').replace(/, ([^,]*)$/, ' and $1');
+export const openNames = namesOf(rounds.map((r) => r.name));
+export const answersIn = (list: Round[]) => list.reduce((n, r) => n + r.items.length, 0);
+export const minutesIn = (list: Round[]) => Math.ceil(list.reduce((n, r) => n + r.steps.reduce((s, p) => s + p.seconds, 0), 0) / 60);
+export const clockMinutes = minutesIn(rounds);
 /** How many answers of the biggest mistake are written again. */
 export const rewrites = 3;
 export const limits = { word: 160, react: 300, story: 1500 };

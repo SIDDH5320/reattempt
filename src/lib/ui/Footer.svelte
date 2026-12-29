@@ -11,6 +11,7 @@
 		<a class="link inline-flex items-center min-h-11" href={resolve('plans/')}>Plans</a>
 		<a class="link inline-flex items-center min-h-11" href={resolve('privacy/')}>Privacy</a>
 		<a class="link inline-flex items-center min-h-11" href={site.instagram} rel="noopener">Instagram {site.instagramName}</a>
+		<a class="link inline-flex items-center min-h-11" href={site.youtube} rel="noopener">YouTube {site.youtubeName}</a>
 	</nav>
 	<p class="mt-5 max-w-[60ch]">{site.disclaimer} It does not give official marks or predict selection.</p>
 	<p class="mt-3 max-w-[60ch] text-[13px]">{site.photoCredits}</p>

@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { replaceState } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { rounds, waiting } from '#lib/config/drill.js';
+	import { namesOf, openNames as open, waiting } from '#lib/config/drill.js';
 	import { freeMinutes, freeSet, kinds, plans, plansOpen, priceOf, setNotes } from '#lib/config/plans.js';
 	import { site } from '#lib/config/site.js';
 	import Button from '#lib/ui/Button.svelte';
@@ -18,7 +18,6 @@
 
 	let chosen = $state((plans.find((p) => p.pick) ?? plans[0]).code);
 	const plan = $derived(plans.find((p) => p.code === chosen) ?? plans[0]);
-	const open = rounds.map((r) => r.name).join(' and ');
 	const small = kinds.filter((k) => k.id !== 'full');
 	const most = Math.max(...plans.map((p) => p.counts.full));
 	/** The liquid in the big tile rises to the number of full sets. */
@@ -68,7 +67,7 @@
 				<div>{#if plan.pick}<span class="tag">Our pick</span>{/if}<h2>{plan.name}</h2><p>{plan.days ? `${plan.days} days, about ₹${(plan.price / plan.days).toFixed(2)} a day` : `About ${freeMinutes} minutes`}</p></div>
 				<strong><Roll value={priceOf(plan)} /></strong>
 			</div>
-			{#if !plansOpen}<p class="soon"><b>{plan.price ? 'Not open yet, so nothing to pay today.' : 'You can start this today.'}</b> {plan.price ? 'This is the planned price. Pay once, no renewal.' : `${open} are open now. ${waiting.length ? `${waiting.join(' and ')} will join when the pictures are ready.` : ''}`}</p>{/if}
+			{#if !plansOpen}<p class="soon"><b>{plan.price ? 'Not open yet, so nothing to pay today.' : 'You can start this today.'}</b> {plan.price ? 'This is the planned price. Pay once, no renewal.' : `${open} are open now. ${waiting.length ? `${namesOf(waiting)} will join when the pictures are ready.` : ''}`}</p>{/if}
 			<div class="go"><Button href={resolve('drill/')} arrow>Start the free set</Button></div>
 			{#if plan.price}
 				<ul class="tiles">

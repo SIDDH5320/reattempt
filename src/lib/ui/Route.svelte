@@ -10,6 +10,7 @@
 </ol>
 
 <style>
+	li span { padding-right: 8px; }
 	ol { display: grid; grid-template-columns: repeat(var(--n), 1fr); }
 	li { position: relative; padding-top: 34px; line-height: 1.25; }
 	li::before { content: ''; position: absolute; left: 0; top: 4px; width: 20px; height: 20px; border-radius: 50%; border: 3px solid currentColor; box-sizing: border-box; animation: dot var(--t-small) calc(var(--i) * 180ms) backwards var(--pop); }

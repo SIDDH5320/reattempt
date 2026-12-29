@@ -75,7 +75,7 @@
 	.hit { position: absolute; pointer-events: auto; }
 	@keyframes arrive { from { transform: translate(45%, -45%) scale(0.5); opacity: 0; } 40% { opacity: 1; } }
 
-	.info { position: absolute; z-index: 5; right: 16px; top: calc(clamp(600px, 100svh, 800px) - 404px); border-radius: 9px; background: var(--btn); color: var(--btn-tx); animation: show 0.5s 1.5s both; }
+	.info { position: absolute; z-index: 5; right: 16px; top: calc(clamp(600px, 100svh, 800px) - 404px); border-radius: 9px; background: var(--btn); color: var(--btn-tx); }
 	.info.open { width: calc(100% - 32px); max-width: 420px; background: var(--card); color: var(--card-tx); box-shadow: 0 18px 40px var(--shade); }
 	.name { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 44px; padding: 0 14px; font-size: 16px; text-align: left; }
 	.name b { font-weight: 850; }
@@ -112,9 +112,9 @@
 	@media (min-width: 1000px) and (max-width: 1240px) { .ride { transform: scale(0.62); } }
 	@media (min-width: 1700px) and (min-height: 960px) { .ride { transform: scale(1.18); } }
 
-	/* With a mouse, hovering the vehicle is enough, so the closed button shows only when a keyboard reaches it. */
+	/* Hovering or tapping the vehicle is enough, so the closed button shows only when a keyboard reaches it. */
+	.info:not(.open):not(:has(:focus-visible)) { opacity: 0; pointer-events: none; }
 	@media (hover: hover) and (pointer: fine) {
-		.info:not(.open):not(:has(:focus-visible)) { opacity: 0; pointer-events: none; }
 		.open .name i { display: none; }
 	}
 
