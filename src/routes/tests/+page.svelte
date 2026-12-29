@@ -25,7 +25,7 @@
 	<div class="ride"><Vehicle /></div>
 	<div class="wrap relative pt-10 pb-24 lg:pt-16 lg:pb-28">
 		<h1 class="display display-xl text-big max-w-[12ch]">Eight ways to meet the clock</h1>
-		<p class="mt-6 text-[19px] max-w-[46ch]">The full tests are being prepared. Here is how each one will run. {open} are open today in the free set.</p>
+		<p class="mt-6 text-lead max-w-[46ch]">The full tests are being prepared. Here is how each one will run. {open} are open today in the free set.</p>
 		<div class="mt-8"><Button href={resolve('drill/')} arrow>Start the free set</Button></div>
 	</div>
 	{#each groups as g, n (g)}
@@ -33,16 +33,16 @@
 		<section class={["relative", { pale: n % 2 === 0 }]}>
 			<Contours />
 			<div class="wrap relative pt-14 pb-20 lg:pt-20 lg:pb-28">
-				<h2 class="text-[19px] font-bold">{g}</h2>
+				<h2 class="text-lead font-bold">{g}</h2>
 				<ul>
 					{#each tests.filter((t) => t.group === g) as t (t.name)}
 						<li>
 							<div class="sample" {@attach rise(0, 50)}><Sample name={t.name} /></div>
 							<div>
 								<h3 class="display"><Rise text={t.name} /></h3>
-								<p class="font-bold text-[17px]">{t.full}</p>
-								<p class="mt-3 text-[19px] max-w-[36ch]">{t.does}</p>
-								<p class="mt-2 text-[19px] font-extrabold">{t.time}</p>
+								<p class="font-bold text-[length:var(--fs-body)]">{t.full}</p>
+								<p class="mt-3 text-lead max-w-[36ch]">{t.does}</p>
+								<p class="mt-2 text-lead font-extrabold">{t.time}</p>
 								{#if ready.has(t.name)}<div class="mt-5"><Button href={resolve('drill/')} arrow>Try {t.name} free</Button></div>{/if}
 							</div>
 						</li>
@@ -61,7 +61,7 @@
 	@media (min-width: 1200px) { .ride { display: block; } }
 	li { display: grid; gap: 22px; padding-block: 40px; }
 	li + li { border-top: 2.5px solid color-mix(in srgb, currentColor 22%, transparent); }
-	h3 { font-size: clamp(64px, 19vw, 150px); line-height: 0.92; margin-bottom: 8px; }
+	h3 { font-size: clamp(44px, 26vw - 52px, 150px); line-height: 0.92; margin-bottom: 8px; }
 	/* The sample sits on a pale card, so its colours work on every band. */
 	.sample { border-radius: 18px; padding: 22px; background: var(--sheet); }
 	@media (min-width: 900px) {

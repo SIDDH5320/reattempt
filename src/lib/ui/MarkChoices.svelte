@@ -24,4 +24,9 @@
 	.keep:has(:checked) b { color: var(--ink); }
 	label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
 	@keyframes up { from { opacity: 0; transform: translateY(16px); } }
+	/* Phones: smaller type. */
+	@media (max-width: 699px) {
+		label { font-size: 14.5px; }
+		b { font-size: 16.5px; }
+	}
 </style>

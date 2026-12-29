@@ -3,7 +3,7 @@
 	import { site } from '#lib/config/site.js';
 </script>
 
-<footer class="wrap pt-10 pb-10 text-[15.5px]">
+<footer class="wrap pt-10 pb-10 text-note">
 	<nav aria-label="Footer" class="flex flex-wrap gap-x-7 gap-y-1">
 		<a class="link inline-flex items-center min-h-11" href={resolve('try/')}>Try one word</a>
 		<a class="link inline-flex items-center min-h-11" href={resolve('drill/')}>Free set</a>

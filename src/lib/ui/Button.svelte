@@ -23,4 +23,8 @@
 	.btn svg { transition: transform 0.35s var(--pop); }
 	.btn:hover svg { transform: translateX(5px); }
 	.btn:active { transform: scale(0.95); }
+	/* Phones: smaller type. */
+	@media (max-width: 699px) {
+		.btn { min-height: 52px; padding-inline: 24px; font-size: 16.5px; }
+	}
 </style>

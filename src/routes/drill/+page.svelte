@@ -151,23 +151,23 @@
 	{#if screen === 'start' || screen === 'result' || screen === 'done'}<Header />{/if}
 	<main id="main" class={["mx-auto w-full px-[18px]", screen === 'result' || screen === 'start' ? "max-w-[860px] pt-8" : "max-w-[640px] pt-6"]}>
 		{#if screen === 'start'}
-			<h1 bind:this={heading} tabindex="-1" class="display text-[clamp(44px,12vw,92px)] text-big outline-none">The free set</h1>
-			<p class="mt-5 text-[20px] max-w-[34ch]">{answersInAll} answers. About {clockMinutes} minutes on the clock. Then you mark your own paper.</p>
+			<h1 bind:this={heading} tabindex="-1" class="display text-[clamp(34px,9vw,92px)] text-big outline-none">The free set</h1>
+			<p class="mt-5 text-intro max-w-[34ch]">{answersInAll} answers. About {clockMinutes} minutes on the clock. Then you mark your own paper.</p>
 			<div class="mt-8 max-w-[560px]"><Route stops={[...rounds.map((x) => ({ name: x.name, note: x.count })), { name: 'Mark', note: 'your paper' }]} grow={0} /></div>
 			<div class="act"><Button onclick={start} arrow>Start the set</Button></div>
-			<p class="mt-5 text-[16px] max-w-[46ch]">{say.drill.promise}</p>
-			{#if waiting.length}<p class="mt-2 text-[16px]">{waiting.join(' and ')} will join when {waiting.length > 1 ? 'their pictures are' : 'its picture is'} ready.</p>{/if}
+			<p class="mt-5 text-note max-w-[46ch]">{say.drill.promise}</p>
+			{#if waiting.length}<p class="mt-2 text-note">{waiting.join(' and ')} will join when {waiting.length > 1 ? 'their pictures are' : 'its picture is'} ready.</p>{/if}
 		{:else if screen === 'orders'}
 			<Route stops={[...rounds.map((x) => ({ name: x.name })), { name: 'Mark' }]} at={r} />
 			<h1 bind:this={heading} tabindex="-1" class="orders display text-big outline-none"><span style:view-transition-name={r ? undefined : 'round'}>{round.name}</span></h1>
-			<p class="mt-4 text-[20px] font-extrabold">{round.count}, {round.time}</p>
-			<p class="mt-2 text-[18px]">{round.orders}</p>
+			<p class="mt-4 text-intro font-extrabold">{round.count}, {round.time}</p>
+			<p class="mt-2 text-text">{round.orders}</p>
 			<div class="act"><Button onclick={begin}>Begin {round.name}</Button></div>
 		{:else if screen === 'run'}
 			{#if part.does === 'word'}
 				<div class="text-center">
 					<div class="flex justify-center"><LiquidClock {left} total={part.seconds} size={92} /></div>
-					{#if over}<div class="mt-6">{@render time()}</div>{:else}{#key step}<h1 class="pop display mt-6 pb-[0.14em] text-[clamp(50px,16vw,104px)]">{current.prompt}</h1>{/key}{/if}
+					{#if over}<div class="mt-6">{@render time()}</div>{:else}{#key step}<h1 class="pop display mt-6 pb-[0.14em] text-[clamp(40px,13vw,104px)]">{current.prompt}</h1>{/key}{/if}
 				</div>
 				<label class="sr-only" for="answer">Your answer for {current.prompt}</label>
 				<input id="answer" bind:this={field} bind:value={current.text} maxlength={limits.word} autocomplete="off" autocapitalize="sentences" spellcheck="false" readonly={over} />
@@ -178,7 +178,7 @@
 					<img class={["pic", { hazy: round.id === 'ppdt' }]} src={round.pictures?.[0].src} alt="Drawn for this test. If you cannot see it, skip this story." />
 					<p class="mt-4 text-center">Look only. {round.id === 'ppdt' ? 'The box' : 'Writing'} comes next.</p>
 				{:else if part.does === 'react'}
-					<h1 class="mt-6 text-[clamp(20px,5.6vw,26px)] font-extrabold leading-[1.3]">{current.prompt}</h1>
+					<h1 class="mt-6 text-[clamp(18px,4.8vw,26px)] font-extrabold leading-[1.3]">{current.prompt}</h1>
 					<label class="sr-only" for="answer">What you would do in situation {at + 1}</label>
 					<textarea id="answer" class="short" bind:this={field} bind:value={current.text} maxlength={limits.react} autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>
 					<div class="pair">
@@ -197,7 +197,7 @@
 					<div class="act"><Button onclick={finish}>I have finished</Button></div>
 				{:else}
 					<h1 class="display display-l mt-8">Now tell your story aloud</h1>
-					<p class="mt-5 text-[18px]">Stand up and speak as if a group is in front of you. Your written story is hidden. Nothing is recorded.</p>
+					<p class="mt-5 text-text">Stand up and speak as if a group is in front of you. Your written story is hidden. Nothing is recorded.</p>
 					<div class="act"><Button onclick={finish}>I have finished</Button></div>
 				{/if}
 			{/if}
@@ -206,9 +206,9 @@
 			<div class="ticks" aria-hidden="true">{#each written as a, i (i)}<i class={{ on: i <= at }}></i>{/each}</div>
 			{#key at}
 				<div class="turn"><Paper word={headOf(marking)} note={rounds[marking.round].name} line={marking.text} weak={marking.weak} onpick={pick} /></div>
-				{#if rounds[marking.round].id === 'srt'}<p class="mt-4 text-[15.5px]">{marking.prompt}</p>{/if}
-				<h1 bind:this={heading} tabindex="-1" class="display mt-6 text-[clamp(26px,7vw,36px)] outline-none">What went wrong here?</h1>
-				<p class="mt-2 mb-4 text-[15.5px]">Tap any weak words to underline them. Then pick one.</p>
+				{#if rounds[marking.round].id === 'srt'}<p class="mt-4 text-note">{marking.prompt}</p>{/if}
+				<h1 bind:this={heading} tabindex="-1" class="display mt-6 text-[clamp(23px,6vw,36px)] outline-none">What went wrong here?</h1>
+				<p class="mt-2 mb-4 text-note">Tap any weak words to underline them. Then pick one.</p>
 				<MarkChoices marks={rounds[marking.round].marks} keep={rounds[marking.round].keep} bind:choice={marking.mark} />
 			{/key}
 			{#if nudge && !marking.mark}<div class="mt-5"><Notice message={say.drill.notMarked} live /></div>{/if}
@@ -216,7 +216,7 @@
 		{:else if screen === 'result'}
 			{#if piles.length}
 				<h1 bind:this={heading} tabindex="-1" class="top display text-big outline-none"><i>{piles[0].list.length}</i><span>{piles[0].name}</span></h1>
-				<p class="mt-4 text-[19px]">Your most common mistake in {answers.length} answers. You did the marking. {written.length < answers.length ? 'We only counted the blanks.' : ''}</p>
+				<p class="mt-4 text-lead">Your most common mistake in {answers.length} answers. You did the marking. {written.length < answers.length ? 'We only counted the blanks.' : ''}</p>
 				{#if piles.length > 1}<ul class="piles">{#each piles.slice(1) as p (p.name)}<li><b>{p.list.length}</b>{p.name}</li>{/each}</ul>{/if}
 			{:else}
 				<h1 bind:this={heading} tabindex="-1" class="display display-xl text-big outline-none">Your paper</h1>
@@ -228,13 +228,13 @@
 			<div class="papers">
 				{#each answers as a, i (i)}<Paper word={headOf(a)} line={a.text || ' '} weak={a.weak} stamp={nameOf(a)} deal={i * 60} />{/each}
 			</div>
-			<p class="mt-8 text-[16px]">This is practice, not an official assessment. Nothing you wrote was saved.</p>
+			<p class="mt-8 text-note">This is practice, not an official assessment. Nothing you wrote was saved.</p>
 		{:else if screen === 'again'}
 			<div class="flex justify-between font-extrabold"><span>Write it again</span><span>{at + 1} of {redo.length}. No clock.</span></div>
 			{#key at}
 				<div class="mt-5"><Paper word={headOf(fixing)} note="First try" line={fixing.text} weak={fixing.weak} stamp={nameOf(fixing)} slam /></div>
-				{#if rounds[fixing.round].id === 'srt'}<p class="mt-4 text-[15.5px]">{fixing.prompt}</p>{/if}
-				<h1 bind:this={heading} tabindex="-1" class="mt-6 text-[22px] font-extrabold leading-tight outline-none">{advice?.issue} {advice?.fix}</h1>
+				{#if rounds[fixing.round].id === 'srt'}<p class="mt-4 text-note">{fixing.prompt}</p>{/if}
+				<h1 bind:this={heading} tabindex="-1" class="mt-6 text-title font-extrabold leading-tight outline-none">{advice?.issue} {advice?.fix}</h1>
 				<label class="mt-5 block font-extrabold" for="answer">Second try</label>
 				<textarea id="answer" class={{ short: rounds[fixing.round].id !== 'tat' && rounds[fixing.round].id !== 'ppdt' }} bind:value={fixing.second} maxlength={limits.story} autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>
 			{/key}
@@ -249,7 +249,7 @@
 			{/each}
 			{#if redo.some((a) => a.second.trim())}<Notice message={say.drill.done} />{/if}
 			<div class="act"><Button onclick={start}>Take the set again</Button><Button kind="line" href={resolve('tests/')}>See all the tests</Button></div>
-			<p class="mt-6 text-[15.5px]">This is practice, not an official assessment. Nothing you wrote was saved.</p>
+			<p class="mt-6 text-note">This is practice, not an official assessment. Nothing you wrote was saved.</p>
 		{/if}
 	</main>
 </div>
@@ -268,13 +268,13 @@
 	.hazy { filter: blur(5px) grayscale(1) contrast(0.85); }
 	.time { overflow: hidden; }
 	.time span { display: block; animation: rise var(--t-page) both var(--pop); }
-	.orders { margin-top: 34px; font-size: clamp(92px, 32vw, 210px); line-height: 0.86; overflow: hidden; }
+	.orders { margin-top: 34px; font-size: clamp(72px, 25vw, 210px); line-height: 0.86; overflow: hidden; }
 	.orders span { display: block; width: fit-content; animation: rise var(--t-move) both var(--ease); }
 	.ticks { display: flex; gap: 5px; margin: 12px 0 18px; }
 	.ticks i { flex: 1; height: 6px; border-radius: 6px; background: var(--line); }
 	.ticks .on { background: var(--ink); }
 	.turn { animation: turn var(--t-page) both var(--ease); }
-	.top { display: flex; align-items: end; gap: 0.18em; flex-wrap: wrap; font-size: clamp(46px, 13.5vw, 120px); line-height: 0.9; text-transform: uppercase; }
+	.top { display: flex; align-items: end; gap: 0.18em; flex-wrap: wrap; font-size: clamp(38px, 11vw, 120px); line-height: 0.9; text-transform: uppercase; }
 	.top i { font-style: normal; font-size: 1.9em; line-height: 0.76; }
 	.piles { margin-top: 18px; max-width: 420px; }
 	.piles li { display: flex; gap: 14px; align-items: baseline; padding: 8px 0; border-top: 2.5px solid currentColor; font-weight: 800; font-size: 20px; }
@@ -284,4 +284,10 @@
 	@keyframes pop { from { transform: scale(0.6); opacity: 0; } }
 	@keyframes rise { from { transform: translateY(112%); } }
 	@keyframes turn { from { transform: translateX(24px); opacity: 0; } }
+	/* Phones: smaller type. */
+	@media (max-width: 699px) {
+		:is(#answer, #title) { font-size: 17px; }
+		.piles li { font-size: 17px; }
+		.piles b { font-size: 22px; }
+	}
 </style>

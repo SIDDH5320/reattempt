@@ -24,4 +24,9 @@
 	span { position: relative; font-weight: 700; font-size: 16px; }
 	.low { color: var(--low-ink); }
 	.low path { fill: var(--low); }
+	/* Phones: smaller type. */
+	@media (max-width: 699px) {
+		b { font-size: 34px; }
+		span { font-size: 15px; }
+	}
 </style>

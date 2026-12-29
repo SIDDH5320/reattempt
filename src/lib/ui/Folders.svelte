@@ -63,10 +63,10 @@
 <style>
 	fieldset { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 28px; max-width: 560px; }
 	legend { font-weight: 700; margin-bottom: 10px; }
-	label { display: grid; place-items: center; min-height: 48px; border: 2.5px solid var(--ink); border-radius: 11px; font-weight: 900; font-size: 18px; letter-spacing: -0.02em; cursor: pointer; transition: background-color var(--t-small), color var(--t-small); }
+	label { display: grid; place-items: center; min-height: 48px; border: 2.5px solid var(--ink); border-radius: 11px; font-weight: 900; font-size: 16px; letter-spacing: -0.02em; cursor: pointer; transition: background-color var(--t-small), color var(--t-small); }
 	label:has(:checked) { background: var(--ink); color: var(--paper); }
 	label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
-	.about { margin-top: 12px; font-size: 16px; line-height: 1.4; }
+	.about { margin-top: 12px; font-size: 15px; line-height: 1.4; }
 
 	/* The open folder's papers take a full row. `dense` lets the next folders fill the gap beside it. */
 	.folders { --gap: 12px; display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: var(--gap); margin-top: 26px; }
@@ -79,9 +79,9 @@
 	.sheet { left: 10px; right: 10px; top: 32px; height: 60px; border-radius: 6px 6px 0 0; background: var(--card); box-shadow: 0 -1px 0 var(--line); transition: transform var(--t-move) var(--pop); }
 	.two { left: 18px; right: 18px; top: 24px; background: var(--line); }
 	.front { inset: 46px 0 0; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px 13px; border-radius: 12px 12px 14px 14px; background: var(--accent); }
-	.front strong { font-weight: 900; font-size: clamp(22px, 6.4vw, 36px); letter-spacing: -0.035em; line-height: 1; }
+	.front strong { font-weight: 900; font-size: clamp(20px, 5.2vw, 36px); letter-spacing: -0.035em; line-height: 1; }
 	.count { font-size: 15px; font-weight: 650; line-height: 1.15; }
-	.count b { font-weight: 900; font-size: 24px; letter-spacing: -0.03em; }
+	.count b { font-weight: 900; font-size: 22px; letter-spacing: -0.03em; }
 	.empty .back { background: var(--line); }
 	.empty .front { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 2.5px var(--line); }
 	.folder:hover .sheet, .on .sheet { transform: translateY(-8px); }
@@ -97,13 +97,13 @@
 	.on.empty + .papers { background: var(--line); color: var(--ink); }
 	.how { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center; }
 	.sample { padding: 8px; border-radius: 10px; background: var(--sheet); }
-	.how p { font-size: 16px; line-height: 1.35; }
+	.how p { font-size: 15px; line-height: 1.35; }
 	.how b { display: block; font-weight: 850; line-height: 1.2; margin-bottom: 3px; }
 	.piles { display: grid; gap: 15px; margin-top: 14px; }
 	.piles li { position: relative; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; padding: 11px 14px; border-radius: 8px; background: var(--card); color: var(--card-tx); font-size: 15px; line-height: 1.3; animation: out var(--t-move) calc(var(--n) * 70ms) both var(--ease); }
 	/* More than one paper: the edges of the others show below. */
 	.piles .many { box-shadow: 0 3px 0 var(--line), 0 5px 0 var(--ink), 0 6px 0 var(--card); }
-	.piles b { font-weight: 900; font-size: 18px; letter-spacing: -0.02em; }
+	.piles b { font-weight: 900; font-size: 17px; letter-spacing: -0.02em; }
 	.piles span { grid-column: 1; }
 	.piles em { grid-column: 2; grid-row: 1 / 3; font-style: normal; font-weight: 700; font-size: 14px; text-align: right; max-width: 13ch; }
 	.piles .now { padding: 5px 9px; border-radius: 6px; background: var(--ink); color: var(--card); }

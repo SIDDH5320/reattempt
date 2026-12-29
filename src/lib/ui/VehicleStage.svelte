@@ -70,12 +70,12 @@
 {/if}
 
 <style>
-	.ride { position: absolute; left: 50%; top: 172px; width: 880px; height: 880px; margin-left: -440px; transform: scale(0.534); transform-origin: 50% 0; pointer-events: none; }
+	.ride { position: absolute; left: 50%; top: 104px; width: 880px; height: 880px; margin-left: -440px; transform: scale(0.534); transform-origin: 50% 0; pointer-events: none; }
 	.arrive { animation: arrive 0.9s 0.45s both var(--ease); }
 	.hit { position: absolute; pointer-events: auto; }
 	@keyframes arrive { from { transform: translate(45%, -45%) scale(0.5); opacity: 0; } 40% { opacity: 1; } }
 
-	.info { position: absolute; z-index: 5; right: 16px; top: 420px; border-radius: 9px; background: var(--btn); color: var(--btn-tx); animation: show 0.5s 1.5s both; }
+	.info { position: absolute; z-index: 5; right: 16px; top: calc(clamp(600px, 100svh, 800px) - 404px); border-radius: 9px; background: var(--btn); color: var(--btn-tx); animation: show 0.5s 1.5s both; }
 	.info.open { width: calc(100% - 32px); max-width: 420px; background: var(--card); color: var(--card-tx); box-shadow: 0 18px 40px var(--shade); }
 	.name { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 44px; padding: 0 14px; font-size: 16px; text-align: left; }
 	.name b { font-weight: 850; }
@@ -95,7 +95,6 @@
 
 	@media (max-width: 699px) and (max-height: 800px) {
 		.ride { top: 82px; transform: scale(0.43); }
-		.info { top: calc(max(600px, 100svh) - 424px); }
 	}
 	@media (max-width: 699px) and (max-height: 680px) { .ride { top: 66px; transform: scale(0.37); } }
 	@media (min-width: 700px) {

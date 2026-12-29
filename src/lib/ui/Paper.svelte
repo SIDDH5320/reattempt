@@ -36,7 +36,7 @@
 	.stamped { padding-bottom: 62px; }
 	.dim { opacity: 0.72; }
 	.top { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; font-size: 14px; }
-	p { font-size: clamp(19px, 5.2vw, 23px); line-height: 1.5; margin-top: 5px; overflow-wrap: anywhere; white-space: pre-line; }
+	p { font-size: clamp(17px, 4.6vw, 23px); line-height: 1.5; margin-top: 5px; overflow-wrap: anywhere; white-space: pre-line; }
 	.pick { white-space: normal; margin-inline: -4px; }
 	.pick button { font: inherit; min-height: 44px; padding: 4px; border-radius: 6px; max-width: 100%; }
 	.mark { position: relative; white-space: nowrap; }
@@ -56,4 +56,9 @@
 	@keyframes deal { from { opacity: 0; transform: translateY(24px); } }
 	@keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
 	@keyframes stamp { from { transform: scale(2.8); opacity: 0; } }
+	/* Phones: smaller type. */
+	@media (max-width: 699px) {
+		.top { font-size: 13px; }
+		.stamp { font-size: 19px; }
+	}
 </style>
