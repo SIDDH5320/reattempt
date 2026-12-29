@@ -326,7 +326,6 @@
 	/* Phones: smaller type. */
 	@media (max-width: 699px) {
 		.tour p { font-size: var(--fs-text); }
-		.tests li { font-size: 14px; }
 		.plan { padding: 13px 16px; }
 		.plan b { font-size: 17px; }
 		.plan strong { font-size: 23px; }
