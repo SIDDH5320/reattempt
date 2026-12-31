@@ -5,7 +5,7 @@
 	import { site } from '#lib/config/site.js';
 	import { trial } from '#lib/config/trial.js';
 	import { pay } from '#lib/config/why.js';
-	import { clockMinutes, openNames as open } from '#lib/config/drill.js';
+	import { clockMinutes, freeTries, openNames as open } from '#lib/config/drill.js';
 	import Button from '#lib/ui/Button.svelte';
 	import Contours from '#lib/ui/Contours.svelte';
 	import Desk from '#lib/ui/Desk.svelte';
@@ -23,7 +23,7 @@
 	import Why from '#lib/ui/Why.svelte';
 
 	const steps = [
-		['Sit the clock', `One word, ${trial.secondsPerWord} seconds. When time is up, the writing stops, even if your sentence has not.`],
+		['Sit the clock', `One word, ${trial.secondsPerWord} seconds. You can pause here, but the real SSB will not wait. When time is up, the writing stops, even if your sentence has not.`],
 		['Mark your own paper', 'Read your answers with the clock off. Name what went wrong, or keep the answer.'],
 		['Write it again', 'We never hand you a ready-made answer. Then everyone would write the same one, including you.']
 	];
@@ -47,7 +47,7 @@
 		['Who made this?', 'A fellow aspirant with 10 SSB attempts and 7 conferences. Not a guide, an officer or a psychologist.'],
 		['What happens to what I write?', 'Right now, nothing. Your answer stays on your screen and is gone when you leave the page. It is not saved or sent.'],
 		['When do the full tests open?', `There is no date yet. We will post it on Instagram, ${site.instagramName}. Until then the free set is open: ${open}.`],
-		['What will be free?', `One small set: ${freeLine}. You mark every answer and write the weak ones again. Today, ${open} are open.`]
+		['What will be free?', `One small set: ${freeLine}. You mark every answer and write the weak ones again. You get ${freeTries} tries at each test. Today, ${open} are open.`]
 	];
 </script>
 

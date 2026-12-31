@@ -8,7 +8,7 @@ All timings must be editable from admin later.
 | Test | How it runs |
 |---|---|
 | Mini drill | 15 WAT words, 10 SRT situations in 5 min, 1 TAT picture. About 13 min |
-| Free set | 1 TAT picture, 5 WAT words, 5 SRT situations in 2 min 30 s, 1 PPDT. About 15 min |
+| Free set | 1 TAT picture, 5 WAT words, 5 SRT situations in 2 min 30 s, 1 PPDT. About 15 min. Two tries at each test, counted on the phone |
 | WAT | 60 words, 15 s each. Next word comes by itself, no going back |
 | SRT | 60 situations, 30 min. Going back allowed |
 | TAT | 11 pictures + 1 blank. Look 30 s, write 4 min. Finishing early allowed |
@@ -19,6 +19,7 @@ All timings must be editable from admin later.
 | Rapid-fire | 6 questions heard once, answer aloud from memory, tick what was covered |
 | PIQ practice | Fill the form, then see questions written for each box. Not AI, and not a prediction |
 
+Pause and Quit are on every test (Siddh, 31 Dec 2026). Pausing hides the question. Quitting halfway does not use up a try; the student can also stop and mark what is written.
 PPDT box: position, sex (M/F/P), age, mood (+ 0 -), main character circled, Title / Action.
 Paper mode: the screen runs the clock, the student writes on paper.
 OIR, group discussion, ground tasks and conference are docs only, not simulated.
