@@ -18,6 +18,14 @@ export const say = {
 		blanks: { issue: 'Your main problem was the clock.', joke: 'The clock is not your enemy. It just does not wait.', fix: 'Take the set again and write a short line first.' },
 		done: { issue: 'Written again.', joke: 'The first try was for the clock. This one was for you.', fix: 'Read both. Keep what sounds like you.' }
 	},
+	piq: {
+		promise: 'It stays on this screen. Nothing is saved or sent, so finish it in one sitting.',
+		noIds: 'Do not enter names or ID numbers. We never need them.',
+		empty: { issue: 'The form is empty.', joke: 'Very private person. Respect.', fix: 'Fill at least one box, then see what it can bring.' },
+		scared: 'If a question scares you, that box needs a real story.',
+		notPrediction: 'Practice questions we wrote. Not a prediction of your interview.',
+		done: { issue: 'You went through all of them.', joke: 'The chair across the table was empty. Next time it will not be.', fix: 'Say the ones you skipped aloud to a friend.' }
+	},
 	notFound: { issue: 'This page does not exist.', joke: 'Wrong room, candidate. It happens.', fix: 'Go back to the start.' }
 };
 export type Message = { issue: string; joke: string; fix: string };
