@@ -4,7 +4,7 @@
 </script>
 
 <footer class="wrap pt-10 pb-10 text-note">
-	<nav aria-label="Footer" class="flex flex-wrap gap-x-7 gap-y-1">
+	<nav aria-label="Footer" class="grid grid-cols-2 justify-items-start sm:flex sm:flex-wrap gap-x-7 gap-y-1">
 		<a class="link inline-flex items-center min-h-11" href={resolve('try/')}>Try one word</a>
 		<a class="link inline-flex items-center min-h-11" href={resolve('drill/')}>Free set</a>
 		<a class="link inline-flex items-center min-h-11" href={resolve('piq/')}>PIQ practice</a>
