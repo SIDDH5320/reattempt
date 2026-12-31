@@ -23,7 +23,7 @@
 	import Why from '#lib/ui/Why.svelte';
 
 	const steps = [
-		['Sit the clock', `One word, ${trial.secondsPerWord} seconds, no pause button. When time is up, the writing stops, even if your sentence has not.`],
+		['Sit the clock', `One word, ${trial.secondsPerWord} seconds. When time is up, the writing stops, even if your sentence has not.`],
 		['Mark your own paper', 'Read your answers with the clock off. Name what went wrong, or keep the answer.'],
 		['Write it again', 'We never hand you a ready-made answer. Then everyone would write the same one, including you.']
 	];
@@ -91,16 +91,16 @@
 
 <section class="pale story">
 	<Contours />
-	<div class="wrap relative pt-12 pb-16 lg:pt-20 lg:pb-10">
+	<div class="wrap relative pt-10 pb-4 lg:pt-20 lg:pb-10">
 		<h2 class="display display-xl max-w-[12ch]"><Rise text="You are the examiner here" /></h2>
 		<div class="tour">
 			<ol>
 				{#each steps as [title, text], i (title)}
 					<li class={{ now: i === step }} {@attach follow(i)}>
-						<div class="own"><Desk step={i} /></div>
 						<b class="num display" aria-hidden="true">{i + 1}</b>
 						<h3 class="display">{title}</h3>
 						<p>{text}</p>
+						<div class="own"><Desk step={i} /></div>
 					</li>
 				{/each}
 			</ol>
@@ -112,7 +112,7 @@
 
 <section class="mistakes relative overflow-x-clip">
 	<Contours />
-	<div class="wrap relative py-20 lg:py-28 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:items-center">
+	<div class="wrap relative py-14 lg:py-28 grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:items-center">
 		<div>
 			<h2 class="text-lead font-bold mb-4">Every mistake has a name. Tap one.</h2>
 			<div class="names" role="group" aria-label="Mistakes">
@@ -134,7 +134,7 @@
 <Wave />
 
 <section class="pale relative">
-	<div class="wrap pt-12 pb-20 lg:pt-20 lg:pb-28">
+	<div class="wrap pt-10 pb-14 lg:pt-20 lg:pb-28">
 		<div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
 			<h2 class="display display-xl max-w-[11ch]"><Rise text="Open a folder, see what you get" /></h2>
 			<a class="link inline-flex min-h-11 items-center text-text" href={resolve('tests/')}>See how each test runs</a>
@@ -150,7 +150,7 @@
 
 <section class="when relative overflow-x-clip">
 	<div class="cross"><Vehicle /></div>
-	<div class="wrap relative py-20 lg:py-32 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:items-start">
+	<div class="wrap relative py-14 lg:py-32 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:items-start">
 		<div>
 			<h2 class="display display-xl text-big"><Rise text="When is your SSB?" /></h2>
 			<p class="mt-6 text-lead max-w-[34ch]">Pay once, for the days you need. No renewal. Plans are not open yet, so there is nothing to pay today.</p>
@@ -172,7 +172,7 @@
 
 <section class="pale relative">
 	<Contours />
-	<div class="wrap relative pt-12 pb-20 lg:pt-20 lg:pb-28 grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+	<div class="wrap relative pt-10 pb-14 lg:pt-20 lg:pb-28 grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
 		<h2 class="display display-xl self-start lg:sticky lg:top-16"><Rise text="Fair questions" /></h2>
 		<div class="border-t-2 border-ink">
 			{#each questions as [q, a], i (q)}
@@ -188,7 +188,7 @@
 
 <section class="last relative overflow-x-clip">
 	<Contours />
-	<div class="wrap relative pt-20 pb-10 lg:pt-32 lg:pb-16 grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:items-center">
+	<div class="wrap relative pt-14 pb-10 lg:pt-32 lg:pb-16 grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:items-center">
 		<div>
 			<h2 class="display giant text-big"><Rise text="Your word is waiting" /></h2>
 			<div class="mt-10 flex flex-wrap gap-3"><Button href={resolve('try/')} arrow>Try one word</Button><Button href={resolve('drill/')} kind="line">Take the free set</Button></div>
@@ -277,11 +277,20 @@
 
 	/* ---- Below ---- */
 	.story { position: relative; }
-	.tour { margin-top: 44px; }
-	.tour li { position: relative; padding-bottom: 60px; }
-	.tour h3 { font-size: clamp(28px, 8vw, 84px); line-height: 0.95; margin: 26px 0 12px; }
+	.tour { margin-top: 30px; }
+	.tour li { position: relative; padding-bottom: 34px; }
+	.tour h3 { font-size: clamp(28px, 8vw, 84px); line-height: 0.95; margin: 0 0 12px; }
+	.own { margin-top: 24px; }
 	.tour p { max-width: 36ch; font-size: 18px; }
-	.num, .fixed-desk { display: none; }
+	.num { display: grid; place-items: center; width: 40px; height: 40px; border: 3px solid var(--ink); border-radius: 50%; font-size: 20px; }
+	.fixed-desk { display: none; }
+	/* Phones: the number sits beside the title, then the words, then the picture of it. */
+	@media (max-width: 999px) {
+		.tour li { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; }
+		.tour h3 { margin: 0; }
+		.tour li > :is(p, .own) { grid-column: 1 / -1; }
+		.tour p { margin-top: 12px; }
+	}
 	@media (min-width: 1000px) {
 		.tour { display: grid; grid-template-columns: 1.1fr 1fr; gap: 72px; margin-top: 0; }
 		.own { display: none; }
@@ -290,7 +299,7 @@
 		.tour li:not(.now) { opacity: 0.6; }
 		.tour ol { padding-block: 6svh; }
 		.tour p { font-size: 21px; }
-		.num { display: grid; place-items: center; position: absolute; left: 0; top: 50%; width: 56px; height: 56px; margin-top: -28px; border: 4px solid var(--ink); border-radius: 50%; font-size: 26px; background: var(--paper); z-index: 1; transition: background 0.3s, color 0.3s; }
+		.num { position: absolute; left: 0; top: 50%; width: 56px; height: 56px; margin-top: -28px; border-width: 4px; font-size: 26px; background: var(--paper); z-index: 1; transition: background 0.3s, color 0.3s; }
 		.now .num { background: var(--ink); color: var(--paper); }
 		/* The route between the steps. It draws itself with the scroll. */
 		.tour li:not(:last-child)::after { content: ''; position: absolute; left: 26px; top: calc(50% + 40px); height: calc(100% - 80px); width: 4px; background: repeating-linear-gradient(var(--ink) 0 12px, transparent 12px 20px); }
@@ -303,7 +312,7 @@
 	@keyframes route { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 
 	.names { display: flex; flex-direction: column; align-items: flex-start; }
-	.names button { font-size: clamp(34px, 7.2vw, 104px); line-height: 1.02; white-space: nowrap; opacity: 0.72; transition: opacity 0.25s, transform 0.45s var(--pop); text-align: left; }
+	.names button { font-size: clamp(34px, 7.2vw, 104px); line-height: 1.02; white-space: nowrap; opacity: 0.72; transition: opacity 0.25s, transform 0.45s var(--pop); text-align: left; min-height: 44px; }
 	.names button:hover { opacity: 1; }
 	.names .on, .names .on:hover { opacity: 1; color: var(--big); transform: translateX(10px); }
 	.swap { animation: fade 0.45s var(--ease); }
@@ -311,7 +320,7 @@
 	/* The vehicle comes back and crosses behind the plans as the page scrolls. */
 	.when { min-height: 700px; }
 	.cross { position: absolute; left: 50%; top: -70px; width: 880px; height: 880px; margin-left: -440px; transform: scale(0.5); transform-origin: 50% 0; pointer-events: none; }
-	.when .wrap { padding-top: 330px; }
+	.when .wrap { padding-top: 300px; }
 	@media (min-width: 1000px) { .cross { left: auto; right: 0; top: -40px; margin: 0; transform: scale(0.62); transform-origin: 100% 0; } .when .wrap { padding-top: 130px; } }
 	@media (prefers-reduced-motion: no-preference) {
 		@supports (animation-timeline: view()) {

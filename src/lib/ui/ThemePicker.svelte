@@ -9,7 +9,7 @@
 	};
 </script>
 
-<button class="open" type="button" onclick={open}><i></i>Theme</button>
+<button class="open" type="button" onclick={open}><i></i><span class="sr-only sm:not-sr-only">Theme</span></button>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 <dialog bind:this={sheet} aria-label="Choose your theme" onclick={(e) => e.target === sheet && sheet.close()}>
@@ -28,8 +28,9 @@
 </dialog>
 
 <style>
-	.open { display: flex; align-items: center; gap: 8px; font-weight: 650; min-height: 44px; }
-	.open i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; background: conic-gradient(currentColor 0 33%, var(--big) 0 66%, var(--accent) 0); }
+	.open { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 650; min-width: 44px; min-height: 44px; margin-right: -12px; }
+	@media (min-width: 640px) { .open { margin-right: 0; } }
+	.open i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid currentColor; background: conic-gradient(currentColor 0 33%, var(--big) 0 66%, var(--accent) 0); }
 	dialog { margin: auto auto 0; width: 100%; max-width: 520px; border-radius: 20px 20px 0 0; background: #fffaf2; color: #241015; box-shadow: 0 -14px 40px #0004; }
 	dialog[open] { animation: up 0.45s var(--ease); }
 	dialog::backdrop { background: #0005; }

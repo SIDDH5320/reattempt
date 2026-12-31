@@ -66,6 +66,7 @@ Run check, test and build after every change.
 - Corrections are always `--mark` (#b8200f) on a pale card.
 - During a test show only the prompt, the clock and the answer. Only the clock and the change of word may move.
 - Motion: liquid, stamp and rise only, using the `--t-*` times in `app.css`. Vehicles move the way their nose points (`--go`). Use `seen()` with a `stay` time for anything that repaints, so fast scrolling stays smooth.
+- The menu (Free set, Tests, Plans, theme) scrolls away with the page and comes back on scrolling up (`Header.svelte`). On phones the theme button is only the coloured circle.
 - Mobile first: check 360x640, 390x700 (Instagram's browser), 390x844, 1366x650 and 1440x900. The main button must be on the first screen, with no sideways scroll.
 - Touch targets at least 44px, visible focus, and `prefers-reduced-motion` respected.
 
