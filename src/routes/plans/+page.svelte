@@ -3,7 +3,7 @@
 	import { replaceState } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { namesOf, openNames as open, waiting } from '#lib/config/drill.js';
-	import { freeMinutes, freeSet, kinds, plans, plansOpen, priceOf, setNotes } from '#lib/config/plans.js';
+	import { extras, freeMinutes, freeSet, kinds, plans, plansOpen, priceOf, setNotes } from '#lib/config/plans.js';
 	import { site } from '#lib/config/site.js';
 	import Button from '#lib/ui/Button.svelte';
 	import Contours from '#lib/ui/Contours.svelte';
@@ -18,6 +18,7 @@
 
 	let chosen = $state((plans.find((p) => p.pick) ?? plans[0]).code);
 	const plan = $derived(plans.find((p) => p.code === chosen) ?? plans[0]);
+	const adds = $derived(extras.filter((x) => plan.extras.includes(x.id)).map((x) => x.long));
 	const small = kinds.filter((k) => k.id !== 'full');
 	const most = Math.max(...plans.map((p) => p.counts.full));
 	/** The liquid in the big tile rises to the number of full sets. */
@@ -82,7 +83,7 @@
 					{#each freeSet as f, i (f.name)}<li style="--i:{i}"><b>{f.count}</b>{f.name}</li>{/each}
 				</ul>
 			{/if}
-			<p class="docs">{plan.docs === 'Full + sheets' ? 'Full docs with printable sheets' : `${plan.docs} docs`}{plan.piq ? ', PIQ practice and mistake trends' : ''}</p>
+			<p class="docs">{plan.docs === 'Full + sheets' ? 'Full docs with printable sheets' : `${plan.docs} docs`}{adds.length ? `, ${namesOf(adds)}` : ''}</p>
 		</section>
 	</div>
 	<Wave />
@@ -108,11 +109,14 @@
 						<tr><th scope="row">{k.name}</th>{#each plans as p (p.code)}<td class={[{ pick: p.pick, none: !p.counts[k.id] }]}>{p.counts[k.id]}</td>{/each}</tr>
 					{/each}
 					<tr><th scope="row">Docs</th>{#each plans as p (p.code)}<td class={["words", { pick: p.pick }]}>{p.docs}</td>{/each}</tr>
-					<tr><th scope="row">PIQ practice, mistake trends</th>{#each plans as p (p.code)}<td class={{ pick: p.pick, none: !p.piq }}>{#if p.piq}{@render tick()}{:else}No{/if}</td>{/each}</tr>
+					{#each extras as x (x.id)}
+						<tr><th scope="row">{x.name}</th>{#each plans as p (p.code)}{const has = $derived(p.extras.includes(x.id))}<td class={{ pick: p.pick, none: !has }}>{#if has}{@render tick()}{:else}No{/if}</td>{/each}</tr>
+					{/each}
 				</tbody>
 			</table>
 			<div class="mt-8 grid gap-3 max-w-[64ch]">
 				{#each setNotes as n (n)}<p>{n}</p>{/each}
+				{#each extras as x (x.id)}{#if x.note}<p>{x.note}</p>{/if}{/each}
 				<p class="font-bold">Marking your own answers, writing them again, paper mode and all four themes are part of every plan, free included.</p>
 			</div>
 		</div>

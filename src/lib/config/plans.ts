@@ -33,14 +33,22 @@ export const setNotes = [
 	`A full set is ${inside.full.WAT} WAT words, ${inside.full.SRT} SRT situations, ${inside.full.TAT} TAT pictures and the Self Description.`
 ];
 
+/** What the higher plans add besides practice. None of it is built yet, so the notes speak of the future. */
+export const extras = [
+	{ id: 'news', name: 'Weekly news', long: 'weekly news notes', note: 'Weekly news will be short notes on Indian and world news, each with its source and a question to help you form your own view.' },
+	{ id: 'piq', name: 'PIQ practice', long: 'PIQ practice', note: 'PIQ is the Personal Information Questionnaire you fill in at SSB. You will fill a practice form, then see the kind of questions each box can lead to. It is practice, not a prediction.' },
+	{ id: 'trends', name: 'Mistake trends', long: 'mistake trends', note: '' }
+] as const;
+type Extra = (typeof extras)[number]['id'];
+
 export type Plan = {
 	code: string; name: string; when: string; price: number; days: number; pick: boolean;
-	counts: Counts; docs: string; piq: boolean;
+	counts: Counts; docs: string; extras: Extra[];
 };
 export const plans: Plan[] = [
-	{ code: 'warm-up', name: 'WARM-UP', when: 'No date yet', price: 0, days: 0, pick: false, counts: { mini: 0, full: 0, ppdt: 1, gpe: 0, rapid: 0, talk: 0 }, docs: 'Quick', piq: false },
-	{ code: 'josh', name: 'JOSH', when: 'This month', price: 99, days: 30, pick: false, counts: { mini: 6, full: 1, ppdt: 3, gpe: 1, rapid: 3, talk: 2 }, docs: 'Full', piq: false },
-	{ code: 'high-josh', name: 'HIGH JOSH', when: 'In 1 to 2 months', price: 149, days: 60, pick: true, counts: { mini: 6, full: 2, ppdt: 8, gpe: 3, rapid: 10, talk: 5 }, docs: 'Full + sheets', piq: false },
-	{ code: 'full-josh', name: 'FULL JOSH', when: 'Later, or trying again', price: 249, days: 120, pick: false, counts: { mini: 6, full: 3, ppdt: 15, gpe: 6, rapid: 20, talk: 10 }, docs: 'Full + sheets', piq: true }
+	{ code: 'warm-up', name: 'WARM-UP', when: 'No date yet', price: 0, days: 0, pick: false, counts: { mini: 0, full: 0, ppdt: 1, gpe: 0, rapid: 0, talk: 0 }, docs: 'Quick', extras: [] },
+	{ code: 'josh', name: 'JOSH', when: 'This month', price: 99, days: 30, pick: false, counts: { mini: 6, full: 1, ppdt: 3, gpe: 1, rapid: 3, talk: 2 }, docs: 'Full', extras: [] },
+	{ code: 'high-josh', name: 'HIGH JOSH', when: 'In 1 to 2 months', price: 149, days: 60, pick: true, counts: { mini: 6, full: 2, ppdt: 8, gpe: 3, rapid: 10, talk: 5 }, docs: 'Full + sheets', extras: ['news', 'piq'] },
+	{ code: 'full-josh', name: 'FULL JOSH', when: 'Later, or trying again', price: 249, days: 120, pick: false, counts: { mini: 6, full: 3, ppdt: 15, gpe: 6, rapid: 20, talk: 10 }, docs: 'Full + sheets', extras: ['news', 'piq', 'trends'] }
 ];
 export const priceOf = (p: Plan) => (p.price ? `₹${p.price}` : 'Free');
