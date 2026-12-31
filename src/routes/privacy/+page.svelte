@@ -5,7 +5,7 @@
 	import Seo from '#lib/ui/Seo.svelte';
 	const parts = [
 		['What you write', 'Your practice answer stays on your screen. It is not saved and not sent to us. It is gone when you leave or refresh the page.'],
-		['What your phone remembers', 'Only the theme you chose. It is stored in your browser. Clear your browser data to remove it.'],
+		['What your phone remembers', 'Two things: the theme you chose, and how many times you finished each free test. They are stored in your browser and not sent to us. Clear your browser data to remove them.'],
 		['Accounts and payments', 'There are none yet. We do not ask for your name, email, phone number or card.'],
 		['Cookies and tracking', 'This site sets no cookies and has no ads or tracking tools.'],
 		['Our hosting company', 'Like any website, the company that hosts these pages may keep technical records of visits, such as your IP address, for security.'],
@@ -13,7 +13,7 @@
 	];
 </script>
 
-<Seo title="Privacy | {site.name}" description="What this site keeps about you today: only your chosen theme, on your own phone." path="/privacy/" />
+<Seo title="Privacy | {site.name}" description="What this site keeps about you today: your chosen theme and your count of free tries, on your own phone." path="/privacy/" />
 <div class="pale min-h-svh">
 	<Header />
 	<main id="main" class="wrap pt-10 pb-10 lg:pt-16">

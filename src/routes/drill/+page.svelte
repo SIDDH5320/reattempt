@@ -2,15 +2,17 @@
 	import { flushSync, onMount } from 'svelte';
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { answersIn, clockMinutes, limits, minutesIn, namesOf, openNames, rewrites, rounds as all, waiting } from '#lib/config/drill.js';
+	import { answersIn, clockMinutes, freeTries, limits, minutesIn, namesOf, openNames, rewrites, rounds as all, waiting } from '#lib/config/drill.js';
 	import { KEEP } from '#lib/config/labels.js';
 	import { site } from '#lib/config/site.js';
 	import { say } from '#lib/messages/index.js';
 	import { runner, type Runner } from '#lib/test-engine/countdown.js';
+	import { addTry, readTries, type Tries } from '#lib/test-engine/tries.js';
 	import Button from '#lib/ui/Button.svelte';
 	import ClockBar from '#lib/ui/ClockBar.svelte';
 	import Footer from '#lib/ui/Footer.svelte';
 	import Header from '#lib/ui/Header.svelte';
+	import Hold from '#lib/ui/Hold.svelte';
 	import LiquidClock from '#lib/ui/LiquidClock.svelte';
 	import MarkChoices from '#lib/ui/MarkChoices.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
@@ -18,6 +20,7 @@
 	import PeopleBox, { type Person } from '#lib/ui/PeopleBox.svelte';
 	import Route from '#lib/ui/Route.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
+	import TestBar from '#lib/ui/TestBar.svelte';
 
 	type Screen = 'start' | 'orders' | 'run' | 'mark' | 'result' | 'again' | 'done';
 	type Answer = { round: number; prompt: string; text: string; weak: number[]; mark: string; second: string };
@@ -29,6 +32,15 @@
 
 	let screen = $state<Screen>('start');
 	let answers = $state(fresh());
+	let tries = $state.raw<Tries>({});
+	const triesLeft = (x: { id: string }) => Math.max(0, freeTries - (tries[x.id] ?? 0));
+	const open = $derived(all.filter(triesLeft));
+	/** Nothing left to take on this page. */
+	const used = $derived(!rounds.some(triesLeft));
+	const done = $derived(all.filter((x) => !triesLeft(x)));
+	const lastTry = $derived(rounds.filter((x) => triesLeft(x) === 1));
+	/** The clock is stopped and the question is hidden. */
+	let hold = $state<'' | 'pause' | 'quit'>('');
 	let r = $state(0);
 	let step = $state(0);
 	let left = $state(0);
@@ -66,13 +78,14 @@
 	const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	function go(next: Screen) {
-		flushSync(() => ((screen = next), (nudge = false)));
+		flushSync(() => ((screen = next), (nudge = false), (hold = '')));
 		scrollTo(0, 0);
 		// Focus inside the tap, so the phone keyboard opens at once.
 		(field ?? heading)?.focus({ preventScroll: true });
 	}
 	function start() {
-		answers = fresh();
+		choose();
+		if (used) return go('start');
 		people = [];
 		hero = r = 0;
 		title = '';
@@ -103,18 +116,49 @@
 	function end() {
 		run = undefined;
 		for (const a of mine) a.text = a.text.trim();
+		tries = addTry(round.id, tries);
 		over = true;
 		const next = () => {
 			if (r < rounds.length - 1) {
 				r += 1;
 				return go('orders');
 			}
-			for (const a of answers) a.mark = a.text ? '' : BLANK;
-			at = 0;
-			go(written.length ? 'mark' : 'result');
+			toMarking();
 		};
 		if (calm()) next();
 		else wait = setTimeout(next, 700);
+	}
+	function toMarking() {
+		for (const a of answers) a.mark = a.text ? '' : BLANK;
+		at = 0;
+		go(written.length ? 'mark' : 'result');
+	}
+	function stop(why: 'pause' | 'quit') {
+		check();
+		// The time ran out in the same moment.
+		if (over && screen === 'run') return;
+		run?.pause();
+		if (screen === 'orders' && !written.length) return quit();
+		hold = why;
+		scrollTo(0, 0);
+	}
+	function carryOn() {
+		run?.resume();
+		flushSync(() => (hold = ''));
+		(field ?? heading)?.focus({ preventScroll: true });
+	}
+	/** Quit early but keep what was written. Questions the student never reached are not counted as blanks. */
+	function markNow() {
+		run = undefined;
+		for (const a of answers) a.text = a.text.trim();
+		if (screen === 'run' && mine.some((a) => a.text)) tries = addTry(round.id, tries);
+		answers = answers.filter((a) => a.text);
+		toMarking();
+	}
+	function quit() {
+		run = undefined;
+		choose();
+		go('start');
 	}
 	const pick = (i: number) => (marking.weak = marking.weak.includes(i) ? marking.weak.filter((w) => w !== i) : [...marking.weak, i]);
 	function marked() {
@@ -134,14 +178,15 @@
 		go('again');
 	}
 
+	/** Picks the tests from the address and leaves out the ones with no tries left. */
 	function choose() {
-		if (screen !== 'start') return;
+		tries = { ...tries, ...readTries() };
 		const one = all.filter((x) => x.id === new URLSearchParams(location.search).get('test'));
-		rounds = one.length ? one : all;
+		rounds = one.length ? one : open.length ? open : all;
 		answers = fresh();
 	}
 
-	afterNavigate(choose);
+	afterNavigate(() => screen === 'start' && choose());
 	onMount(() => {
 		const timer = setInterval(check, 100);
 		document.addEventListener('visibilitychange', check);
@@ -149,7 +194,7 @@
 	});
 	// Nothing is saved, so ask before the student loses the paper.
 	beforeNavigate((nav) => {
-		if (screen === 'start' || screen === 'done' || !written.length) return;
+		if (screen === 'start' || screen === 'done' || !written.some((a) => a.text.trim())) return;
 		if (nav.type === 'leave' || !confirm('Leave this set? Your answers are not saved, so they will be gone.')) nav.cancel();
 	});
 </script>
@@ -158,18 +203,36 @@
 
 {#snippet time()}<h1 class="time display display-xl"><span>Time</span></h1>{/snippet}
 
+{#snippet next()}
+	{#if !used}<Button onclick={start}>Take {single ? rounds[0].name : 'the set'} once more</Button><Button kind="line" href={resolve('tests/')}>See all the tests</Button>
+	{:else}<Button href={resolve('tests/')} arrow>See all the tests</Button>{/if}
+{/snippet}
+
 <div class={["min-h-svh pb-12", { pale: screen !== 'start' && screen !== 'orders' && screen !== 'result' }]}>
 	{#if screen === 'start' || screen === 'result' || screen === 'done'}<Header />{/if}
-	<main id="main" class={["mx-auto w-full px-[18px]", screen === 'result' || screen === 'start' ? "max-w-[860px] pt-8" : "max-w-[640px] pt-6"]}>
-		{#if screen === 'start'}
+	<main id="main" class={["mx-auto w-full px-[18px]", screen === 'result' || screen === 'start' ? "max-w-[860px] pt-8" : "max-w-[640px] pt-3"]}>
+		{#if hold}
+			<Hold title={hold === 'pause' ? 'Paused' : 'Quit this test?'} message={hold === 'pause' ? say.hold.paused : screen === 'mark' || screen === 'again' ? say.hold.quitMarking : say.hold.quit}
+				oncarry={carryOn} onmark={(screen === 'run' || screen === 'orders') && written.some((a) => a.text.trim()) ? markNow : undefined} onquit={quit} />
+		{:else if screen === 'start' && used}
+			<h1 bind:this={heading} tabindex="-1" class="display text-[clamp(34px,9vw,92px)] text-big outline-none">{single ? `Free ${rounds[0].name}` : 'The free set'}</h1>
+			<div class="mt-7 max-w-[560px]"><Notice message={say.used} /></div>
+			<div class="act max-w-[420px]">
+				{#if open.length}<Button href={resolve('drill/')} arrow>Take {namesOf(open.map((x) => x.name))}</Button><Button kind="line" href={resolve('tests/')}>See all the tests</Button>
+				{:else}<Button href={resolve('tests/')} arrow>See all the tests</Button>{/if}
+			</div>
+			<p class="mt-5 text-note max-w-[46ch]">The full tests are being prepared. We will post on Instagram, <a class="link" href={site.instagram} rel="noopener">{site.instagramName}</a>, when they open.</p>
+		{:else if screen === 'start'}
 			<h1 bind:this={heading} tabindex="-1" class="display text-[clamp(34px,9vw,92px)] text-big outline-none">{single ? `Free ${rounds[0].name}` : 'The free set'}</h1>
 			<p class="mt-5 text-intro max-w-[34ch]">{answersIn(rounds) === 1 ? '1 answer' : `${answersIn(rounds)} answers`}. About {minutesIn(rounds)} minutes on the clock. Then you mark your own paper.</p>
 			<div class="mt-8 max-w-[560px]"><Route stops={[...rounds.map((x) => ({ name: x.name, note: x.count })), { name: 'Mark', note: 'your paper' }]} grow={0} /></div>
 			<div class="act"><Button onclick={start} arrow>{single ? `Start ${rounds[0].name}` : 'Start the set'}</Button></div>
-			{#if single}<p class="mt-3"><a class="link inline-flex min-h-11 items-center text-text" href={resolve('drill/')}>Or take the whole free set, about {clockMinutes} minutes</a></p>{/if}
-			<p class="mt-5 text-note max-w-[46ch]">{say.drill.promise}</p>
+			{#if single && open.length > 1}<p class="mt-3"><a class="link inline-flex min-h-11 items-center text-text" href={resolve('drill/')}>Or take {open.length === all.length ? 'the whole free set' : namesOf(open.map((x) => x.name))}, about {minutesIn(open)} minutes</a></p>{/if}
+			<p class="mt-5 text-text font-extrabold">{lastTry.length === rounds.length ? 'This is your last try.' : lastTry.length ? `Last try at ${namesOf(lastTry.map((x) => x.name))}.` : `You get ${freeTries} tries at each test.`}{#if !single && done.length}{' '}You have finished your tries at {namesOf(done.map((x) => x.name))}.{/if}</p>
+			<p class="mt-2 text-note max-w-[46ch]">{say.drill.promise}</p>
 			{#if waiting.length}<p class="mt-2 text-note">{namesOf(waiting)} will join when {waiting.length > 1 ? 'their pictures are' : 'its picture is'} ready.</p>{/if}
 		{:else if screen === 'orders'}
+			<TestBar onquit={() => stop('quit')} />
 			<Route stops={[...rounds.map((x) => ({ name: x.name })), { name: 'Mark' }]} at={r} />
 			<h1 bind:this={heading} tabindex="-1" class="orders display text-big outline-none"><span style:view-transition-name={r ? undefined : 'round'}>{round.name}</span></h1>
 			<p class="mt-4 text-intro font-extrabold">{round.count}, {round.time}</p>
@@ -177,13 +240,14 @@
 			<div class="act"><Button onclick={begin}>Begin {round.name}</Button></div>
 		{:else if screen === 'run'}
 			{#if part.does === 'word'}
+				<TestBar onpause={() => stop('pause')} onquit={() => stop('quit')} hidden={over}><LiquidClock {left} total={part.seconds} size={92} /></TestBar>
 				<div class="text-center">
-					<div class="flex justify-center"><LiquidClock {left} total={part.seconds} size={92} /></div>
 					{#if over}<div class="mt-6">{@render time()}</div>{:else}{#key step}<h1 class="pop display mt-6 pb-[0.14em] text-[clamp(40px,13vw,104px)]">{current.prompt}</h1>{/key}{/if}
 				</div>
 				<label class="sr-only" for="answer">Your answer for {current.prompt}</label>
 				<input id="answer" bind:this={field} bind:value={current.text} maxlength={limits.word} autocomplete="off" autocapitalize="sentences" spellcheck="false" readonly={over} />
 			{:else}
+				<TestBar onpause={() => stop('pause')} onquit={() => stop('quit')} hidden={over} />
 				<ClockBar {left} total={part.seconds} label={part.does === 'react' ? `${at + 1} of ${mine.length}` : { look: round.name, box: 'The box', story: 'Your story', speak: 'Say it aloud', word: '' }[part.does]} />
 				{#if over}<div class="mt-8">{@render time()}</div>
 				{:else if part.does === 'look'}
@@ -214,6 +278,7 @@
 				{/if}
 			{/if}
 		{:else if screen === 'mark'}
+			<TestBar onquit={() => stop('quit')} />
 			<div class="flex justify-between font-extrabold"><span>Mark your paper</span><span>{at + 1} of {written.length}</span></div>
 			<div class="ticks" aria-hidden="true">{#each written as a, i (i)}<i class={{ on: i <= at }}></i>{/each}</div>
 			{#key at}
@@ -235,13 +300,14 @@
 			{/if}
 			{#if summary}<div class="mt-7 max-w-[560px]"><Notice message={summary} /></div>{/if}
 			<div class="act max-w-[420px]">
-				{#if redo.length}<Button onclick={rewrite}>Rewrite {redo.length === 1 ? 'this answer' : `${redo.length} answers`}</Button>{:else}<Button onclick={start}>Take {single ? rounds[0].name : 'the set'} again</Button>{/if}
+				{#if redo.length}<Button onclick={rewrite}>Rewrite {redo.length === 1 ? 'this answer' : `${redo.length} answers`}</Button>{:else}{@render next()}{/if}
 			</div>
 			<div class="papers">
 				{#each answers as a, i (i)}<Paper word={headOf(a)} line={a.text || ' '} weak={a.weak} stamp={nameOf(a)} deal={i * 60} />{/each}
 			</div>
 			<p class="mt-8 text-note">This is practice, not an official assessment. Nothing you wrote was saved.</p>
 		{:else if screen === 'again'}
+			<TestBar onquit={() => stop('quit')} />
 			<div class="flex justify-between font-extrabold"><span>Write it again</span><span>{at + 1} of {redo.length}. No clock.</span></div>
 			{#key at}
 				<div class="mt-5"><Paper word={headOf(fixing)} note="First try" line={fixing.text} weak={fixing.weak} stamp={nameOf(fixing)} slam /></div>
@@ -260,7 +326,7 @@
 				</section>
 			{/each}
 			{#if redo.some((a) => a.second.trim())}<Notice message={say.drill.done} />{/if}
-			<div class="act"><Button onclick={start}>Take {single ? rounds[0].name : 'the set'} again</Button><Button kind="line" href={resolve('tests/')}>See all the tests</Button></div>
+			<div class="act">{@render next()}</div>
 			<p class="mt-6 text-note">This is practice, not an official assessment. Nothing you wrote was saved.</p>
 		{/if}
 	</main>

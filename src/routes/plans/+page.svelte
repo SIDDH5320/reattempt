@@ -2,7 +2,8 @@
 	import { onMount } from 'svelte';
 	import { replaceState } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { namesOf, openNames as open, waiting } from '#lib/config/drill.js';
+	import { freeTries, namesOf, openNames as open, waiting } from '#lib/config/drill.js';
+	import { foldersOf } from '#lib/config/folders.js';
 	import { freeMinutes, freeSet, kinds, plans, plansOpen, priceOf, setNotes } from '#lib/config/plans.js';
 	import { site } from '#lib/config/site.js';
 	import Button from '#lib/ui/Button.svelte';
@@ -18,7 +19,10 @@
 
 	let chosen = $state((plans.find((p) => p.pick) ?? plans[0]).code);
 	const plan = $derived(plans.find((p) => p.code === chosen) ?? plans[0]);
+	/** How many of each test a plan holds, the same totals as the folders on Home. */
+	const totals = plans.map(foldersOf);
 	const small = kinds.filter((k) => k.id !== 'full');
+	const sets = kinds.filter((k) => k.id === 'mini' || k.id === 'full');
 	const most = Math.max(...plans.map((p) => p.counts.full));
 	/** The liquid in the big tile rises to the number of full sets. */
 	let fill = $state(0);
@@ -46,6 +50,8 @@
 </script>
 
 {#snippet tick()}<svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M1 7l5 5L17 1" /></svg><span class="sr-only">Yes</span>{/snippet}
+
+{#snippet amount(n: number)}{#if n}{n}{:else}<span aria-hidden="true">-</span><span class="sr-only">Not included</span>{/if}{/snippet}
 
 <Seo title="Plans | {site.name}" description="Four planned options for SSB practice, from free to ₹{top}. Pay once, no renewal. Plans are not open yet." path="/plans/" />
 <Header />
@@ -91,7 +97,7 @@
 		<Contours />
 		<div class="wrap relative pt-12 pb-20 lg:pt-20 lg:pb-28">
 			<h2 class="display display-xl max-w-[13ch]"><Rise text="Free is small on purpose" /></h2>
-			<p class="mt-6 text-lead max-w-[48ch]">Five answers you mark properly teach more than sixty you forget. The free set will take about {freeMinutes} minutes. Then you mark every answer and write the weak ones again.</p>
+			<p class="mt-6 text-lead max-w-[48ch]">Five answers you mark properly teach more than sixty you forget. The free set will take about {freeMinutes} minutes. Then you mark every answer and write the weak ones again. You get {freeTries} tries at each test.</p>
 			<ul class="free">
 				{#each freeSet as t, i (t.name)}<li {@attach rise(i * 80, 60)}><b>{t.count}</b><span><strong>{t.name}</strong>{t.unit}</span></li>{/each}
 			</ul>
@@ -103,15 +109,18 @@
 				</thead>
 				<tbody>
 					<tr><th scope="row">Days</th>{#each plans as p (p.code)}<td class={{ pick: p.pick }}>{p.days || '-'}</td>{/each}</tr>
-					<tr><th scope="row">Free set</th>{#each plans as p (p.code)}<td class={{ pick: p.pick }}>{@render tick()}</td>{/each}</tr>
-					{#each kinds as k (k.id)}
-						<tr><th scope="row">{k.name}</th>{#each plans as p (p.code)}<td class={[{ pick: p.pick, none: !p.counts[k.id] }]}>{p.counts[k.id]}</td>{/each}</tr>
+					{#each totals[0] as f, i (f.name)}
+						<tr><th scope="row">{f.name}<small>{totals[3][i].unit}</small></th>{#each plans as p, n (p.code)}<td class={{ pick: p.pick }}>{@render amount(totals[n][i].total)}</td>{/each}</tr>
+					{/each}
+					{#each sets as k (k.id)}
+						<tr><th scope="row">{k.name}</th>{#each plans as p (p.code)}<td class={{ pick: p.pick }}>{@render amount(p.counts[k.id])}</td>{/each}</tr>
 					{/each}
 					<tr><th scope="row">Docs</th>{#each plans as p (p.code)}<td class={["words", { pick: p.pick }]}>{p.docs}</td>{/each}</tr>
 					<tr><th scope="row">PIQ practice, mistake trends</th>{#each plans as p (p.code)}<td class={{ pick: p.pick, none: !p.piq }}>{#if p.piq}{@render tick()}{:else}No{/if}</td>{/each}</tr>
 				</tbody>
 			</table>
 			<div class="mt-8 grid gap-3 max-w-[64ch]">
+				<p>The numbers for each test are the plan's total. They include the free set, mini drills and full sets.</p>
 				{#each setNotes as n (n)}<p>{n}</p>{/each}
 				<p class="font-bold">Marking your own answers, writing them again, paper mode and all four themes are part of every plan, free included.</p>
 			</div>
@@ -183,6 +192,7 @@
 	tr > :first-child { width: 27%; text-align: left; padding-left: 0; }
 	th, td { padding: 12px 3px; text-align: center; border-bottom: 2px solid var(--line); font-size: 14px; line-height: 1.2; overflow-wrap: break-word; }
 	tbody th { font-weight: 700; }
+	tbody th small { display: block; font-weight: 500; font-size: 0.86em; }
 	tbody td { font-weight: 900; font-size: 20px; }
 	tbody td svg { display: inline-block; }
 	td.words, tbody tr:first-child td { font-weight: 750; font-size: 14px; }
