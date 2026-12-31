@@ -9,7 +9,7 @@ Read before larger work:
 - `docs/design/*.png`: approved screens. Open the matching image before building a screen
 
 ## Status
-Built: landing, `/try` (one word, works fully), `/drill` (the free set: TAT, WAT, SRT and PPDT all work; `/drill/?test=srt` starts one test alone), `/tests`, `/piq` (PIQ practice, free until plans open, questions in `config/piq.ts`), `/plans` (information only), `/qualities` (the 15 OLQs, the Chetwode motto and quotes, reading only), `/privacy`, 404, four themes.
+Built: landing, `/try` (one word, works fully), `/drill` (the free set: TAT, WAT, SRT and PPDT all work; `/drill/?test=srt` starts one test alone), `/tests`, `/piq` (PIQ practice, free until plans open, questions in `config/piq.ts`), `/news` (weekly news, free until plans open, notes in `config/news.ts`, Siddh approves each week), `/plans` (information only), `/qualities` (the 15 OLQs, the Chetwode motto and quotes, reading only), `/privacy`, 404, four themes.
 Not built: login, database, admin, full tests, saved answers, payments, docs, user guide.
 
 **Current scope: only the public website.** Do not add login, database or payment until Siddh asks. He has no test content yet and will supply it.

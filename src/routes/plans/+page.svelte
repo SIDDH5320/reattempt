@@ -118,7 +118,7 @@
 					{/each}
 					<tr><th scope="row">Docs</th>{#each plans as p (p.code)}<td class={["words", { pick: p.pick }]}>{p.docs}</td>{/each}</tr>
 					{#each extras as x (x.id)}
-						<tr><th scope="row">{x.name}</th>{#each plans as p (p.code)}{const has = $derived(p.extras.includes(x.id))}<td class={{ pick: p.pick, none: !has }}>{#if has}{@render tick()}{:else}No{/if}</td>{/each}</tr>
+						<tr><th scope="row">{#if x.to}<a class="link inline-flex items-center min-h-11" href={resolve(x.to)}>{x.name}</a>{:else}{x.name}{/if}</th>{#each plans as p (p.code)}{const has = $derived(p.extras.includes(x.id))}<td class={{ pick: p.pick, none: !has }}>{#if has}{@render tick()}{:else}No{/if}</td>{/each}</tr>
 					{/each}
 				</tbody>
 			</table>

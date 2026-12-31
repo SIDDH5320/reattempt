@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { site } from '#lib/config/site.js';
-	import { piqFree } from '#lib/config/plans.js';
+	import { openFree } from '#lib/config/plans.js';
 	import { openNames as open, rounds } from '#lib/config/drill.js';
 	import { groups, tests } from '#lib/config/tests.js';
 	import Button from '#lib/ui/Button.svelte';
@@ -27,7 +27,7 @@
 		<h1 class="display display-xl text-big max-w-[12ch]">Eight ways to meet the clock</h1>
 		<p class="mt-6 text-lead max-w-[46ch]">The full tests are being prepared. Here is how each one will run. {open} are open today in the free set.</p>
 		<div class="mt-8 flex flex-wrap gap-3"><Button href={resolve('drill/')} arrow>Start the free set</Button><Button href={resolve('piq/')} kind="line">PIQ practice</Button></div>
-		<p class="mt-4 max-w-[46ch]">PIQ practice: fill a short form and see the questions it can bring. {piqFree}</p>
+		<p class="mt-4 max-w-[46ch]">PIQ practice: fill a short form and see the questions it can bring. {openFree} The same goes for <a class="link" href={resolve('news/')}>weekly news</a>.</p>
 		<nav class="jump" aria-label="Jump to a test">
 			{#each groups as g (g)}{#each tests.filter((t) => t.group === g) as t (t.name)}<a href="#{t.name.toLowerCase()}">{t.name}</a>{/each}{/each}
 		</nav>
