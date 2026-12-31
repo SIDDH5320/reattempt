@@ -33,14 +33,14 @@ export const setNotes = [
 	`A full set is ${inside.full.WAT} WAT words, ${inside.full.SRT} SRT situations, ${inside.full.TAT} TAT pictures and the Self Description.`
 ];
 
-/** PIQ practice is open to everyone until the plans open (Siddh, 2026-12-31). */
-export const piqFree = plansOpen ? '' : 'It is open today, and free for everyone until the plans open.';
+/** PIQ practice and weekly news are open to everyone until the plans open (Siddh, 2026-12-31). */
+export const openFree = plansOpen ? '' : 'It is open today, and free for everyone until the plans open.';
 
-/** What the higher plans add besides practice. Only PIQ practice is built, so the other notes speak of the future. */
+/** What the higher plans add besides practice. `to` is the page of the ones that are built. */
 export const extras = [
-	{ id: 'news', name: 'Weekly news', long: 'weekly news notes', note: 'Weekly news will be short notes on Indian and world news, each with its source and a question to help you form your own view.' },
-	{ id: 'piq', name: 'PIQ practice', long: 'PIQ practice', note: `PIQ is the Personal Information Questionnaire you fill in at SSB. You fill a practice form, then see the kind of questions each box can lead to. It is practice, not a prediction. ${piqFree}` },
-	{ id: 'trends', name: 'Mistake trends', long: 'mistake trends', note: '' }
+	{ id: 'news', name: 'Weekly news', to: 'news/', long: 'weekly news notes', note: `Weekly news is short notes on Indian and world news, each with its source and a question to help you form your own view. ${openFree}` },
+	{ id: 'piq', name: 'PIQ practice', to: 'piq/', long: 'PIQ practice', note: `PIQ is the Personal Information Questionnaire you fill in at SSB. You fill a practice form, then see the kind of questions each box can lead to. It is practice, not a prediction. ${openFree}` },
+	{ id: 'trends', name: 'Mistake trends', to: '', long: 'mistake trends', note: '' }
 ] as const;
 type Extra = (typeof extras)[number]['id'];
 

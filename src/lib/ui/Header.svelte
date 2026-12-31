@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { menu, start } from '#lib/config/menu.js';
+	import { menu, pages, top } from '#lib/config/menu.js';
 	import { site } from '#lib/config/site.js';
 	import { page } from '$app/state';
 	import ThemePicker from './ThemePicker.svelte';
@@ -32,9 +32,9 @@
 	<div class={["bar", bar]}>
 		<div class={[home ? "px-[var(--gut)]" : "wrap", "flex items-center gap-4 sm:gap-8 py-2 sm:pt-4 text-[15px] sm:text-[16px] font-[650]"]}>
 			<a href={resolve('/')} class="mr-auto inline-flex items-center min-h-11 whitespace-nowrap">{#if home}<span class="sm:hidden">SSB practice</span><span class="hidden sm:inline">{site.tagline}</span>{:else}{site.name}{/if}</a>
-			<nav aria-label="Main" class="flex gap-4 sm:gap-8">
-				{#each [start, ...menu.slice(1)] as l (l.id)}
-					<a href={resolve(l.to)} aria-current={page.route.id === l.id ? 'page' : undefined} class={["aria-[current]:underline decoration-[2.5px] items-center min-h-11 whitespace-nowrap hover:underline underline-offset-4", l === start ? "inline-flex" : "hidden min-[900px]:inline-flex"]}>{l.name}</a>
+			<nav aria-label="Main" class="flex gap-4 sm:gap-8 min-[1000px]:max-xl:gap-5">
+				{#each pages as l (l.id)}
+					<a href={resolve(l.to)} aria-current={page.route.id === l.id ? 'page' : undefined} class={["aria-[current]:underline decoration-[2.5px] items-center min-h-11 whitespace-nowrap hover:underline underline-offset-4", top.some((t) => t.id === l.id) ? "inline-flex" : "hidden min-[1000px]:inline-flex"]}>{l.name}</a>
 				{/each}
 			</nav>
 			<ThemePicker />
@@ -67,6 +67,6 @@
 	.tabs [aria-current] { font-weight: 850; }
 	.tabs [aria-current] i { background: var(--accent); color: var(--accent-ink); }
 	:global(body:has(.tabs)) { padding-bottom: var(--tabs); }
-	@media (min-width: 900px) { .tabs { display: none; } }
+	@media (min-width: 1000px) { .tabs { display: none; } }
 	@media (min-width: 640px) { header { height: 60px; } }
 </style>

@@ -9,7 +9,7 @@ Read before larger work:
 - `docs/design/*.png`: approved screens. Open the matching image before building a screen
 
 ## Status
-Built: landing, `/try` (one word, works fully), `/drill` (the free set: TAT, WAT, SRT and PPDT all work; `/drill/?test=srt` starts one test alone), `/tests`, `/piq` (PIQ practice, free until plans open, questions in `config/piq.ts`), `/plans` (information only), `/qualities` (the 15 OLQs, the Chetwode motto and quotes, reading only), `/privacy`, 404, four themes.
+Built: landing, `/try` (one word, works fully), `/drill` (the free set: TAT, WAT, SRT and PPDT all work; `/drill/?test=srt` starts one test alone), `/tests`, `/piq` (PIQ practice, free until plans open, questions in `config/piq.ts`), `/news` (weekly news, free until plans open, notes in `config/news.ts`, Siddh approves each week), `/plans` (information only), `/qualities` (the 15 OLQs, the Chetwode motto and quotes, reading only), `/privacy`, 404, four themes.
 Not built: login, database, admin, full tests, saved answers, payments, docs, user guide.
 
 **Current scope: only the public website.** Do not add login, database or payment until Siddh asks. He has no test content yet and will supply it.
@@ -68,7 +68,7 @@ Run check, test and build after every change.
 - During a test show only the prompt, the clock, the answer, and Pause and Quit (`TestBar.svelte`, `Hold.svelte`). Only the clock and the change of word may move.
 - Motion: liquid, stamp, rise and the falling background only, using the `--t-*` times in `app.css`. Vehicles move the way their nose points (`--go`). Use `seen()` with a `stay` time for anything that repaints, so fast scrolling stays smooth.
 - Something light falls behind every page (Siddh, 2026-12-31): sparks (orange), snow (blueberry), leaves (lemon), petals (violet). `Falling.svelte`, with `--fall` and `--flake` in `app.css`. Always behind the text, never during a test, on Privacy, or when the phone asks for less motion.
-- Every main page is in the menu (Siddh, 2026-12-31): the list is `config/menu.ts`. Phones have a bar at the bottom (Home, Tests, PIQ, Motivation, Plans) with Free set and theme at the top. Laptops have it all at the top. The top bar scrolls away and comes back on scrolling up (`Header.svelte`). A test hides both. On phones the theme button is only the coloured circle. It opens a small pop-up that closes when a theme is picked, with no Done button (Siddh, 2026-12-31).
+- Every main page is in the menu (Siddh, 2026-12-31): the list is `config/menu.ts`. Phones have a bar at the bottom (Home, Tests, PIQ, Motivation, Plans) with Free set, News and theme at the top. Laptops have it all at the top. The top bar scrolls away and comes back on scrolling up (`Header.svelte`). A test hides both. On phones the theme button is only the coloured circle. It opens a small pop-up that closes when a theme is picked, with no Done button (Siddh, 2026-12-31).
 - Mobile first: check 360x640, 390x700 (Instagram's browser), 390x844, 1366x650 and 1440x900. The main button must be on the first screen, with no sideways scroll.
 - Touch targets at least 44px, visible focus, and `prefers-reduced-motion` respected.
 

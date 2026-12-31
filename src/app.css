@@ -45,7 +45,7 @@
 	--low: #d8402b; --low-ink: #2c0508; }
 /* The height of the phone menu at the bottom (ui/Header.svelte). */
 :root { --tabs: 58px; }
-@media (min-width: 900px) { :root { --tabs: 0px; } }
+@media (min-width: 1000px) { :root { --tabs: 0px; } }
 @media (min-width: 1000px) { :root { --gut: 40px; } }
 /* Reading sizes, phone first. Use the classes text-note, text-text, text-lead, text-intro and text-title. */
 :root { --fs-body: 16px; --fs-note: 14.5px; --fs-text: 16px; --fs-lead: 17px; --fs-intro: 17px; --fs-title: 19px; }

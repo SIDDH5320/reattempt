@@ -96,7 +96,8 @@
 	@media (max-width: 699px) and (max-height: 800px) {
 		.ride { top: 82px; transform: scale(0.43); }
 	}
-	@media (max-width: 699px) and (max-height: 680px) { .ride { top: 66px; transform: scale(0.37); } }
+	@media (max-width: 699px) and (max-height: 720px) { .ride { top: 72px; transform: scale(0.37); } }
+	@media (max-width: 699px) and (max-height: 650px) { .ride { top: 74px; transform: scale(0.3); } }
 	@media (min-width: 700px) {
 		.ride { top: 100px; transform: scale(0.85); }
 		.info { right: auto; left: var(--gut); top: 560px; }
@@ -125,6 +126,4 @@
 		}
 	}
 	@keyframes sink { to { translate: 0 90px; } }
-	/* Short phones: a smaller vehicle, so the card does not cover it. */
-	@media (max-width: 699px) and (max-height: 720px) { .ride { transform: scale(0.44); } }
 </style>
