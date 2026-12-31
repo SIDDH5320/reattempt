@@ -4,7 +4,7 @@
 	import { resolve } from '$app/paths';
 	import { freeTries, namesOf, openNames as open, waiting } from '#lib/config/drill.js';
 	import { foldersOf } from '#lib/config/folders.js';
-	import { freeMinutes, freeSet, kinds, plans, plansOpen, priceOf, setNotes } from '#lib/config/plans.js';
+	import { extras, freeMinutes, freeSet, kinds, plans, plansOpen, priceOf, setNotes } from '#lib/config/plans.js';
 	import { site } from '#lib/config/site.js';
 	import Button from '#lib/ui/Button.svelte';
 	import Contours from '#lib/ui/Contours.svelte';
@@ -21,6 +21,7 @@
 	const plan = $derived(plans.find((p) => p.code === chosen) ?? plans[0]);
 	/** How many of each test a plan holds, the same totals as the folders on Home. */
 	const totals = plans.map(foldersOf);
+	const adds = $derived(extras.filter((x) => plan.extras.includes(x.id)).map((x) => x.long));
 	const small = kinds.filter((k) => k.id !== 'full');
 	const sets = kinds.filter((k) => k.id === 'mini' || k.id === 'full');
 	const most = Math.max(...plans.map((p) => p.counts.full));
@@ -88,7 +89,7 @@
 					{#each freeSet as f, i (f.name)}<li style="--i:{i}"><b>{f.count}</b>{f.name}</li>{/each}
 				</ul>
 			{/if}
-			<p class="docs">{plan.docs === 'Full + sheets' ? 'Full docs with printable sheets' : `${plan.docs} docs`}{plan.piq ? ', PIQ practice and mistake trends' : ''}</p>
+			<p class="docs">{plan.docs === 'Full + sheets' ? 'Full docs with printable sheets' : `${plan.docs} docs`}{adds.length ? `, ${namesOf(adds)}` : ''}</p>
 		</section>
 	</div>
 	<Wave />
@@ -116,12 +117,15 @@
 						<tr><th scope="row">{k.name}</th>{#each plans as p (p.code)}<td class={{ pick: p.pick }}>{@render amount(p.counts[k.id])}</td>{/each}</tr>
 					{/each}
 					<tr><th scope="row">Docs</th>{#each plans as p (p.code)}<td class={["words", { pick: p.pick }]}>{p.docs}</td>{/each}</tr>
-					<tr><th scope="row">PIQ practice, mistake trends</th>{#each plans as p (p.code)}<td class={{ pick: p.pick, none: !p.piq }}>{#if p.piq}{@render tick()}{:else}No{/if}</td>{/each}</tr>
+					{#each extras as x (x.id)}
+						<tr><th scope="row">{x.name}</th>{#each plans as p (p.code)}{const has = $derived(p.extras.includes(x.id))}<td class={{ pick: p.pick, none: !has }}>{#if has}{@render tick()}{:else}No{/if}</td>{/each}</tr>
+					{/each}
 				</tbody>
 			</table>
 			<div class="mt-8 grid gap-3 max-w-[64ch]">
 				<p>The numbers for each test are the plan's total. They include the free set, mini drills and full sets.</p>
 				{#each setNotes as n (n)}<p>{n}</p>{/each}
+				{#each extras as x (x.id)}{#if x.note}<p>{x.note}</p>{/if}{/each}
 				<p class="font-bold">Marking your own answers, writing them again, paper mode and all four themes are part of every plan, free included.</p>
 			</div>
 		</div>
