@@ -58,7 +58,7 @@ Names are placeholders. One-time payment, no auto-renewal.
 | Mistake trends | No | No | No | Yes |
 
 Changed 27 Dec 2026: Siddh cut the free plan to 1 TAT, 5 WAT, 5 SRT and 1 PPDT. Less quantity, more quality. The free PPDT is the one inside the free set.
-Added 31 Dec 2026: Siddh asked for news and PIQ in the higher plans. He chose both plans, Rs 149 and Rs 249. Not built yet.
+Added 31 Dec 2026: Siddh asked for news and PIQ in the higher plans. He chose both plans, Rs 149 and Rs 249. News is not built. PIQ practice is live at `/piq/`, free for everyone until plans open.
 News: short notes in our own words, Indian and world, each with its source linked and one question. Never copy a newspaper. Press Information Bureau text may be reused with credit.
 Everyone gets: debrief, writing again, paper mode, themes, export and delete.
 The page opens with "When is your SSB?". The offer comes after the free debrief. An upgrade costs the difference.

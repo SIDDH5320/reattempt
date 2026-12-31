@@ -1,5 +1,5 @@
 /**
- * PIQ practice, on /piq/. The questions are drafts written by Claude for Siddh to check: edit them freely.
+ * PIQ practice, on /piq/. Claude wrote the questions and Siddh approved putting them live on 2026-12-31. Edit them freely.
  * The boxes follow the subjects of the real form in our own words. Never ask for names, ID numbers, dates of birth or income.
  * `asks` are questions, never answers or hints at a "right" one. `empty` is asked when the box is left blank.
  */
