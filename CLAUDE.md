@@ -46,7 +46,7 @@ Run check, test and build after every change.
 
 ## Code rules
 1. Everything is global: one set of tokens, components, messages and validation rules. Reuse before creating.
-2. Use tokens such as `var(--ink)`. No raw colours in components. A theme changes colours and the landing picture only.
+2. Use tokens such as `var(--ink)`. No raw colours in components. A theme changes colours, the landing picture and what falls behind the page only.
 3. Every change must work in all four themes.
 4. No timing, price, plan name or site name inside a page. Put it in `src/lib/config`.
 5. A clock works from a fixed start time through `runner()`, never by counting ticks. Only its `pause()` stops it.
@@ -66,8 +66,9 @@ Run check, test and build after every change.
 - Cards, papers and the red stamp are all straight. Nothing like a label or card tilts.
 - Corrections are always `--mark` (#b8200f) on a pale card.
 - During a test show only the prompt, the clock, the answer, and Pause and Quit (`TestBar.svelte`, `Hold.svelte`). Only the clock and the change of word may move.
-- Motion: liquid, stamp and rise only, using the `--t-*` times in `app.css`. Vehicles move the way their nose points (`--go`). Use `seen()` with a `stay` time for anything that repaints, so fast scrolling stays smooth.
-- The menu (Free set, Tests, Plans, theme) scrolls away with the page and comes back on scrolling up (`Header.svelte`). On phones the theme button is only the coloured circle.
+- Motion: liquid, stamp, rise and the falling background only, using the `--t-*` times in `app.css`. Vehicles move the way their nose points (`--go`). Use `seen()` with a `stay` time for anything that repaints, so fast scrolling stays smooth.
+- Something light falls behind every page (Siddh, 2026-12-31): sparks (orange), snow (blueberry), leaves (lemon), petals (violet). `Falling.svelte`, with `--fall` and `--flake` in `app.css`. Always behind the text, never during a test, on Privacy, or when the phone asks for less motion.
+- The menu (Free set, Tests, Plans, theme) scrolls away with the page and comes back on scrolling up (`Header.svelte`). On phones the theme button is only the coloured circle. It opens a small pop-up that closes when a theme is picked, with no Done button (Siddh, 2026-12-31).
 - Mobile first: check 360x640, 390x700 (Instagram's browser), 390x844, 1366x650 and 1440x900. The main button must be on the first screen, with no sideways scroll.
 - Touch targets at least 44px, visible focus, and `prefers-reduced-motion` respected.
 
