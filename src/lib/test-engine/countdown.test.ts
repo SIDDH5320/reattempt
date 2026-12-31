@@ -1,31 +1,24 @@
 import { expect, test } from 'vitest';
-import { countdown, minutes, runner, shown } from './countdown';
+import { minutes, runner, shown } from './countdown';
 
 const clock = () => {
 	let t = 1_000_000;
 	return { now: () => t, move: (s: number) => (t += s * 1000) };
 };
 
-test('starts full and ends at zero', () => {
-	const c = clock(), d = countdown(15, c.now);
-	expect(shown(d.left())).toBe(15);
+test('one word: starts full and ends at zero', () => {
+	const c = clock(), r = runner([15], c.now);
+	expect(shown(r.at().left)).toBe(15);
 	c.move(14.9);
-	expect(shown(d.left())).toBe(1);
-	expect(d.done()).toBe(false);
+	expect(shown(r.at().left)).toBe(1);
+	expect(r.at().done).toBe(false);
 	c.move(0.1);
-	expect(d.done()).toBe(true);
+	expect(r.at().done).toBe(true);
 });
 test('phone locked for a minute: time is over, never negative', () => {
-	const c = clock(), d = countdown(15, c.now);
+	const c = clock(), r = runner([15], c.now);
 	c.move(60);
-	expect(d.left()).toBe(0);
-});
-test('phone clock turned back: no extra time', () => {
-	const c = clock(), d = countdown(15, c.now);
-	c.move(10);
-	expect(d.left()).toBe(5);
-	c.move(-3600);
-	expect(d.left()).toBe(5);
+	expect(r.at()).toEqual({ step: 1, left: 0, done: true });
 });
 
 test('minutes are written with two digits', () => {
@@ -67,4 +60,28 @@ test('phone clock turned back during a round: no extra time', () => {
 	r.at();
 	c.move(-3600);
 	expect(r.at()).toEqual({ step: 1, left: 10, done: false });
+});
+test('paused: no time passes, and it carries on with the time that was left', () => {
+	const c = clock(), r = runner([15, 15], c.now);
+	c.move(20);
+	r.pause();
+	c.move(3600);
+	expect(r.at()).toEqual({ step: 1, left: 10, done: false });
+	r.resume();
+	expect(r.at()).toEqual({ step: 1, left: 10, done: false });
+	c.move(4);
+	expect(r.at().left).toBe(6);
+	r.pause();
+	c.move(5);
+	r.resume();
+	c.move(6);
+	expect(r.at().done).toBe(true);
+});
+test('phone clock turned back while paused: no extra time', () => {
+	const c = clock(), r = runner([15], c.now);
+	c.move(5);
+	r.pause();
+	c.move(-3600);
+	r.resume();
+	expect(r.at().left).toBe(10);
 });
