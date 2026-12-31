@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { academies, hero } from '#lib/config/academies.js';
 	import { qualities } from '#lib/config/qualities.js';
 	import { motto, mottos, quotes } from '#lib/config/quotes.js';
 	import { site } from '#lib/config/site.js';
@@ -10,26 +11,32 @@
 	import Rise from '#lib/ui/Rise.svelte';
 	import { rise } from '#lib/ui/seen.js';
 	import Seo from '#lib/ui/Seo.svelte';
-	import Vehicle from '#lib/ui/Vehicle.svelte';
 	import Wave from '#lib/ui/Wave.svelte';
 	/** The first number of each group, so the count runs from 1 to 15. */
 	const firsts = qualities.map((_, g) => qualities.slice(0, g).reduce((n, x) => n + x.list.length, 1));
+	const parts = [['motto', 'The motto'], ['academies', 'NDA, IMA, OTA'], ['quotes', 'Quotes'], ['qualities', '15 qualities']];
 </script>
 
 {#snippet from(s: { name: string; url: string })}<a class="link inline-flex items-center min-h-11 text-note" href={s.url} rel="noopener">Source: {s.name}</a>{/snippet}
+{#snippet photo(c: typeof hero.credit)}Photo: <a href={c.page} rel="noopener">{c.by}</a>, <a href={c.licenceUrl} rel="noopener license">{c.licence}</a>, cropped{/snippet}
 
-<Seo title="15 Officer Like Qualities and the Chetwode motto | {site.name}" description="The 15 Officer Like Qualities (OLQs) in plain English, the Chetwode motto, and quotes on courage and leadership, each with its source." path="/qualities/" />
+<Seo title="SSB motivation: Chetwode motto, NDA, IMA, OTA and the 15 OLQs | {site.name}" description="For the days you want to quit: the Chetwode motto, NDA, IMA and OTA, quotes with their sources, and the 15 Officer Like Qualities (OLQs) in plain English." path="/qualities/" />
 <Header />
 <main id="main" class="relative overflow-x-clip">
-	<div class="ride"><Vehicle /></div>
-	<div class="wrap relative pt-10 pb-24 lg:pt-16 lg:pb-28">
-		<h1 class="display display-xl text-big max-w-[11ch]">Fifteen qualities, one motto</h1>
-		<p class="mt-6 text-lead max-w-[46ch]">What Officer Like Qualities (OLQs) mean in plain English, the motto of the Indian Military Academy, and quotes worth keeping.</p>
-		<div class="mt-8"><Button href="#qualities" arrow>Read the 15 qualities</Button></div>
+	<div class="top">
+		<img src={hero.src} srcset="{hero.small} 900w, {hero.src} 2000w" sizes="100vw" width="2000" height="1330" alt={hero.alt} fetchpriority="high" />
+		<div class="wrap over">
+			<h1 class="display">The sun is up. So are they.</h1>
+			<p class="mt-4 text-lead max-w-[38ch]">For the days you want to quit. Read one thing here, then go and practise.</p>
+			<nav aria-label="On this page">
+				{#each parts as [id, name] (id)}<a href="#{id}">{name}</a>{/each}
+			</nav>
+			<p class="credit">{hero.where}. {@render photo(hero.credit)}</p>
+		</div>
 	</div>
 	<Wave />
 
-	<section class="pale relative">
+	<section id="motto" class="pale relative">
 		<Contours />
 		<div class="wrap relative pt-14 pb-20 lg:pt-20 lg:pb-28">
 			<h2 class="text-lead font-bold">The Chetwode motto</h2>
@@ -43,38 +50,29 @@
 	</section>
 	<Wave to="theme" />
 
-	<section id="qualities" class="relative">
-		<Contours />
+	<section id="academies" class="relative">
 		<div class="wrap relative pt-14 pb-20 lg:pt-20 lg:pb-28">
-			<h2 class="display display-xl text-big max-w-[12ch]"><Rise text="The 15 qualities" /></h2>
-			<p class="mt-6 text-lead max-w-[52ch]">These are names for habits you already have in some amount, so there is nothing to memorise. Read one, then answer its question with something you really did.</p>
-			{#each qualities as g, n (g.group)}
-				<div class="group">
-					<div class="side">
-						<h3 class="display display-l">{g.group}</h3>
-						<p class="mt-3 text-text max-w-[30ch]">{g.about}</p>
-					</div>
-					<ol start={firsts[n]}>
-						{#each g.list as q, i (q.name)}
-							<li {@attach rise(0)}>
-								<b class="num display" aria-hidden="true">{firsts[n] + i}</b>
-								<div>
-									<h4>{q.name}</h4>
-									<p class="mt-2 text-text max-w-[50ch]">{q.means}</p>
-									<p class="mt-2 text-text font-extrabold max-w-[50ch]">{q.ask}</p>
-								</div>
-							</li>
-						{/each}
-					</ol>
-				</div>
-			{/each}
-			<p class="mt-12 max-w-[60ch]">The names and groups are the ones SSB books and aspirants commonly use. We did not find an official public list. The meanings are ours, for practice. This site does not measure or score these qualities.</p>
-			<div class="mt-8"><Button href={resolve('drill/')} arrow>Start the free set</Button></div>
+			<h2 class="display display-xl text-big max-w-[12ch]"><Rise text="This is where it leads" /></h2>
+			<ul class="places">
+				{#each academies as a (a.short)}
+					<li>
+						<figure {@attach rise(0, 50)}>
+							<img src={a.src} alt={a.alt} width="1600" height="900" loading="lazy" />
+							<figcaption class="credit">{@render photo(a.credit)}</figcaption>
+						</figure>
+						<div class="words">
+							<h3 class="display text-big"><Rise text={a.short} /></h3>
+							<p class="text-title font-extrabold leading-tight">{a.name}, {a.place}</p>
+							<p class="mt-2 text-lead max-w-[36ch]">{a.about}</p>
+						</div>
+					</li>
+				{/each}
+			</ul>
 		</div>
 	</section>
 	<Wave />
 
-	<section class="pale relative">
+	<section id="quotes" class="pale relative">
 		<div class="wrap relative pt-14 pb-20 lg:pt-20 lg:pb-28">
 			<h2 class="display display-xl max-w-[12ch]"><Rise text="Words worth keeping" /></h2>
 			<p class="mt-6 text-lead max-w-[48ch]">Every quote here links to where we found it. Learn from them, but write your own lines in the test.</p>
@@ -100,13 +98,53 @@
 		</div>
 	</section>
 	<Wave to="theme" />
+
+	<section id="qualities" class="relative">
+		<Contours />
+		<div class="wrap relative pt-14 pb-16 lg:pt-20 lg:pb-20">
+			<h2 class="display display-xl text-big max-w-[12ch]"><Rise text="The 15 qualities" /></h2>
+			<p class="mt-6 text-lead max-w-[52ch]">Officer Like Qualities (OLQs) are names for habits you already have in some amount, so there is nothing to memorise. Read one, then answer its question with something you really did.</p>
+			{#each qualities as g, n (g.group)}
+				<div class="group">
+					<div class="side">
+						<h3 class="display display-l">{g.group}</h3>
+						<p class="mt-3 text-text max-w-[30ch]">{g.about}</p>
+					</div>
+					<ol start={firsts[n]}>
+						{#each g.list as q, i (q.name)}
+							<li {@attach rise(0)}>
+								<b class="num display" aria-hidden="true">{firsts[n] + i}</b>
+								<div>
+									<h4>{q.name}</h4>
+									<p class="mt-2 text-text max-w-[50ch]">{q.means}</p>
+									<p class="mt-2 text-text font-extrabold max-w-[50ch]">{q.ask}</p>
+								</div>
+							</li>
+						{/each}
+					</ol>
+				</div>
+			{/each}
+			<p class="mt-12 max-w-[60ch]">The names and groups are the ones SSB books and aspirants commonly use. We did not find an official public list. The meanings are ours, for practice. This site does not measure or score these qualities.</p>
+			<h2 class="display display-xl text-big mt-16 lg:mt-24 max-w-[12ch]"><Rise text="Enough reading. Your turn." /></h2>
+			<div class="mt-8"><Button href={resolve('drill/')} arrow>Start the free set</Button></div>
+		</div>
+	</section>
 </main>
 <Footer />
 
 <style>
-	/* Laptops only: a phone needs the space for the button. */
-	.ride { display: none; position: absolute; right: 0; top: 24px; width: 880px; height: 880px; transform: scale(0.58); transform-origin: 100% 0; pointer-events: none; }
-	@media (min-width: 1200px) { .ride { display: block; } }
+	section { scroll-margin-top: 0; }
+	/* The photo fills the first screen. The dark shade under the words is the theme's own ink, so every theme can read them. */
+	.top { position: relative; display: grid; align-items: end; min-height: calc(100svh - 52px); background: var(--ink); color: var(--paper); overflow: hidden; }
+	.top img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+	.top::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--ink) 4%, color-mix(in srgb, var(--ink) 74%, transparent) 42%, transparent 82%); }
+	.over { position: relative; z-index: 1; padding-block: 40px 66px; }
+	h1 { font-size: clamp(42px, 9vw, 132px); max-width: 10ch; }
+	nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 22px; }
+	nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 6px 16px; border-radius: 9px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 16px; line-height: 1.15; text-align: center; transition: transform 0.35s var(--pop); }
+	nav a:active { transform: scale(0.95); }
+	.credit { margin-top: 12px; font-size: 13px; line-height: 1.4; }
+	.credit :global(a) { text-decoration: underline; text-underline-offset: 3px; }
 
 	/* The country is the biggest line and you are the smallest. That is the whole motto. */
 	.motto { display: grid; gap: 22px; margin-top: 18px; }
@@ -115,7 +153,10 @@
 	.motto p:nth-child(2) { font-size: clamp(25px, 4.4vw, 60px); max-width: 24ch; }
 	.motto p:nth-child(3) { font-size: clamp(18px, 2.1vw, 29px); max-width: 34ch; line-height: 1.15; letter-spacing: -0.02em; }
 
-	#qualities { scroll-margin-top: 0; }
+	.places { display: grid; gap: 56px; margin-top: 40px; }
+	.places img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 18px; background: var(--shade); }
+	.places h3 { font-size: clamp(76px, 17vw, 230px); line-height: 0.84; margin-block: 14px 10px; }
+
 	.group { display: grid; gap: 14px; margin-top: 64px; }
 	.group li { display: grid; grid-template-columns: 52px 1fr; gap: 10px; padding-block: 24px; border-top: 2.5px solid color-mix(in srgb, currentColor 26%, transparent); }
 	.num { font-size: 36px; color: var(--big); font-variant-numeric: tabular-nums; }
@@ -130,7 +171,19 @@
 	.mottos li { padding: 22px; border-radius: 18px; background: var(--accent); color: var(--accent-ink); }
 	.say { font-size: clamp(28px, 3.6vw, 52px); margin-block: 14px 10px; }
 
+	@media (min-width: 640px) {
+		.top { min-height: calc(100svh - 60px); }
+		nav { display: flex; flex-wrap: wrap; }
+	}
 	@media (min-width: 900px) {
+		.top img { object-position: 50% 62%; }
+		nav a { padding-inline: 24px; font-size: 17px; }
+		.places { gap: 96px; margin-top: 64px; }
+		.places li { display: grid; grid-template-columns: 1.7fr 1fr; gap: 48px; align-items: end; }
+		.places li:nth-child(even) { grid-template-columns: 1fr 1.7fr; }
+		.places li:nth-child(even) figure { order: 2; }
+		.words { padding-bottom: 30px; }
+		.places h3 { font-size: clamp(120px, 13.5vw, 200px); }
 		.group { grid-template-columns: 1fr 1.5fr; gap: 64px; margin-top: 96px; }
 		.side { position: sticky; top: 90px; align-self: start; }
 		.group li { grid-template-columns: 110px 1fr; padding-block: 32px; }
@@ -139,4 +192,5 @@
 		.mottos { grid-template-columns: 1fr 1fr; gap: 18px; }
 		.mottos li { padding: 32px; }
 	}
+	@media (min-width: 900px) and (max-height: 760px) { h1 { font-size: clamp(42px, 7vw, 92px); } }
 </style>
