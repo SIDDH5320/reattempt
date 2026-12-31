@@ -255,7 +255,7 @@
 
 	/* Phones, also inside the Instagram browser: the name is one line and the button stays on the first screen. */
 	@media (max-width: 699px) {
-		.hero { height: clamp(600px, 100svh, 800px); }
+		.hero { height: clamp(576px, 100svh - var(--tabs), 800px); }
 		.name { display: flex; justify-content: center; margin-top: 4px; }
 		.name .row { font-size: 15vw; line-height: 0.79; }
 	}

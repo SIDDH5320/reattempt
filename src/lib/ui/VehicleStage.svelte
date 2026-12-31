@@ -75,7 +75,7 @@
 	.hit { position: absolute; pointer-events: auto; }
 	@keyframes arrive { from { transform: translate(45%, -45%) scale(0.5); opacity: 0; } 40% { opacity: 1; } }
 
-	.info { position: absolute; z-index: 5; right: 16px; top: calc(clamp(600px, 100svh, 800px) - 404px); border-radius: 9px; background: var(--btn); color: var(--btn-tx); }
+	.info { position: absolute; z-index: 5; right: 16px; top: calc(clamp(576px, 100svh - var(--tabs), 800px) - 404px); border-radius: 9px; background: var(--btn); color: var(--btn-tx); }
 	.info.open { width: calc(100% - 32px); max-width: 420px; background: var(--card); color: var(--card-tx); box-shadow: 0 18px 40px var(--shade); }
 	.name { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 44px; padding: 0 14px; font-size: 16px; text-align: left; }
 	.name b { font-weight: 850; }
@@ -125,4 +125,6 @@
 		}
 	}
 	@keyframes sink { to { translate: 0 90px; } }
+	/* Short phones: a smaller vehicle, so the card does not cover it. */
+	@media (max-width: 699px) and (max-height: 720px) { .ride { transform: scale(0.44); } }
 </style>
