@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { site } from '#lib/config/site.js';
+	import { piqFree } from '#lib/config/plans.js';
 	import { openNames as open, rounds } from '#lib/config/drill.js';
 	import { groups, tests } from '#lib/config/tests.js';
 	import Button from '#lib/ui/Button.svelte';
@@ -25,7 +26,8 @@
 	<div class="wrap relative pt-10 pb-24 lg:pt-16 lg:pb-28">
 		<h1 class="display display-xl text-big max-w-[12ch]">Eight ways to meet the clock</h1>
 		<p class="mt-6 text-lead max-w-[46ch]">The full tests are being prepared. Here is how each one will run. {open} are open today in the free set.</p>
-		<div class="mt-8"><Button href={resolve('drill/')} arrow>Start the free set</Button></div>
+		<div class="mt-8 flex flex-wrap gap-3"><Button href={resolve('drill/')} arrow>Start the free set</Button><Button href={resolve('piq/')} kind="line">PIQ practice</Button></div>
+		<p class="mt-4 max-w-[46ch]">PIQ practice: fill a short form and see the questions it can bring. {piqFree}</p>
 	</div>
 	{#each groups as g, n (g)}
 		{@render edge(n)}

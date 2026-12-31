@@ -9,7 +9,7 @@ Read before larger work:
 - `docs/design/*.png`: approved screens. Open the matching image before building a screen
 
 ## Status
-Built: landing, `/try` (one word, works fully), `/drill` (the free set: TAT, WAT, SRT and PPDT all work; `/drill/?test=srt` starts one test alone), `/tests`, `/plans` (information only), `/qualities` (the 15 OLQs, the Chetwode motto and quotes, reading only), `/privacy`, 404, four themes.
+Built: landing, `/try` (one word, works fully), `/drill` (the free set: TAT, WAT, SRT and PPDT all work; `/drill/?test=srt` starts one test alone), `/tests`, `/piq` (PIQ practice, free until plans open, questions in `config/piq.ts`), `/plans` (information only), `/qualities` (the 15 OLQs, the Chetwode motto and quotes, reading only), `/privacy`, 404, four themes.
 Not built: login, database, admin, full tests, saved answers, payments, docs, user guide.
 
 **Current scope: only the public website.** Do not add login, database or payment until Siddh asks. He has no test content yet and will supply it.
@@ -39,7 +39,7 @@ Run check, test and build after every change.
 | `src/lib/config/samples.ts` | the one sample shown inside each folder |
 | `src/lib/config/qualities.ts`, `quotes.ts` | the 15 OLQs in our own words, and quotes. English only. Every quote needs a source page you opened |
 | `src/lib/messages/` | messages for `/try` and the 404 page |
-| `src/lib/test-engine/` | the countdown, with tests |
+| `src/lib/test-engine/` | the clock with pause, and the count of free tries (`freeTries` in `config/drill.ts`), with tests |
 | `src/lib/theme/` | theme list and the liquid theme change |
 | `src/lib/ui/` | shared components |
 | `src/routes/` | pages |
@@ -49,7 +49,7 @@ Run check, test and build after every change.
 2. Use tokens such as `var(--ink)`. No raw colours in components. A theme changes colours and the landing picture only.
 3. Every change must work in all four themes.
 4. No timing, price, plan name or site name inside a page. Put it in `src/lib/config`.
-5. A clock works from a fixed deadline through `countdown()`, never by counting ticks.
+5. A clock works from a fixed start time through `runner()`, never by counting ticks. Only its `pause()` stops it.
 6. Internal links: `resolve('plans/')` from `$app/paths`, no slash at the start, one at the end. Home is `resolve('/')`.
 7. Imports use `#lib/...js`, not `$lib`.
 8. Use `class={[...]}` or `class={{...}}`, not the `class:` directive.
@@ -65,7 +65,7 @@ Run check, test and build after every change.
 - Fonts: Anek (by Ek Type, OFL licence, chosen by Siddh on 2026-12-29, heaviest weight 800) for everything, Kalam only for the student's handwriting. They are cut down to English letters and the rupee sign, so other characters need a new font file.
 - Cards, papers and the red stamp are all straight. Nothing like a label or card tilts.
 - Corrections are always `--mark` (#b8200f) on a pale card.
-- During a test show only the prompt, the clock and the answer. Only the clock and the change of word may move.
+- During a test show only the prompt, the clock, the answer, and Pause and Quit (`TestBar.svelte`, `Hold.svelte`). Only the clock and the change of word may move.
 - Motion: liquid, stamp and rise only, using the `--t-*` times in `app.css`. Vehicles move the way their nose points (`--go`). Use `seen()` with a `stay` time for anything that repaints, so fast scrolling stays smooth.
 - Mobile first: check 360x640, 390x700 (Instagram's browser), 390x844, 1366x650 and 1440x900. The main button must be on the first screen, with no sideways scroll.
 - Touch targets at least 44px, visible focus, and `prefers-reduced-motion` respected.

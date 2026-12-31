@@ -59,6 +59,8 @@ export const openNames = namesOf(rounds.map((r) => r.name));
 export const answersIn = (list: Round[]) => list.reduce((n, r) => n + r.items.length, 0);
 export const minutesIn = (list: Round[]) => Math.ceil(list.reduce((n, r) => n + r.steps.reduce((s, p) => s + p.seconds, 0), 0) / 60);
 export const clockMinutes = minutesIn(rounds);
+/** How often each free test can be finished on one phone. After that the student knows the questions. */
+export const freeTries = 2;
 /** How many answers of the biggest mistake are written again. */
 export const rewrites = 3;
 export const limits = { word: 160, react: 300, story: 1500 };
