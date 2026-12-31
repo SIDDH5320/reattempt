@@ -7,17 +7,24 @@ export const say = {
 		blankAgain: { issue: 'Your second try is blank.', joke: 'You marked it so strictly that even you got scared.', fix: 'Try one more time. Short is fine.' },
 		notMarked: { issue: 'You have not marked anything.', joke: 'Even an examiner has to decide.', fix: 'Pick one, or keep the answer.' },
 		same: { issue: 'Both answers are the same.', joke: 'Copy-paste is also a reaction, just not the one we asked for.', fix: 'Change the part you marked.' },
-		keep: { issue: 'You would keep it.', joke: 'Strict examiner, happy student. Rare combination.', fix: 'Try another word and see if it holds.' },
+		keep: { issue: 'You would keep it.', joke: 'Strict examiner, happy student. Rare combination.', fix: 'Try more words and see if it holds.' },
 		done: { issue: 'Same word, second try.', joke: 'In the real test there is no second try, so take it here.', fix: 'Read both. Which one sounds more like you?' }
 	},
 	drill: {
-		promise: 'Your answers stay on this screen. Nothing is saved or sent, so finish it in one sitting.',
+		promise: 'Your answers stay on this screen. They are not saved or sent, so finish it in one sitting.',
 		notMarked: { issue: 'You have not marked this one.', joke: 'The red pen is in your hand.', fix: 'Pick one, or keep the answer.' },
-		allBlank: { issue: 'Every answer is blank.', joke: 'Very clean paper. Nothing to correct, nothing to read.', fix: 'Take it again and write something every time, even four words.' },
+		allBlank: { issue: 'Every answer is blank.', joke: 'Very clean paper. Nothing to correct, nothing to read.', fix: 'Next time, write something every time, even four words.' },
 		allKept: { issue: 'You kept every answer you wrote.', joke: 'Either a very good day or a very kind examiner.', fix: 'Read them once more tomorrow, then decide.' },
-		blanks: { issue: 'Your main problem was the clock.', joke: 'The clock is not your enemy. It just does not wait.', fix: 'Take the set again and write a short line first.' },
+		blanks: { issue: 'Your main problem was the clock.', joke: 'The clock is not your enemy. It just does not wait.', fix: 'Next time, write a short line first.' },
 		done: { issue: 'Written again.', joke: 'The first try was for the clock. This one was for you.', fix: 'Read both. Keep what sounds like you.' }
 	},
+	hold: {
+		paused: { issue: 'The clock has stopped.', joke: 'The real SSB has no pause button, so enjoy this one.', fix: 'Carry on when you are ready. The question is hidden till then.' },
+		quit: { issue: 'If you quit, your answers are gone.', joke: 'The clock has stopped too. It is trying not to look hurt.', fix: 'Carry on, or quit. Quitting does not use up a try.' },
+		quitWord: { issue: 'If you quit, this answer is gone.', joke: 'The word will pretend it does not mind.', fix: 'Carry on, or quit and come back any time.' },
+		quitMarking: { issue: 'If you quit, your answers and marks are gone.', joke: 'The red pen was just warming up.', fix: 'Carry on to see your most common mistake.' }
+	},
+	used: { issue: 'You have used your free tries here.', joke: 'By now you know these questions better than the person who wrote them.', fix: 'A third time would test your memory, not your thinking.' },
 	notFound: { issue: 'This page does not exist.', joke: 'Wrong room, candidate. It happens.', fix: 'Go back to the start.' }
 };
 export type Message = { issue: string; joke: string; fix: string };
