@@ -9,7 +9,7 @@ Read before larger work:
 - `docs/design/*.png`: approved screens. Open the matching image before building a screen
 
 ## Status
-Built: landing, `/try` (one word, works fully), `/drill` (the free set: TAT, WAT, SRT and PPDT all work; `/drill/?test=srt` starts one test alone), `/tests`, `/piq` (PIQ practice, free until plans open, questions in `config/piq.ts`), `/plans` (information only), `/privacy`, 404, four themes.
+Built: landing, `/try` (one word, works fully), `/drill` (the free set: TAT, WAT, SRT and PPDT all work; `/drill/?test=srt` starts one test alone), `/tests`, `/piq` (PIQ practice, free until plans open, questions in `config/piq.ts`), `/plans` (information only), `/qualities` (the 15 OLQs, the Chetwode motto and quotes, reading only), `/privacy`, 404, four themes.
 Not built: login, database, admin, full tests, saved answers, payments, docs, user guide.
 
 **Current scope: only the public website.** Do not add login, database or payment until Siddh asks. He has no test content yet and will supply it.
@@ -37,6 +37,7 @@ Run check, test and build after every change.
 | `src/lib/config/folders.ts` | what each plan holds, counted for the folders on Home (`ui/Folders.svelte`) |
 | `src/lib/config/why.ts` | why use this site when free material exists, and what paid plans are for (`ui/Why.svelte` on Home). True today only |
 | `src/lib/config/samples.ts` | the one sample shown inside each folder |
+| `src/lib/config/qualities.ts`, `quotes.ts` | the 15 OLQs in our own words, and quotes. English only. Every quote needs a source page you opened |
 | `src/lib/messages/` | messages for `/try` and the 404 page |
 | `src/lib/test-engine/` | the clock with pause, and the count of free tries (`freeTries` in `config/drill.ts`), with tests |
 | `src/lib/theme/` | theme list and the liquid theme change |

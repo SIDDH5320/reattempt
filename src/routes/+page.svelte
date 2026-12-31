@@ -173,7 +173,10 @@
 <section class="pale relative">
 	<Contours />
 	<div class="wrap relative pt-10 pb-14 lg:pt-20 lg:pb-28 grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-		<h2 class="display display-xl self-start lg:sticky lg:top-16"><Rise text="Fair questions" /></h2>
+		<div class="self-start lg:sticky lg:top-16">
+			<h2 class="display display-xl"><Rise text="Fair questions" /></h2>
+			<a class="link mt-5 inline-flex min-h-11 items-center text-text" href={resolve('qualities/')}>Read the 15 officer qualities and the Chetwode motto</a>
+		</div>
 		<div class="border-t-2 border-ink">
 			{#each questions as [q, a], i (q)}
 				<details class="border-b-2 border-line" {@attach rise(i * 50, 18)}>
