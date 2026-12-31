@@ -9,6 +9,7 @@
 		<a class="link inline-flex items-center min-h-11" href={resolve('drill/')}>Free set</a>
 		<a class="link inline-flex items-center min-h-11" href={resolve('tests/')}>Tests</a>
 		<a class="link inline-flex items-center min-h-11" href={resolve('plans/')}>Plans</a>
+		<a class="link inline-flex items-center min-h-11" href={resolve('qualities/')}>Officer qualities</a>
 		<a class="link inline-flex items-center min-h-11" href={resolve('privacy/')}>Privacy</a>
 		<a class="link inline-flex items-center min-h-11" href={site.instagram} rel="noopener">Instagram {site.instagramName}</a>
 		<a class="link inline-flex items-center min-h-11" href={site.youtube} rel="noopener">YouTube {site.youtubeName}</a>
