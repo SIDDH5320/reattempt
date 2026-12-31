@@ -4,6 +4,7 @@
 	import { site } from '#lib/config/site.js';
 	import Button from '#lib/ui/Button.svelte';
 	import Contours from '#lib/ui/Contours.svelte';
+	import Falling from '#lib/ui/Falling.svelte';
 	import Footer from '#lib/ui/Footer.svelte';
 	import Header from '#lib/ui/Header.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
@@ -19,8 +20,9 @@
 
 <Seo title="Weekly news for SSB: defence, India and world | {site.name}" description="Short notes on the week's defence, Indian and world news. Each has its source and one question to help you form your own view." path="/news/" />
 <Header />
-<main id="main">
-	<div class="wrap pt-8 pb-14 lg:pt-16 lg:pb-24">
+<main id="main" class="relative">
+	<Falling top={68} />
+	<div class="wrap relative pt-8 pb-14 lg:pt-16 lg:pb-24">
 		<h1 class="display display-xl text-big max-w-[12ch]">The week, in {total} notes</h1>
 		<p class="mt-5 text-lead font-extrabold" aria-live="polite">{week.dates}</p>
 		<p class="mt-2 text-lead max-w-[46ch]">Read the note, then answer its question aloud. There is no answer key. The opinion has to be yours.</p>
@@ -35,6 +37,7 @@
 	</div>
 	<Wave />
 	<div class="pale relative">
+		<Falling />
 		<Contours />
 		<div class="wrap relative pt-10 pb-16 lg:pt-16 lg:pb-24">
 			{#each groups as g (g.id)}

@@ -1,17 +1,13 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { pages } from '#lib/config/menu.js';
 	import { site } from '#lib/config/site.js';
 </script>
 
 <footer class="wrap pt-10 pb-10 text-note">
 	<nav aria-label="Footer" class="grid grid-cols-2 justify-items-start sm:flex sm:flex-wrap gap-x-7 gap-y-1">
 		<a class="link inline-flex items-center min-h-11" href={resolve('try/')}>Try one word</a>
-		<a class="link inline-flex items-center min-h-11" href={resolve('drill/')}>Free set</a>
-		<a class="link inline-flex items-center min-h-11" href={resolve('piq/')}>PIQ practice</a>
-		<a class="link inline-flex items-center min-h-11" href={resolve('news/')}>Weekly news</a>
-		<a class="link inline-flex items-center min-h-11" href={resolve('tests/')}>Tests</a>
-		<a class="link inline-flex items-center min-h-11" href={resolve('plans/')}>Plans</a>
-		<a class="link inline-flex items-center min-h-11" href={resolve('qualities/')}>Officer qualities</a>
+		{#each pages as l (l.id)}<a class="link inline-flex items-center min-h-11" href={resolve(l.to)}>{l.name}</a>{/each}
 		<a class="link inline-flex items-center min-h-11" href={resolve('privacy/')}>Privacy</a>
 		<a class="link inline-flex items-center min-h-11" href={site.instagram} rel="noopener">Instagram {site.instagramName}</a>
 		<a class="link inline-flex items-center min-h-11" href={site.youtube} rel="noopener">YouTube {site.youtubeName}</a>

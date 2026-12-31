@@ -8,6 +8,7 @@
 	import { site } from '#lib/config/site.js';
 	import Button from '#lib/ui/Button.svelte';
 	import Contours from '#lib/ui/Contours.svelte';
+	import Falling from '#lib/ui/Falling.svelte';
 	import Footer from '#lib/ui/Footer.svelte';
 	import Header from '#lib/ui/Header.svelte';
 	import { flow, liquid } from '#lib/ui/liquid.js';
@@ -56,8 +57,9 @@
 
 <Seo title="Plans | {site.name}" description="Four planned options for SSB practice, from free to ₹{top}. Pay once, no renewal. Plans are not open yet." path="/plans/" />
 <Header />
-<main id="main">
-	<div class="wrap hero">
+<main id="main" class="relative">
+	<Falling top={68} />
+	<div class="wrap hero relative">
 		<h1 class="display display-xl text-big">When is your SSB?</h1>
 		<fieldset>
 			<legend class="sr-only">When is your SSB?</legend>
@@ -95,6 +97,7 @@
 	<Wave />
 
 	<section class="pale relative">
+		<Falling />
 		<Contours />
 		<div class="wrap relative pt-12 pb-20 lg:pt-20 lg:pb-28">
 			<h2 class="display display-xl max-w-[13ch]"><Rise text="Free is small on purpose" /></h2>

@@ -10,10 +10,12 @@
 	import Contours from '#lib/ui/Contours.svelte';
 	import Desk from '#lib/ui/Desk.svelte';
 	import Folders from '#lib/ui/Folders.svelte';
+	import Falling from '#lib/ui/Falling.svelte';
 	import Footer from '#lib/ui/Footer.svelte';
 	import Header from '#lib/ui/Header.svelte';
 	import LiquidClock from '#lib/ui/LiquidClock.svelte';
 	import Paper from '#lib/ui/Paper.svelte';
+	import Quick from '#lib/ui/Quick.svelte';
 	import Rise from '#lib/ui/Rise.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import { rise, seen } from '#lib/ui/seen.js';
@@ -54,6 +56,7 @@
 <Seo title="{site.name}: SSB psychology test practice on a real clock" path="/" />
 
 <div class="hero">
+	<Falling />
 	<Header home />
 	<main id="main">
 		<h1>
@@ -75,7 +78,17 @@
 <Wave />
 
 <section class="pale relative">
-	<div class="wrap pt-12 pb-10 lg:pt-20 lg:pb-16 grid lg:grid-cols-[1fr_1.2fr] lg:grid-rows-[auto_1fr] lg:gap-x-16">
+	<Falling />
+	<div class="wrap relative pt-10 pb-2 lg:pt-16 lg:pb-6">
+		<h2 class="display display-l"><Rise text="Pick a test. Start now." /></h2>
+		<p class="mt-3 text-text">Free, and no login needed.</p>
+		<Quick />
+	</div>
+</section>
+
+<section class="pale relative">
+	<Falling />
+	<div class="wrap relative pt-12 pb-10 lg:pt-20 lg:pb-16 grid lg:grid-cols-[1fr_1.2fr] lg:grid-rows-[auto_1fr] lg:gap-x-16">
 		<div>
 			<h2 class="display display-xl max-w-[11ch]"><Rise text="Words are free everywhere. Why here?" /></h2>
 			<p class="mt-5 text-lead max-w-[44ch] text-pretty">Free word lists and timers are easy to find, and they are useful. This site is for the part after the clock stops: finding what went wrong, and fixing it.</p>
@@ -90,6 +103,7 @@
 </section>
 
 <section class="pale story">
+	<Falling />
 	<Contours />
 	<div class="wrap relative pt-10 pb-4 lg:pt-20 lg:pb-10">
 		<h2 class="display display-xl max-w-[12ch]"><Rise text="You are the examiner here" /></h2>
@@ -111,6 +125,7 @@
 <Wave to="theme" />
 
 <section class="mistakes relative overflow-x-clip">
+	<Falling />
 	<Contours />
 	<div class="wrap relative py-14 lg:py-28 grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:items-center">
 		<div>
@@ -134,7 +149,8 @@
 <Wave />
 
 <section class="pale relative">
-	<div class="wrap pt-10 pb-14 lg:pt-20 lg:pb-28">
+	<Falling />
+	<div class="wrap relative pt-10 pb-14 lg:pt-20 lg:pb-28">
 		<div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
 			<h2 class="display display-xl max-w-[11ch]"><Rise text="Open a folder, see what you get" /></h2>
 			<a class="link inline-flex min-h-11 items-center text-text" href={resolve('tests/')}>See how each test runs</a>
@@ -149,6 +165,7 @@
 <Wave to="theme" />
 
 <section class="when relative overflow-x-clip">
+	<Falling />
 	<div class="cross"><Vehicle /></div>
 	<div class="wrap relative py-14 lg:py-32 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:items-start">
 		<div>
@@ -171,6 +188,7 @@
 <Wave />
 
 <section class="pale relative">
+	<Falling />
 	<Contours />
 	<div class="wrap relative pt-10 pb-14 lg:pt-20 lg:pb-28 grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
 		<div class="self-start lg:sticky lg:top-16">
@@ -190,6 +208,7 @@
 <Wave to="theme" />
 
 <section class="last relative overflow-x-clip">
+	<Falling />
 	<Contours />
 	<div class="wrap relative pt-14 pb-10 lg:pt-32 lg:pb-16 grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:items-center">
 		<div>
@@ -207,7 +226,7 @@
 <style>
 	/* ---- First screen ---- */
 	.hero { position: relative; overflow: hidden; }
-	.name { color: var(--big); font-weight: 900; font-stretch: 112%; letter-spacing: -0.035em; white-space: nowrap; display: block; }
+	.name { position: relative; color: var(--big); font-weight: 900; font-stretch: 112%; letter-spacing: -0.035em; white-space: nowrap; display: block; }
 	.row { display: block; overflow: hidden; }
 	.row i { font-style: normal; display: inline-block; animation: rise 0.65s calc(0.05s + var(--i) * 0.05s) both var(--pop); }
 	.card { position: absolute; right: 16px; bottom: 236px; width: min(284px, 78vw); animation: card 0.6s 1.2s both var(--pop); }
@@ -236,7 +255,7 @@
 
 	/* Phones, also inside the Instagram browser: the name is one line and the button stays on the first screen. */
 	@media (max-width: 699px) {
-		.hero { height: clamp(600px, 100svh, 800px); }
+		.hero { height: clamp(576px, 100svh - var(--tabs), 800px); }
 		.name { display: flex; justify-content: center; margin-top: 4px; }
 		.name .row { font-size: 15vw; line-height: 0.79; }
 	}

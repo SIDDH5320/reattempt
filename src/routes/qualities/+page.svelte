@@ -5,6 +5,7 @@
 	import { site } from '#lib/config/site.js';
 	import Button from '#lib/ui/Button.svelte';
 	import Contours from '#lib/ui/Contours.svelte';
+	import Falling from '#lib/ui/Falling.svelte';
 	import Footer from '#lib/ui/Footer.svelte';
 	import Header from '#lib/ui/Header.svelte';
 	import Rise from '#lib/ui/Rise.svelte';
@@ -21,6 +22,7 @@
 <Seo title="15 Officer Like Qualities and the Chetwode motto | {site.name}" description="The 15 Officer Like Qualities (OLQs) in plain English, the Chetwode motto, and quotes on courage and leadership, each with its source." path="/qualities/" />
 <Header />
 <main id="main" class="relative overflow-x-clip">
+	<Falling top={68} />
 	<div class="ride"><Vehicle /></div>
 	<div class="wrap relative pt-10 pb-24 lg:pt-16 lg:pb-28">
 		<h1 class="display display-xl text-big max-w-[11ch]">Fifteen qualities, one motto</h1>
@@ -30,6 +32,7 @@
 	<Wave />
 
 	<section class="pale relative">
+		<Falling />
 		<Contours />
 		<div class="wrap relative pt-14 pb-20 lg:pt-20 lg:pb-28">
 			<h2 class="text-lead font-bold">The Chetwode motto</h2>
@@ -44,6 +47,7 @@
 	<Wave to="theme" />
 
 	<section id="qualities" class="relative">
+		<Falling />
 		<Contours />
 		<div class="wrap relative pt-14 pb-20 lg:pt-20 lg:pb-28">
 			<h2 class="display display-xl text-big max-w-[12ch]"><Rise text="The 15 qualities" /></h2>
@@ -75,6 +79,7 @@
 	<Wave />
 
 	<section class="pale relative">
+		<Falling />
 		<div class="wrap relative pt-14 pb-20 lg:pt-20 lg:pb-28">
 			<h2 class="display display-xl max-w-[12ch]"><Rise text="Words worth keeping" /></h2>
 			<p class="mt-6 text-lead max-w-[48ch]">Every quote here links to where we found it. Learn from them, but write your own lines in the test.</p>

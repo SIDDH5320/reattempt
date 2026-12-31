@@ -6,13 +6,14 @@
 @font-face { font-family: Anek; src: url('./lib/assets/anek-rupee.woff2') format('woff2'); font-weight: 400 800; font-stretch: 100% 125%; font-display: swap; unicode-range: U+20B9; }
 @font-face { font-family: Kalam; src: url('./lib/assets/kalam.woff2') format('woff2'); font-display: swap; }
 
-/* ---- Themes. A theme changes colours and the landing picture, nothing else. ---- */
+/* ---- Themes. A theme changes colours, the landing picture and what falls behind the page (--fall, --flake), nothing else. ---- */
 :root, [data-theme='orange'] {
 	--bg: #f4511e; --tx: #2c0508; --big: #fff0da; --head: #45090f; --btn: #2c0508; --btn-tx: #fff0da;
 	--card: #fff0da; --card-tx: #2c0508; --shade: #5a100077;
 	--paper: #fff3e1; --ink: #2c0508; --accent: #f4511e; --accent-ink: #2c0508; --line: #ecd6b4; --sheet: #fffaf2;
 	--dial: #fff0da; --dial-ink: #2c0508; --wedge: #f4511e; --wedge-ink: #2c0508; --hand: #2c0508;
 	--vehicle: url('./lib/assets/jet.webp'); --go: -15vw 13vw;
+	--fall: #ffd08a; --fall-pale: #ffb98f; --flake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 420'%3E%3Cpath transform='translate(40 50) scale(1)' d='M0-8C2-3 5 0 5 3.5A5 5 0 0 1-5 3.5C-5 0-2-3 0-8'/%3E%3Cpath transform='translate(170 30) scale(0.6)' d='M0-8C2-3 5 0 5 3.5A5 5 0 0 1-5 3.5C-5 0-2-3 0-8'/%3E%3Cpath transform='translate(245 150) scale(0.85)' d='M0-8C2-3 5 0 5 3.5A5 5 0 0 1-5 3.5C-5 0-2-3 0-8'/%3E%3Cpath transform='translate(95 205) scale(0.7)' d='M0-8C2-3 5 0 5 3.5A5 5 0 0 1-5 3.5C-5 0-2-3 0-8'/%3E%3Cpath transform='translate(200 290) scale(1.1)' d='M0-8C2-3 5 0 5 3.5A5 5 0 0 1-5 3.5C-5 0-2-3 0-8'/%3E%3Cpath transform='translate(45 340) scale(0.6)' d='M0-8C2-3 5 0 5 3.5A5 5 0 0 1-5 3.5C-5 0-2-3 0-8'/%3E%3Cpath transform='translate(268 385) scale(0.75)' d='M0-8C2-3 5 0 5 3.5A5 5 0 0 1-5 3.5C-5 0-2-3 0-8'/%3E%3C/svg%3E");
 }
 [data-theme='blueberry'] {
 	--bg: #141f5c; --tx: #fff0da; --big: #b4c3ff; --head: #fff0da; --btn: #ff9a5a; --btn-tx: #141f5c;
@@ -20,6 +21,7 @@
 	--paper: #eff2ff; --ink: #141f5c; --accent: #ff9a5a; --accent-ink: #141f5c; --line: #cdd5f4; --sheet: #ffffff;
 	--dial: #0f1848; --dial-ink: #fff0da; --wedge: #ff9a5a; --wedge-ink: #141f5c; --hand: #fff0da;
 	--vehicle: url('./lib/assets/ship.webp'); --go: 0 50px;
+	--fall: #ffffff; --fall-pale: #b4c3ff; --flake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 420'%3E%3Cpath transform='translate(40 50) scale(1)' d='M-3.6 0a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0'/%3E%3Cpath transform='translate(170 30) scale(0.6)' d='M-3.6 0a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0'/%3E%3Cpath transform='translate(245 150) scale(0.85)' d='M-3.6 0a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0'/%3E%3Cpath transform='translate(95 205) scale(0.7)' d='M-3.6 0a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0'/%3E%3Cpath transform='translate(200 290) scale(1.1)' d='M-3.6 0a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0'/%3E%3Cpath transform='translate(45 340) scale(0.6)' d='M-3.6 0a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0'/%3E%3Cpath transform='translate(268 385) scale(0.75)' d='M-3.6 0a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0'/%3E%3C/svg%3E");
 }
 [data-theme='lemon'] {
 	--bg: #0f4a2a; --tx: #fce7a7; --big: #fed900; --head: #fce7a7; --btn: #fed900; --btn-tx: #0a3d22;
@@ -27,6 +29,7 @@
 	--paper: #fdf5d8; --ink: #0a3d22; --accent: #fed900; --accent-ink: #0a3d22; --line: #e6d9a4; --sheet: #fffdf2;
 	--dial: #0b4022; --dial-ink: #fce7a7; --wedge: #fed900; --wedge-ink: #0a3d22; --hand: #e63c1e;
 	--vehicle: url('./lib/assets/tank.webp'); --go: 14vw 0;
+	--fall: #8fc04a; --fall-pale: #b9cf7c; --flake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 420'%3E%3Cpath transform='translate(40 50) scale(1)' d='M-7 5Q-7-6 7-6Q7 5-7 5'/%3E%3Cpath transform='translate(170 30) scale(0.6)' d='M-7 5Q-7-6 7-6Q7 5-7 5'/%3E%3Cpath transform='translate(245 150) scale(0.85)' d='M-7 5Q-7-6 7-6Q7 5-7 5'/%3E%3Cpath transform='translate(95 205) scale(0.7)' d='M-7 5Q-7-6 7-6Q7 5-7 5'/%3E%3Cpath transform='translate(200 290) scale(1.1)' d='M-7 5Q-7-6 7-6Q7 5-7 5'/%3E%3Cpath transform='translate(45 340) scale(0.6)' d='M-7 5Q-7-6 7-6Q7 5-7 5'/%3E%3Cpath transform='translate(268 385) scale(0.75)' d='M-7 5Q-7-6 7-6Q7 5-7 5'/%3E%3C/svg%3E");
 }
 [data-theme='violet'] {
 	--bg: #efc9ff; --tx: #44085c; --big: #44085c; --head: #8e34b3; --btn: #ff5a3c; --btn-tx: #2d033f;
@@ -34,11 +37,15 @@
 	--paper: #f8f1ff; --ink: #44085c; --accent: #c48bf0; --accent-ink: #44085c; --line: #dfcbf0; --sheet: #ffffff;
 	--dial: #f8f1ff; --dial-ink: #44085c; --wedge: #8e34b3; --wedge-ink: #f8f1ff; --hand: #44085c;
 	--vehicle: url('./lib/assets/drone.webp'); --go: 0 90px;
+	--fall: #e0569b; --fall-pale: #e9a6d3; --flake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 420'%3E%3Cpath transform='translate(40 50) scale(1)' d='M-3-8C5-7 8 1 4 8C-3 8-8 0-3-8'/%3E%3Cpath transform='translate(170 30) scale(0.6)' d='M-3-8C5-7 8 1 4 8C-3 8-8 0-3-8'/%3E%3Cpath transform='translate(245 150) scale(0.85)' d='M-3-8C5-7 8 1 4 8C-3 8-8 0-3-8'/%3E%3Cpath transform='translate(95 205) scale(0.7)' d='M-3-8C5-7 8 1 4 8C-3 8-8 0-3-8'/%3E%3Cpath transform='translate(200 290) scale(1.1)' d='M-3-8C5-7 8 1 4 8C-3 8-8 0-3-8'/%3E%3Cpath transform='translate(45 340) scale(0.6)' d='M-3-8C5-7 8 1 4 8C-3 8-8 0-3-8'/%3E%3Cpath transform='translate(268 385) scale(0.75)' d='M-3-8C5-7 8 1 4 8C-3 8-8 0-3-8'/%3E%3C/svg%3E");
 }
 :root { --mark: #b8200f; --pop: cubic-bezier(0.25, 1.5, 0.45, 1); --ease: cubic-bezier(0.16, 1, 0.3, 1); --gut: 18px;
 	/* Motion. Nothing rotates. Red is only for corrections and the last seconds of a clock. */
 	--t-tap: 120ms; --t-small: 220ms; --t-page: 380ms; --t-move: 450ms; --t-show: 700ms; --soft: cubic-bezier(0.65, 0, 0.35, 1);
 	--low: #d8402b; --low-ink: #2c0508; }
+/* The height of the phone menu at the bottom (ui/Header.svelte). */
+:root { --tabs: 58px; }
+@media (min-width: 1000px) { :root { --tabs: 0px; } }
 @media (min-width: 1000px) { :root { --gut: 40px; } }
 /* Reading sizes, phone first. Use the classes text-note, text-text, text-lead, text-intro and text-title. */
 :root { --fs-body: 16px; --fs-note: 14.5px; --fs-text: 16px; --fs-lead: 17px; --fs-intro: 17px; --fs-title: 19px; }
@@ -62,7 +69,7 @@
 
 @layer components {
 	.wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: var(--gut); }
-	.pale { background: var(--paper); color: var(--ink); --card: var(--sheet); --card-tx: var(--ink); --btn: var(--ink); --btn-tx: var(--paper); }
+	.pale { --fall: var(--fall-pale); background: var(--paper); color: var(--ink); --card: var(--sheet); --card-tx: var(--ink); --btn: var(--ink); --btn-tx: var(--paper); }
 	.display { font-weight: 900; font-stretch: 112%; letter-spacing: -0.035em; line-height: 0.98; text-wrap: balance; }
 	.display-xl { font-size: clamp(34px, 7.6vw, 108px); }
 	.display-l { font-size: clamp(28px, 4.4vw, 60px); }
