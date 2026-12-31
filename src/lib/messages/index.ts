@@ -18,6 +18,14 @@ export const say = {
 		blanks: { issue: 'Your main problem was the clock.', joke: 'The clock is not your enemy. It just does not wait.', fix: 'Next time, write a short line first.' },
 		done: { issue: 'Written again.', joke: 'The first try was for the clock. This one was for you.', fix: 'Read both. Keep what sounds like you.' }
 	},
+	piq: {
+		promise: 'It stays on this screen. Nothing is saved or sent, so finish it in one sitting.',
+		noIds: 'Do not enter names or ID numbers. We never need them.',
+		empty: { issue: 'The form is empty.', joke: 'Very private person. Respect.', fix: 'Fill at least one box, then see what it can bring.' },
+		scared: 'If a question scares you, that box needs a real story.',
+		notPrediction: 'Practice questions we wrote. Not a prediction of your interview.',
+		done: { issue: 'You went through all of them.', joke: 'The chair across the table was empty. Next time it will not be.', fix: 'Say the ones you skipped aloud to a friend.' }
+	},
 	hold: {
 		paused: { issue: 'The clock has stopped.', joke: 'The real SSB has no pause button, so enjoy this one.', fix: 'Carry on when you are ready. The question is hidden till then.' },
 		quit: { issue: 'If you quit, your answers are gone.', joke: 'The clock has stopped too. It is trying not to look hurt.', fix: 'Carry on, or quit. Quitting does not use up a try.' },

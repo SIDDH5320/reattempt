@@ -4,7 +4,7 @@
 	import Header from '#lib/ui/Header.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	const parts = [
-		['What you write', 'Your practice answer stays on your screen. It is not saved and not sent to us. It is gone when you leave or refresh the page.'],
+		['What you write', 'Your practice answers, and anything you write in the PIQ practice form, stay on your screen. They are not saved and not sent to us. They are gone when you leave or refresh the page.'],
 		['What your phone remembers', 'Two things: the theme you chose, and how many times you finished each free test. They are stored in your browser and not sent to us. Clear your browser data to remove them.'],
 		['Accounts and payments', 'There are none yet. We do not ask for your name, email, phone number or card.'],
 		['Cookies and tracking', 'This site sets no cookies and has no ads or tracking tools.'],

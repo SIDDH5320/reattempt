@@ -7,6 +7,7 @@
 	<nav aria-label="Footer" class="grid grid-cols-2 sm:flex sm:flex-wrap gap-x-7 gap-y-1">
 		<a class="link inline-flex items-center min-h-11 justify-self-start" href={resolve('try/')}>Try one word</a>
 		<a class="link inline-flex items-center min-h-11 justify-self-start" href={resolve('drill/')}>Free set</a>
+		<a class="link inline-flex items-center min-h-11 justify-self-start" href={resolve('piq/')}>PIQ practice</a>
 		<a class="link inline-flex items-center min-h-11 justify-self-start" href={resolve('tests/')}>Tests</a>
 		<a class="link inline-flex items-center min-h-11 justify-self-start" href={resolve('plans/')}>Plans</a>
 		<a class="link inline-flex items-center min-h-11 justify-self-start" href={resolve('privacy/')}>Privacy</a>
