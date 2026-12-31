@@ -75,7 +75,7 @@
 	.hit { position: absolute; pointer-events: auto; }
 	@keyframes arrive { from { transform: translate(45%, -45%) scale(0.5); opacity: 0; } 40% { opacity: 1; } }
 
-	.info { position: absolute; z-index: 5; right: 16px; top: calc(clamp(576px, 100svh - var(--tabs), 800px) - 404px); border-radius: 9px; background: var(--btn); color: var(--btn-tx); }
+	.info { position: absolute; z-index: 5; right: 16px; top: calc(clamp(600px, 100svh, 800px) - 404px); border-radius: 9px; background: var(--btn); color: var(--btn-tx); }
 	.info.open { width: calc(100% - 32px); max-width: 420px; background: var(--card); color: var(--card-tx); box-shadow: 0 18px 40px var(--shade); }
 	.name { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 44px; padding: 0 14px; font-size: 16px; text-align: left; }
 	.name b { font-weight: 850; }
@@ -96,8 +96,7 @@
 	@media (max-width: 699px) and (max-height: 800px) {
 		.ride { top: 82px; transform: scale(0.43); }
 	}
-	@media (max-width: 699px) and (max-height: 720px) { .ride { top: 72px; transform: scale(0.37); } }
-	@media (max-width: 699px) and (max-height: 650px) { .ride { top: 74px; transform: scale(0.3); } }
+	@media (max-width: 699px) and (max-height: 680px) { .ride { top: 66px; transform: scale(0.37); } }
 	@media (min-width: 700px) {
 		.ride { top: 100px; transform: scale(0.85); }
 		.info { right: auto; left: var(--gut); top: 560px; }

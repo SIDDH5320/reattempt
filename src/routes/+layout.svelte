@@ -1,8 +1,10 @@
 <script lang="ts">
 	import '../app.css';
-	import { onNavigate } from '$app/navigation';
+	import { onNavigate, preloadCode } from '$app/navigation';
 	import { asset } from '$app/paths';
+	import { menu } from '#lib/config/menu.js';
 	import { liquid } from '#lib/theme/index.js';
+	import { onMount } from 'svelte';
 	import type { LayoutProps } from './$types';
 	let { children }: LayoutProps = $props();
 
@@ -10,10 +12,17 @@
 	const depth = (path = '') => (/\/(try|drill)\/?$/.test(path) ? 2 : /\/(tests|plans|privacy)\/?$/.test(path) ? 1 : 0);
 	const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
 
-	// Going deeper, the next page rises like liquid. Going back, the old page drains away. Between equals, a short fade.
+	// Fetch the other pages' code once this page is quiet, so a tap does not wait for the network.
+	onMount(() => {
+		const timer = setTimeout(() => menu.forEach((l) => preloadCode(l.id)), 1500);
+		return () => clearTimeout(timer);
+	});
+
+	// Phones change pages at once: the liquid change redraws the whole screen many times and lagged there.
+	// Laptops: going deeper, the next page rises like liquid. Going back, the old page drains away. Between equals, a short fade.
 	onNavigate((nav) => {
 		const from = nav.from?.url.pathname, to = nav.to?.url.pathname;
-		if (from === to || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		if (from === to || !document.startViewTransition || !matchMedia('(min-width: 1000px) and (prefers-reduced-motion: no-preference)').matches) return;
 		const way = Math.sign(depth(to) - depth(from));
 		return new Promise<void>((go) => {
 			const root = document.documentElement;
