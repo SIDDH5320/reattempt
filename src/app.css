@@ -39,7 +39,9 @@
 	--vehicle: url('./lib/assets/drone.webp'); --go: 0 90px;
 	--flake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 64'%3E%3Cpath fill='%238e34b3' d='M6 2C6 34 10 48 10 55A4 4 0 0 1 2 55C2 48 6 34 6 2Z'/%3E%3C/svg%3E"); --flake-pale: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 64'%3E%3Cpath fill='%23b57ad6' d='M6 2C6 34 10 48 10 55A4 4 0 0 1 2 55C2 48 6 34 6 2Z'/%3E%3C/svg%3E");
 }
-:root { --mark: #b8200f; --pop: cubic-bezier(0.25, 1.5, 0.45, 1); --ease: cubic-bezier(0.16, 1, 0.3, 1); --gut: 18px;
+:root { --mark: #b8200f; --pop: cubic-bezier(0.25, 1.5, 0.45, 1); --ease: cubic-bezier(0.16, 1, 0.3, 1); --gut: 18px; --page: 1600px;
+	/* The one left and right edge of every page. Menu, headings and footer all start here. */
+	--edge: max(var(--gut), calc(50% - var(--page) / 2 + var(--gut)));
 	/* Motion. Nothing rotates. Red is only for corrections and the last seconds of a clock. */
 	--t-tap: 120ms; --t-small: 220ms; --t-page: 380ms; --t-move: 450ms; --t-show: 700ms; --soft: cubic-bezier(0.65, 0, 0.35, 1);
 	--low: #d8402b; --low-ink: #2c0508; }
@@ -65,7 +67,12 @@
 }
 
 @layer components {
-	.wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: var(--gut); }
+	.wrap { width: 100%; padding-inline: var(--edge); }
+	/* A narrow column: at the page edge like every other page, or in the middle during a test, when the menu is hidden. */
+	.column { --col: 604px; }
+	.column.roomy { --col: 824px; }
+	.column > * { max-width: var(--col); }
+	.column.mid { max-width: calc(var(--col) + 2 * var(--gut)); margin-inline: auto; padding-inline: var(--gut); }
 	.pale { --flake: var(--flake-pale); background: var(--paper); color: var(--ink); --card: var(--sheet); --card-tx: var(--ink); --btn: var(--ink); --btn-tx: var(--paper); }
 	.display { font-weight: 900; font-stretch: 112%; letter-spacing: -0.035em; line-height: 0.98; text-wrap: balance; }
 	.display-xl { font-size: clamp(34px, 7.6vw, 108px); }

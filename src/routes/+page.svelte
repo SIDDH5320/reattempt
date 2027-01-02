@@ -264,7 +264,7 @@
 		.name { display: flex; justify-content: center; margin-top: 10px; }
 		.row { font-size: 15vw; line-height: 0.76; padding: 0; margin: 0; }
 		.r0 { padding-left: 0.01em; }
-		.card { right: var(--gut); top: 450px; bottom: auto; width: 330px; }
+		.card { right: var(--edge); top: 450px; bottom: auto; width: 330px; }
 		.card :global(p) { font-size: 21px; }
 		.say { top: auto; bottom: 300px; font-size: 64px; }
 		.cta { bottom: 74px; max-width: 420px; margin-inline: auto; }
@@ -280,13 +280,13 @@
 		.card :global(.paper) { padding: 16px 20px 62px; }
 		.card :global(.stamp) { font-size: 25px; right: 18px; bottom: 14px; }
 		.say { font-size: min(8.9vw, 15.5svh, 150px); line-height: 0.86; bottom: 74px; }
-		.a { left: 36px; } .b { right: 40px; }
-		.cta { left: 40px; right: auto; bottom: auto; top: 41.3%; margin: 0; width: 24vw; max-width: 340px; text-align: left; }
+		.a { left: calc(var(--edge) - 4px); } .b { right: var(--edge); }
+		.cta { left: var(--edge); right: auto; bottom: auto; top: 41.3%; margin: 0; width: 24vw; max-width: 340px; text-align: left; }
 		.cta :global(.btn) { width: auto; margin-top: 20px; }
 		.lead { font-size: 20px; line-height: 1.38; margin: 0; }
 		.small { margin-top: 12px; font-size: 15px; }
 		.small span { display: none; }
-		.free { display: block; position: absolute; right: 40px; bottom: 52px; font-size: 14px; animation: fade 0.5s 1.3s both; }
+		.free { display: block; position: absolute; right: var(--edge); bottom: 52px; font-size: 14px; animation: fade 0.5s 1.3s both; }
 	}
 	@media (min-width: 1000px) and (max-height: 820px) {
 		.name .row { font-size: min(15vw, 28svh); }
