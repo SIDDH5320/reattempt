@@ -123,7 +123,7 @@
 <div class={["relative min-h-svh pb-12", { pale: step !== 'ready' }]}>
 	{#if step === 'ready'}<Falling />{/if}
 	{#if !writing}<Header />{/if}
-	<main id="main" class={["relative mx-auto w-full max-w-[640px] px-[18px]", writing ? "pt-3" : "pt-8"]}>
+	<main id="main" class={["wrap column relative", writing ? "mid pt-3" : "pt-8 lg:pt-16"]}>
 		{#if step === 'ready'}
 			<h1 bind:this={heading} tabindex="-1" class="display text-[clamp(34px,9vw,84px)] text-big outline-none">Ready, candidate?</h1>
 			<p class="mt-6 text-intro">{say.trial.intro.replace('{s}', String(trial.secondsPerWord))}</p>

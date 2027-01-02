@@ -99,7 +99,7 @@
 	@media (max-width: 699px) and (max-height: 680px) { .ride { top: 66px; transform: scale(0.37); } }
 	@media (min-width: 700px) {
 		.ride { top: 100px; transform: scale(0.85); }
-		.info { right: auto; left: var(--gut); top: 560px; }
+		.info { right: auto; left: var(--edge); top: 560px; }
 	}
 	@media (min-width: 1000px) {
 		.ride { top: 96px; transform: scale(1); translate: calc(var(--x, 0) * -22px) calc(var(--y, 0) * -14px); transition: translate 0.7s var(--ease); }
