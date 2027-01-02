@@ -29,6 +29,7 @@ For other hosting, run `npm run build` and upload everything inside `build` (als
 | Plans, prices | `src/lib/config/plans.ts` |
 | Tests and timings shown | `src/lib/config/tests.ts` |
 | Mistake names and jokes | `src/lib/config/labels.ts` |
+| Topics on My Prep | `src/lib/config/prep.ts` |
 | Messages | `src/lib/messages/index.ts` |
 | Colours and themes | `src/app.css`, `src/lib/theme/index.ts`, `src/app.html` |
 

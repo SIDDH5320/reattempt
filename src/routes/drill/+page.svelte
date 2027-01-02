@@ -6,6 +6,7 @@
 	import { KEEP } from '#lib/config/labels.js';
 	import { site } from '#lib/config/site.js';
 	import { say } from '#lib/messages/index.js';
+	import { logTest } from '#lib/prep/store.js';
 	import { runner, type Runner } from '#lib/test-engine/countdown.js';
 	import { addTry, readTries, type Tries } from '#lib/test-engine/tries.js';
 	import Button from '#lib/ui/Button.svelte';
@@ -117,7 +118,7 @@
 	function end() {
 		run = undefined;
 		for (const a of mine) a.text = a.text.trim();
-		tries = addTry(round.id, tries);
+		count();
 		over = true;
 		const next = () => {
 			if (r < rounds.length - 1) {
@@ -128,6 +129,11 @@
 		};
 		if (calm()) next();
 		else wait = setTimeout(next, 700);
+	}
+	/** One finished test: a try is used, and My Prep counts it for today. */
+	function count() {
+		tries = addTry(round.id, tries);
+		logTest(round.name);
 	}
 	function toMarking() {
 		for (const a of answers) a.mark = a.text ? '' : BLANK;
@@ -152,7 +158,7 @@
 	function markNow() {
 		run = undefined;
 		for (const a of answers) a.text = a.text.trim();
-		if (screen === 'run' && mine.some((a) => a.text)) tries = addTry(round.id, tries);
+		if (screen === 'run' && mine.some((a) => a.text)) count();
 		answers = answers.filter((a) => a.text);
 		toMarking();
 	}
@@ -203,6 +209,8 @@
 <Seo title="Free SSB practice set: {openNames} on a real clock | {site.name}" description="{answersIn(all)} answers on a real clock, about {clockMinutes} minutes. Then mark your own paper and write the weak ones again. Free, no login." path="/drill/" />
 
 {#snippet time()}<h1 class="time display display-xl"><span>Time</span></h1>{/snippet}
+
+{#snippet counted()}<p class="mt-8 text-note">This is practice, not an official assessment. Nothing you wrote was saved. That you finished is counted in <a class="link" href={resolve('prep/')}>My Prep</a>.</p>{/snippet}
 
 {#snippet next()}
 	{#if !used}<Button onclick={start}>Take {single ? rounds[0].name : 'the set'} once more</Button><Button kind="line" href={resolve('tests/')}>See all the tests</Button>
@@ -307,7 +315,7 @@
 			<div class="papers">
 				{#each answers as a, i (i)}<Paper word={headOf(a)} line={a.text || ' '} weak={a.weak} stamp={nameOf(a)} deal={i * 60} />{/each}
 			</div>
-			<p class="mt-8 text-note">This is practice, not an official assessment. Nothing you wrote was saved.</p>
+			{@render counted()}
 		{:else if screen === 'again'}
 			<TestBar onquit={() => stop('quit')} />
 			<div class="flex justify-between font-extrabold"><span>Write it again</span><span>{at + 1} of {redo.length}. No clock.</span></div>
@@ -329,7 +337,7 @@
 			{/each}
 			{#if redo.some((a) => a.second.trim())}<Notice message={say.drill.done} />{/if}
 			<div class="act">{@render next()}</div>
-			<p class="mt-6 text-note">This is practice, not an official assessment. Nothing you wrote was saved.</p>
+			{@render counted()}
 		{/if}
 	</main>
 </div>

@@ -1,9 +1,11 @@
 <script lang="ts">
 	import { flushSync } from 'svelte';
 	import { beforeNavigate } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import { maxLetters, parts, questionsFor } from '#lib/config/piq.js';
 	import { site } from '#lib/config/site.js';
 	import { say } from '#lib/messages/index.js';
+	import { logTest } from '#lib/prep/store.js';
 	import Button from '#lib/ui/Button.svelte';
 	import Falling from '#lib/ui/Falling.svelte';
 	import Footer from '#lib/ui/Footer.svelte';
@@ -38,6 +40,11 @@
 		if (at < parts.length - 1) return go('fill', at + 1);
 		if (!filled) return void (nudge = true);
 		go('list');
+	}
+	/** The last question is done: My Prep counts it for today. */
+	function finish() {
+		logTest('PIQ practice');
+		go('done');
 	}
 	/** Enter goes to the next box, and to the next part after the last one. */
 	function enter(e: KeyboardEvent) {
@@ -91,13 +98,13 @@
 			<p class="top"><span>Say it aloud</span><span>{turn + 1} of {all.length}</span></p>
 			<p class="from">{all[turn].from}</p>
 			<h1 bind:this={heading} tabindex="-1" class="display ask text-big outline-none">{all[turn].ask}</h1>
-			<div class="act two"><Button kind="line" onclick={() => (turn ? go('aloud', turn - 1) : go('list'))}>Back</Button><Button onclick={() => (turn < all.length - 1 ? go('aloud', turn + 1) : go('done'))}>{turn < all.length - 1 ? 'Next question' : 'Finish'}</Button></div>
+			<div class="act two"><Button kind="line" onclick={() => (turn ? go('aloud', turn - 1) : go('list'))}>Back</Button><Button onclick={() => (turn < all.length - 1 ? go('aloud', turn + 1) : finish())}>{turn < all.length - 1 ? 'Next question' : 'Finish'}</Button></div>
 			<p class="mt-5 text-note">Nothing is recorded. <button type="button" class="link min-h-11" onclick={() => go('list')}>See the whole list</button></p>
 		{:else}
 			<h1 bind:this={heading} tabindex="-1" class="display display-l outline-none mb-6">That was the form talking</h1>
 			<Notice message={say.piq.done} />
 			<div class="act"><Button onclick={() => go('aloud')}>Go through them again</Button><Button kind="line" onclick={() => go('fill')}>Change the form</Button></div>
-			<p class="mt-5 text-note">{say.piq.notPrediction} Nothing you wrote was saved.</p>
+			<p class="mt-5 text-note">{say.piq.notPrediction} Nothing you wrote was saved. That you finished is counted in <a class="link" href={resolve('prep/')}>My Prep</a>.</p>
 		{/if}
 	</main>
 </div>

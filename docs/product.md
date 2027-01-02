@@ -60,6 +60,7 @@ Names are placeholders. One-time payment, no auto-renewal.
 
 Changed 27 Dec 2026: Siddh cut the free plan to 1 TAT, 5 WAT, 5 SRT and 1 PPDT. Less quantity, more quality. The free PPDT is the one inside the free set.
 Added 31 Dec 2026: Siddh asked for news and PIQ in the higher plans. He chose both plans, Rs 149 and Rs 249. PIQ practice (`/piq/`) and weekly news (`/news/`) are live, free for everyone until plans open. Siddh approves each week of news before it is added.
+Added 2 Jan 2027: My Prep (`/prep/`), from a review Siddh received: what was finished each day, a streak, plans with a calendar alert, topics to tick and notes. Kept only in the browser, so it does not sync. Which plan it belongs to is not decided; it is open to everyone for now. It counts practice only, never marks or chances.
 News: short notes in our own words, Indian and world, each with its source linked and one question. Never copy a newspaper. Press Information Bureau text may be reused with credit.
 Everyone gets: debrief, writing again, paper mode, themes, export and delete.
 The page opens with "When is your SSB?". The offer comes after the free debrief. An upgrade costs the difference.
