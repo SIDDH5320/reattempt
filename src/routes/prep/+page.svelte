@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
 	import { resolve } from '$app/paths';
+	import { openFree } from '#lib/config/plans.js';
 	import { planMinutes, prepLimits, topics } from '#lib/config/prep.js';
 	import { site } from '#lib/config/site.js';
 	import { say, type Message } from '#lib/messages/index.js';
@@ -200,6 +201,7 @@
 				<h1 class="display text-[clamp(34px,9vw,92px)] text-big">My Prep</h1>
 				<p class="mt-3 text-intro max-w-[34ch] line" aria-live="polite">{line}</p>
 				<div class="go"><Button onclick={toForm}>Plan something</Button><Button kind="line" href={resolve('drill/')}>Take a free test</Button></div>
+				{#if openFree}<p class="mt-3 text-note">{openFree}</p>{/if}
 			</div>
 			<div class="card">
 				<dl>

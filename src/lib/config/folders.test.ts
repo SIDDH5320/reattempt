@@ -20,3 +20,7 @@ test('an empty folder says which plan fills it', () => {
 	expect(empty.map((f) => f.name)).toEqual(['SD', 'GPE', 'Lecturette', 'Rapid-fire']);
 	for (const f of empty) expect(f.from).toBe('JOSH, ₹99');
 });
+
+test('My Prep is in every paid plan and not in the free one', () => {
+	for (const p of plans) expect(p.extras.includes('prep')).toBe(p.price > 0);
+});

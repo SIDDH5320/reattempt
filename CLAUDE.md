@@ -9,7 +9,7 @@ Read before larger work:
 - `docs/design/*.png`: approved screens. Open the matching image before building a screen
 
 ## Status
-Built: landing, `/try` (one word, works fully), `/drill` (the free set: TAT, WAT, SRT and PPDT all work; `/drill/?test=srt` starts one test alone), `/tests`, `/piq` (PIQ practice, free until plans open, questions in `config/piq.ts`), `/news` (weekly news, free until plans open, notes in `config/news.ts`, Siddh approves each week), `/prep` ("My Prep": daily record, streak, plans with calendar alerts, topics to tick, notes; kept only in the browser), `/plans` (information only), `/qualities` ("Motivation" in the menu: photos of NDA, IMA and OTA, the Chetwode motto, quotes and the 15 OLQs, reading only), `/privacy`, 404, four themes.
+Built: landing, `/try` (one word, works fully), `/drill` (the free set: TAT, WAT, SRT and PPDT all work; `/drill/?test=srt` starts one test alone), `/tests`, `/piq` (PIQ practice, free until plans open, questions in `config/piq.ts`), `/news` (weekly news, free until plans open, notes in `config/news.ts`, Siddh approves each week), `/prep` ("My Prep": daily record, streak, plans with calendar alerts, topics to tick, notes; kept only in the browser; for all three paid plans, open to everyone until plans open), `/plans` (information only), `/qualities` ("Motivation" in the menu: photos of NDA, IMA and OTA, the Chetwode motto, quotes and the 15 OLQs, reading only), `/privacy`, 404, four themes.
 Not built: login, database, admin, full tests, saved test answers, payments, docs, user guide.
 
 **Current scope: only the public website.** Do not add login, database or payment until Siddh asks. He has no test content yet and will supply it.

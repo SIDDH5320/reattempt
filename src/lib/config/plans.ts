@@ -33,11 +33,12 @@ export const setNotes = [
 	`A full set is ${inside.full.WAT} WAT words, ${inside.full.SRT} SRT situations, ${inside.full.TAT} TAT pictures and the Self Description.`
 ];
 
-/** PIQ practice and weekly news are open to everyone until the plans open (Siddh, 2026-12-31). */
+/** PIQ practice, weekly news and My Prep are open to everyone until the plans open. My Prep is for every paid plan, never the free one (Siddh, 2027-01-02). */
 export const openFree = plansOpen ? '' : 'It is open today, and free for everyone until the plans open.';
 
 /** What the higher plans add besides practice. `to` is the page of the ones that are built. */
 export const extras = [
+	{ id: 'prep', name: 'My Prep', to: 'prep/', long: 'My Prep', note: `My Prep shows what you finished each day and your streak, and keeps your practice plans, topics and notes. It is saved only in your own browser. ${openFree}` },
 	{ id: 'news', name: 'Weekly news', to: 'news/', long: 'weekly news notes', note: `Weekly news is short notes on Indian and world news, each with its source and a question to help you form your own view. ${openFree}` },
 	{ id: 'piq', name: 'PIQ practice', to: 'piq/', long: 'PIQ practice', note: `PIQ is the Personal Information Questionnaire you fill in at SSB. You fill a practice form, then see the kind of questions each box can lead to. It is practice, not a prediction. ${openFree}` },
 	{ id: 'trends', name: 'Mistake trends', to: '', long: 'mistake trends', note: '' }
@@ -50,8 +51,8 @@ export type Plan = {
 };
 export const plans: Plan[] = [
 	{ code: 'warm-up', name: 'WARM-UP', when: 'No date yet', price: 0, days: 0, pick: false, counts: { mini: 0, full: 0, ppdt: 1, gpe: 0, rapid: 0, talk: 0 }, docs: 'Quick', extras: [] },
-	{ code: 'josh', name: 'JOSH', when: 'This month', price: 99, days: 30, pick: false, counts: { mini: 6, full: 1, ppdt: 3, gpe: 1, rapid: 3, talk: 2 }, docs: 'Full', extras: [] },
-	{ code: 'high-josh', name: 'HIGH JOSH', when: 'In 1 to 2 months', price: 149, days: 60, pick: true, counts: { mini: 6, full: 2, ppdt: 8, gpe: 3, rapid: 10, talk: 5 }, docs: 'Full + sheets', extras: ['news', 'piq'] },
-	{ code: 'full-josh', name: 'FULL JOSH', when: 'Later, or trying again', price: 249, days: 120, pick: false, counts: { mini: 6, full: 3, ppdt: 15, gpe: 6, rapid: 20, talk: 10 }, docs: 'Full + sheets', extras: ['news', 'piq', 'trends'] }
+	{ code: 'josh', name: 'JOSH', when: 'This month', price: 99, days: 30, pick: false, counts: { mini: 6, full: 1, ppdt: 3, gpe: 1, rapid: 3, talk: 2 }, docs: 'Full', extras: ['prep'] },
+	{ code: 'high-josh', name: 'HIGH JOSH', when: 'In 1 to 2 months', price: 149, days: 60, pick: true, counts: { mini: 6, full: 2, ppdt: 8, gpe: 3, rapid: 10, talk: 5 }, docs: 'Full + sheets', extras: ['prep', 'news', 'piq'] },
+	{ code: 'full-josh', name: 'FULL JOSH', when: 'Later, or trying again', price: 249, days: 120, pick: false, counts: { mini: 6, full: 3, ppdt: 15, gpe: 6, rapid: 20, talk: 10 }, docs: 'Full + sheets', extras: ['prep', 'news', 'piq', 'trends'] }
 ];
 export const priceOf = (p: Plan) => (p.price ? `₹${p.price}` : 'Free');
