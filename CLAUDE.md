@@ -9,8 +9,8 @@ Read before larger work:
 - `docs/design/*.png`: approved screens. Open the matching image before building a screen
 
 ## Status
-Built: landing, `/try` (one word, works fully), `/drill` (the free set: TAT, WAT, SRT and PPDT all work; `/drill/?test=srt` starts one test alone), `/tests`, `/piq` (PIQ practice, free until plans open, questions in `config/piq.ts`), `/news` (weekly news, free until plans open, notes in `config/news.ts`, Siddh approves each week), `/plans` (information only), `/qualities` ("Motivation" in the menu: photos of NDA, IMA and OTA, the Chetwode motto, quotes and the 15 OLQs, reading only), `/privacy`, 404, four themes.
-Not built: login, database, admin, full tests, saved answers, payments, docs, user guide.
+Built: landing, `/try` (one word, works fully), `/drill` (the free set: TAT, WAT, SRT and PPDT all work; `/drill/?test=srt` starts one test alone), `/tests`, `/piq` (PIQ practice, free until plans open, questions in `config/piq.ts`), `/news` (weekly news, free until plans open, notes in `config/news.ts`, Siddh approves each week), `/prep` ("My Prep": daily record, streak, plans with calendar alerts, topics to tick, notes; kept only in the browser; for all three paid plans, open to everyone until plans open), `/plans` (information only), `/qualities` ("Motivation" in the menu: photos of NDA, IMA and OTA, the Chetwode motto, quotes and the 15 OLQs, reading only), `/privacy`, 404, four themes.
+Not built: login, database, admin, full tests, saved test answers, payments, docs, user guide.
 
 **Current scope: only the public website.** Do not add login, database or payment until Siddh asks. He has no test content yet and will supply it.
 
@@ -41,6 +41,7 @@ Run check, test and build after every change.
 | `src/lib/config/academies.ts` | the photos on `/qualities`, each with its credit. Siddh found the first text sizes there too big (2027-01-02), so that page has its own smaller headings |
 | `src/lib/messages/` | messages for `/try` and the 404 page |
 | `src/lib/test-engine/` | the clock with pause, and the count of free tries (`freeTries` in `config/drill.ts`), with tests |
+| `src/lib/prep/` | what My Prep remembers in the browser, the streak and the calendar links, with tests. Topics are in `config/prep.ts` |
 | `src/lib/theme/` | theme list and the liquid theme change |
 | `src/lib/ui/` | shared components |
 | `src/routes/` | pages |

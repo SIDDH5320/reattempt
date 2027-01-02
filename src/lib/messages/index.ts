@@ -26,6 +26,15 @@ export const say = {
 		notPrediction: 'Practice questions we wrote. Not a prediction of your interview.',
 		done: { issue: 'You went through all of them.', joke: 'The chair across the table was empty. Next time it will not be.', fix: 'Say the ones you skipped aloud to a friend.' }
 	},
+	prep: {
+		where: 'This page is saved only in this browser. We cannot see it, and it does not move to your other devices.',
+		lost: 'Clearing your browser data deletes it. Safari can also delete it if you stay away for about a week, so keep a copy of anything important.',
+		noName: { issue: 'This plan has no name.', joke: '"Do something" has never worked as a plan.', fix: 'Write what you will do, like 20 WAT words.' },
+		noDay: { issue: 'This plan has no day.', joke: '"Kal se pakka" is not a date.', fix: 'Pick a day.' },
+		gone: { issue: 'That time has already passed.', joke: 'We can plan many things, but not yesterday.', fix: 'Pick a later time or another day.' },
+		blocked: { issue: 'This browser is not letting us save.', joke: 'It forgets everything the moment you leave. We all know someone like that.', fix: 'Open the site in Chrome or Safari, outside private mode.' },
+		noPlans: { issue: 'No plans yet.', joke: 'A plan in your head has a habit of staying there.', fix: 'Add one small thing for tomorrow.' }
+	},
 	hold: {
 		paused: { issue: 'The clock has stopped.', joke: 'The real SSB has no pause button, so enjoy this one.', fix: 'Carry on when you are ready. The question is hidden till then.' },
 		quit: { issue: 'If you quit, your answers are gone.', joke: 'The clock has stopped too. It is trying not to look hurt.', fix: 'Carry on, or quit. Quitting does not use up a try.' },

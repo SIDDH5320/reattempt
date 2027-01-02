@@ -47,7 +47,7 @@
 		['Is this official?', 'No. This is an independent practice tool. It is not linked to the SSB, the Armed Forces or any government body.'],
 		['Will you tell me my marks or my chances?', 'No. Only the board decides that, so we do not pretend to know. Here you learn to spot your own mistakes.'],
 		['Who made this?', 'A fellow aspirant with 10 SSB attempts and 7 conferences. Not a guide, an officer or a psychologist.'],
-		['What happens to what I write?', 'Right now, nothing. Your answer stays on your screen and is gone when you leave the page. It is not saved or sent.'],
+		['What happens to what I write?', 'Right now, nothing. Your answer stays on your screen and is gone when you leave the page. It is not saved or sent. Only My Prep keeps what you write there, and only in your own browser.'],
 		['When do the full tests open?', `There is no date yet. We will post it on Instagram, ${site.instagramName}. Until then the free set is open: ${open}.`],
 		['What will be free?', `One small set: ${freeLine}. You mark every answer and write the weak ones again. You get ${freeTries} tries at each test. Today, ${open} are open.`]
 	];
