@@ -220,7 +220,7 @@
 <div class={["relative min-h-svh pb-12", { pale: screen !== 'start' && screen !== 'orders' && screen !== 'result' }]}>
 	{#if screen === 'start'}<Falling />{/if}
 	{#if screen === 'start' || screen === 'result' || screen === 'done'}<Header />{/if}
-	<main id="main" class={["relative mx-auto w-full px-[18px]", screen === 'result' || screen === 'start' ? "max-w-[860px] pt-8" : "max-w-[640px] pt-3"]}>
+	<main id="main" class={["wrap column relative", screen === 'result' || screen === 'start' ? "roomy pt-8 lg:pt-16" : screen === 'done' ? "pt-8 lg:pt-16" : "mid pt-3"]}>
 		{#if hold}
 			<Hold title={hold === 'pause' ? 'Paused' : 'Quit this test?'} message={hold === 'pause' ? say.hold.paused : screen === 'mark' || screen === 'again' ? say.hold.quitMarking : say.hold.quit}
 				oncarry={carryOn} onmark={(screen === 'run' || screen === 'orders') && written.some((a) => a.text.trim()) ? markNow : undefined} onquit={quit} />

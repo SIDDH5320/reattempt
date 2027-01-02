@@ -67,7 +67,7 @@
 <div class={["relative min-h-svh pb-12", { pale: screen !== 'start' && screen !== 'aloud' }]}>
 	{#if screen === 'start'}<Falling />{/if}
 	{#if screen === 'start' || screen === 'list' || screen === 'done'}<Header />{/if}
-	<main id="main" class={["relative mx-auto w-full max-w-[640px] px-[18px]", screen === 'fill' || screen === 'aloud' ? "pt-6" : "pt-8"]}>
+	<main id="main" class={["wrap column relative", screen === 'fill' || screen === 'aloud' ? "mid pt-6" : "pt-8 lg:pt-16"]}>
 		{#if screen === 'start'}
 			<h1 bind:this={heading} tabindex="-1" class="display text-[clamp(34px,9vw,84px)] text-big outline-none">Your life, in small boxes</h1>
 			<p class="mt-6 text-intro">The PIQ is the Personal Information Questionnaire you fill in at SSB. Fill a short practice version here, then see what each box can make them ask.</p>

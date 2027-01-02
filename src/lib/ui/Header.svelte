@@ -31,7 +31,7 @@
 <a href="#main" class="skip">Skip to the page</a>
 <header class={bar}>
 	<div class={["bar", bar]}>
-		<div class={[home ? "px-[var(--gut)]" : "wrap", "flex items-center gap-2 sm:gap-4 min-[1000px]:gap-8 py-2 sm:pt-4 text-[15px] sm:text-[16px] font-[650]"]}>
+		<div class="wrap flex items-center gap-2 sm:gap-4 min-[1000px]:gap-8 py-2 sm:pt-4 text-[15px] sm:text-[16px] font-[650]">
 			<SideMenu />
 			<a href={resolve('/')} class="mr-auto inline-flex items-center min-h-11 whitespace-nowrap">{#if home}<span class="sm:hidden">SSB practice</span><span class="hidden sm:inline">{site.tagline}</span>{:else}{site.name}{/if}</a>
 			<nav aria-label="Main" class="mr-2 flex gap-4 sm:gap-8 min-[1000px]:max-xl:gap-5">
