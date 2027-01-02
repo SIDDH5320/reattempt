@@ -12,7 +12,7 @@ type Credit = { by: string; page: string; licence: string; licenceUrl: string };
 const bySa = (v: string) => ({ licence: `CC BY-SA ${v}`, licenceUrl: `https://creativecommons.org/licenses/by-sa/${v}/` });
 
 export const hero = {
-	src: dawn, small: dawnSmall, alt: 'A low sun in an orange morning sky, with people in a line in front of the trees',
+	src: dawn, small: dawnSmall, alt: 'A low sun in an orange morning sky, with people in uniform standing by the trees',
 	where: 'Officers Training Academy, Chennai, early morning',
 	credit: { by: 'Rajsekhar27031999', page: 'https://commons.wikimedia.org/wiki/File:Sunrising_at_OTA_chennai.jpg', ...bySa('4.0') } as Credit
 };
@@ -21,13 +21,13 @@ export const academies: { short: string; name: string; place: string; about: str
 	{
 		short: 'NDA', name: 'National Defence Academy', place: 'Khadakwasla, Pune',
 		about: 'Army, Navy and Air Force cadets train here together before each goes to their own service.',
-		src: nda, alt: 'The Sudan Block of the National Defence Academy, a long stone building with a large dome',
+		src: nda, alt: 'The large pink stone dome of Sudan Block at the National Defence Academy, under a blue sky',
 		credit: { by: 'Nirvanareborn', page: 'https://commons.wikimedia.org/wiki/File:Sudan_Block_NDA.JPG', licence: 'public domain', licenceUrl: 'https://commons.wikimedia.org/wiki/File:Sudan_Block_NDA.JPG' }
 	},
 	{
 		short: 'IMA', name: 'Indian Military Academy', place: 'Dehradun',
 		about: 'Army cadets have trained here since 1932. The motto above was first spoken in this academy.',
-		src: ima, alt: 'An old field gun in front of the main building of the Indian Military Academy',
+		src: ima, alt: 'An old field gun, with the red brick main building and white clock tower of the Indian Military Academy behind it',
 		credit: { by: 'Srinath G M', page: 'https://commons.wikimedia.org/wiki/File:Indian_Military_Academy,_Dehradun,_Uttrakhand,_India.jpg', ...bySa('3.0') }
 	},
 	{

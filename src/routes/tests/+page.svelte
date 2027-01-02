@@ -6,6 +6,7 @@
 	import { groups, tests } from '#lib/config/tests.js';
 	import Button from '#lib/ui/Button.svelte';
 	import Contours from '#lib/ui/Contours.svelte';
+	import Falling from '#lib/ui/Falling.svelte';
 	import Footer from '#lib/ui/Footer.svelte';
 	import Header from '#lib/ui/Header.svelte';
 	import Rise from '#lib/ui/Rise.svelte';
@@ -22,6 +23,7 @@
 
 <Header />
 <main id="main" class="relative overflow-x-clip">
+	<Falling top={68} />
 	<div class="ride"><Vehicle /></div>
 	<div class="wrap relative pt-8 pb-14 lg:pt-16 lg:pb-28">
 		<h1 class="display display-xl text-big max-w-[12ch]">Eight ways to meet the clock</h1>
@@ -35,6 +37,7 @@
 	{#each groups as g, n (g)}
 		{@render edge(n)}
 		<section class={["relative", { pale: n % 2 === 0 }]}>
+			<Falling />
 			<Contours />
 			<div class="wrap relative pt-10 pb-12 lg:pt-20 lg:pb-28">
 				<h2 class="text-lead font-bold">{g}</h2>

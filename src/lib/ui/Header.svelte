@@ -1,8 +1,10 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
+	import { pages } from '#lib/config/menu.js';
 	import { site } from '#lib/config/site.js';
 	import { page } from '$app/state';
+	import SideMenu from './SideMenu.svelte';
 	import ThemePicker from './ThemePicker.svelte';
 	let { home = false }: { home?: boolean } = $props();
 
@@ -24,21 +26,17 @@
 		addEventListener('scroll', moved, { passive: true });
 		return () => removeEventListener('scroll', moved);
 	});
-	const links = [
-		{ to: 'drill/', id: '/drill', name: 'Free set' },
-		{ to: 'tests/', id: '/tests', name: 'Tests' },
-		{ to: 'plans/', id: '/plans', name: 'Plans' }
-	] as const;
 </script>
 
 <a href="#main" class="skip">Skip to the page</a>
 <header class={bar}>
 	<div class={["bar", bar]}>
-		<div class={[home ? "px-[var(--gut)]" : "wrap", "flex items-center gap-4 sm:gap-8 py-2 sm:pt-4 text-[15px] sm:text-[16px] font-[650]"]}>
+		<div class={[home ? "px-[var(--gut)]" : "wrap", "flex items-center gap-2 sm:gap-4 min-[1000px]:gap-8 py-2 sm:pt-4 text-[15px] sm:text-[16px] font-[650]"]}>
+			<SideMenu />
 			<a href={resolve('/')} class="mr-auto inline-flex items-center min-h-11 whitespace-nowrap">{#if home}<span class="sm:hidden">SSB practice</span><span class="hidden sm:inline">{site.tagline}</span>{:else}{site.name}{/if}</a>
-			<nav aria-label="Main" class="flex gap-4 sm:gap-8">
-				{#each links as l (l.id)}
-					<a href={resolve(l.to)} aria-current={page.route.id === l.id ? 'page' : undefined} class="aria-[current]:underline decoration-[2.5px] inline-flex items-center min-h-11 whitespace-nowrap hover:underline underline-offset-4">{l.name}</a>
+			<nav aria-label="Main" class="mr-2 flex gap-4 sm:gap-8 min-[1000px]:max-xl:gap-5">
+				{#each pages as l (l.id)}
+					<a href={resolve(l.to)} aria-current={page.route.id === l.id ? 'page' : undefined} class={["aria-[current]:underline decoration-[2.5px] items-center min-h-11 whitespace-nowrap hover:underline underline-offset-4", l.id === '/drill' ? "inline-flex" : "hidden min-[1000px]:inline-flex"]}>{l.name}</a>
 				{/each}
 			</nav>
 			<ThemePicker />

@@ -9,7 +9,7 @@ Read before larger work:
 - `docs/design/*.png`: approved screens. Open the matching image before building a screen
 
 ## Status
-Built: landing, `/try` (one word, works fully), `/drill` (the free set: TAT, WAT, SRT and PPDT all work; `/drill/?test=srt` starts one test alone), `/tests`, `/piq` (PIQ practice, free until plans open, questions in `config/piq.ts`), `/news` (weekly news, free until plans open, notes in `config/news.ts`, Siddh approves each week), `/plans` (information only), `/qualities` (the 15 OLQs, the Chetwode motto and quotes, reading only), `/privacy`, 404, four themes.
+Built: landing, `/try` (one word, works fully), `/drill` (the free set: TAT, WAT, SRT and PPDT all work; `/drill/?test=srt` starts one test alone), `/tests`, `/piq` (PIQ practice, free until plans open, questions in `config/piq.ts`), `/news` (weekly news, free until plans open, notes in `config/news.ts`, Siddh approves each week), `/plans` (information only), `/qualities` ("Motivation" in the menu: photos of NDA, IMA and OTA, the Chetwode motto, quotes and the 15 OLQs, reading only), `/privacy`, 404, four themes.
 Not built: login, database, admin, full tests, saved answers, payments, docs, user guide.
 
 **Current scope: only the public website.** Do not add login, database or payment until Siddh asks. He has no test content yet and will supply it.
@@ -38,6 +38,7 @@ Run check, test and build after every change.
 | `src/lib/config/why.ts` | why use this site when free material exists, and what paid plans are for (`ui/Why.svelte` on Home). True today only |
 | `src/lib/config/samples.ts` | the one sample shown inside each folder |
 | `src/lib/config/qualities.ts`, `quotes.ts` | the 15 OLQs in our own words, and quotes. English only. Every quote needs a source page you opened |
+| `src/lib/config/academies.ts` | the photos on `/qualities`, each with its credit. Siddh found the first text sizes there too big (2027-01-02), so that page has its own smaller headings |
 | `src/lib/messages/` | messages for `/try` and the 404 page |
 | `src/lib/test-engine/` | the clock with pause, and the count of free tries (`freeTries` in `config/drill.ts`), with tests |
 | `src/lib/theme/` | theme list and the liquid theme change |
@@ -46,7 +47,7 @@ Run check, test and build after every change.
 
 ## Code rules
 1. Everything is global: one set of tokens, components, messages and validation rules. Reuse before creating.
-2. Use tokens such as `var(--ink)`. No raw colours in components. A theme changes colours and the landing picture only.
+2. Use tokens such as `var(--ink)`. No raw colours in components. A theme changes colours, the landing picture and what falls behind the page only.
 3. Every change must work in all four themes.
 4. No timing, price, plan name or site name inside a page. Put it in `src/lib/config`.
 5. A clock works from a fixed start time through `runner()`, never by counting ticks. Only its `pause()` stops it.
@@ -66,8 +67,10 @@ Run check, test and build after every change.
 - Cards, papers and the red stamp are all straight. Nothing like a label or card tilts.
 - Corrections are always `--mark` (#b8200f) on a pale card.
 - During a test show only the prompt, the clock, the answer, and Pause and Quit (`TestBar.svelte`, `Hold.svelte`). Only the clock and the change of word may move.
-- Motion: liquid, stamp and rise only, using the `--t-*` times in `app.css`. Vehicles move the way their nose points (`--go`). Use `seen()` with a `stay` time for anything that repaints, so fast scrolling stays smooth.
-- The menu (Free set, Tests, Plans, theme) scrolls away with the page and comes back on scrolling up (`Header.svelte`). On phones the theme button is only the coloured circle.
+- Motion: liquid, stamp, rise and the falling background only, using the `--t-*` times in `app.css`. Vehicles move the way their nose points (`--go`). Use `seen()` with a `stay` time for anything that repaints, so fast scrolling stays smooth.
+- Something light falls behind every page (Siddh, 2026-12-31): feathers (orange), snow (blueberry), leaves (lemon), rain (violet). Faded, never bright. `Falling.svelte`, with the pictures in `--flake` in `app.css`. Always behind the text, never during a test, on Privacy, or when the phone asks for less motion. Few and small: a first version with full-screen sheets made phones lag.
+- Phones change pages at once. The liquid page change is for laptops only, because it lagged on phones (`+layout.svelte`).
+- Every main page is in the menu (Siddh, 2026-12-31): the list is `config/menu.ts`. Phones open it from the side with the button at the top left (`SideMenu.svelte`); Siddh does not want a bar at the bottom. Free set and theme stay at the top. Laptops have it all at the top. The top bar scrolls away and comes back on scrolling up (`Header.svelte`). A test hides it. On phones the theme button is only the coloured circle. It opens a small pop-up that closes when a theme is picked, with no Done button (Siddh, 2026-12-31).
 - Mobile first: check 360x640, 390x700 (Instagram's browser), 390x844, 1366x650 and 1440x900. The main button must be on the first screen, with no sideways scroll.
 - Touch targets at least 44px, visible focus, and `prefers-reduced-motion` respected.
 

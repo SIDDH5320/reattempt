@@ -7,6 +7,7 @@
 	import { say } from '#lib/messages/index.js';
 	import { runner, type Runner } from '#lib/test-engine/countdown.js';
 	import Button from '#lib/ui/Button.svelte';
+	import Falling from '#lib/ui/Falling.svelte';
 	import Footer from '#lib/ui/Footer.svelte';
 	import Header from '#lib/ui/Header.svelte';
 	import Hold from '#lib/ui/Hold.svelte';
@@ -119,9 +120,10 @@
 
 <Seo title="Try one WAT word in {trial.secondsPerWord} seconds, free | {site.name}" description="One word, {trial.secondsPerWord} seconds, your first thought. Then mark your own answer and write it again. Free, no login." path="/try/" />
 
-<div class={["min-h-svh pb-12", { pale: step !== 'ready' }]}>
+<div class={["relative min-h-svh pb-12", { pale: step !== 'ready' }]}>
+	{#if step === 'ready'}<Falling />{/if}
 	{#if !writing}<Header />{/if}
-	<main id="main" class={["mx-auto w-full max-w-[640px] px-[18px]", writing ? "pt-3" : "pt-8"]}>
+	<main id="main" class={["relative mx-auto w-full max-w-[640px] px-[18px]", writing ? "pt-3" : "pt-8"]}>
 		{#if step === 'ready'}
 			<h1 bind:this={heading} tabindex="-1" class="display text-[clamp(34px,9vw,84px)] text-big outline-none">Ready, candidate?</h1>
 			<p class="mt-6 text-intro">{say.trial.intro.replace('{s}', String(trial.secondsPerWord))}</p>
